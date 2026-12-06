@@ -53,10 +53,10 @@ namespace QLNet
       {
          n_ = n;
 
-         xBegin2_ = xBegin.GetRange(n_, xBegin.Count - n_);
-         yBegin2_ = yBegin.GetRange(n_, yBegin.Count - n_);
+         Utils.QL_REQUIRE(n_ < size_, () => "n is too large (" + n_ + " > " + (size_ - 1) + ")");
 
-         Utils.QL_REQUIRE(xBegin2_.Count < size_, () => "too large n (" + n + ") for " + size_ + "-element x sequence");
+         xBegin2_ = xBegin.GetRange(n_, size_ - n_);
+         yBegin2_ = yBegin.GetRange(n_, size_ - n_);
 
          switch (behavior)
          {

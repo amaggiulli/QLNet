@@ -1890,6 +1890,39 @@ namespace TestSuite
       }
 
 
+      [Fact]
+      public void testMixedInterpolationZeroSwitchIndex()
+      {
+         var xs = new List<double> { 0.0, 1.0, 2.0, 3.0 };
+         var ys = new List<double> { 0.0, 1.0, 2.0, 3.0 };
+         var interp = new MixedLinearCubicNaturalSpline(xs, xs.Count, ys, 0, Behavior.ShareRanges);
+
+         QAssert.AreEqual(1.5, interp.value(1.5), 1.0e-12);
+      }
+
+      [Theory]
+      [InlineData(4)]
+      [InlineData(5)]
+      public void testMixedInterpolationSwitchIndexBeyondEnd(int n)
+      {
+         var xs = new List<double> { 0.0, 1.0, 2.0, 3.0, 4.0, 5.0 };
+         var ys = new List<double> { 0.0, 1.0, 2.0, 3.0, 4.0, 5.0 };
+         var error = Assert.Throws<ArgumentException>(() =>
+            new MixedLinearCubicNaturalSpline(xs, 4, ys, n, Behavior.ShareRanges));
+
+         Assert.Equal("n is too large (" + n + " > 3)", error.Message);
+      }
+
+      [Fact]
+      public void testMixedInterpolationLastSwitchIndex()
+      {
+         var xs = new List<double> { 0.0, 1.0, 2.0, 3.0, 4.0 };
+         var ys = new List<double> { 0.0, 1.0, 2.0, 3.0, 100.0 };
+         var interp = new MixedLinearCubicNaturalSpline(xs, 4, ys, 3, Behavior.ShareRanges);
+
+         QAssert.AreEqual(1.0, interp.derivative(3.0), 1.0e-12);
+      }
+
       #region Functions
       List<double> xRange(double start, double finish, int points)
       {
