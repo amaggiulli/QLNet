@@ -19,7 +19,9 @@
 */
 
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Xunit;
 using QLNet;
 
@@ -644,6 +646,67 @@ namespace TestSuite
                                                                     new Handle<YieldTermStructure>(curve2),
                                                                     today + new Period(10, TimeUnit.Years));
          Assert.ThrowsAny<Exception>(() => spliced.discount(today + new Period(1, TimeUnit.Years)));
+      }
+
+      [Fact]
+      public void testSplicedThreadSafety()
+      {
+         // Testing concurrent first use of spliced term structure
+         Date today = new Date(15, Month.March, 2026);
+         Settings.setEvaluationDate(today);
+         DayCounter dc = new Actual365Fixed();
+         YieldTermStructure curve1 = new FlatForward(today, 0.03, dc);
+         // a slow reference date widens the window in which the lazy state is being built
+         YieldTermStructure curve2 = new SlowReferenceFlatForward(today, 0.05, dc);
+         Date switchDate = today + new Period(30, TimeUnit.Years);
+
+         const int points = 64;
+         double[] times = new double[points];
+         double[] expected = new double[points];
+         var reference = new SplicedYieldTermStructure(new Handle<YieldTermStructure>(curve1),
+                                                       new Handle<YieldTermStructure>(curve2),
+                                                       switchDate);
+         for (int i = 0; i < points; ++i)
+         {
+            times[i] = 30.5 + 0.25 * i;   // all past the switch date
+            expected[i] = reference.discount(times[i]);
+         }
+
+         var errors = new ConcurrentQueue<string>();
+         for (int batch = 0; batch < 50; ++batch)
+         {
+            // a fresh curve per batch, so that the lazy state is built concurrently
+            var spliced = new SplicedYieldTermStructure(new Handle<YieldTermStructure>(curve1),
+                                                        new Handle<YieldTermStructure>(curve2),
+                                                        switchDate);
+            Parallel.For(0, points, new ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, i =>
+            {
+               try
+               {
+                  double df = spliced.discount(times[i]);
+                  if (df != expected[i])
+                     errors.Enqueue("batch " + batch + ", t = " + times[i] + ": " + df + " instead of " + expected[i]);
+               }
+               catch (Exception e)
+               {
+                  errors.Enqueue("batch " + batch + ", t = " + times[i] + ": " + e.GetType().Name + " " + e.Message);
+               }
+            });
+         }
+         if (!errors.IsEmpty)
+            QAssert.Fail(errors.Count + " failures in concurrent calls, e.g. " + string.Join("\n", errors.ToArray(), 0, Math.Min(5, errors.Count)));
+      }
+
+      private class SlowReferenceFlatForward : FlatForward
+      {
+         public SlowReferenceFlatForward(Date referenceDate, double forward, DayCounter dayCounter)
+            : base(referenceDate, forward, dayCounter) { }
+
+         public override Date referenceDate()
+         {
+            System.Threading.Thread.SpinWait(20000);
+            return base.referenceDate();
+         }
       }
    }
 }
