@@ -483,5 +483,167 @@ namespace TestSuite
          }
          QAssert.AreNotEqual(yields[0], curve.interpolation_.value(0.0, true));
       }
+
+      [Fact]
+      public void testSpliced()
+      {
+         // Testing consistency of spliced term structure
+         Date today = Settings.evaluationDate();
+         SimpleQuote rate1 = new SimpleQuote();
+         SimpleQuote rate2 = new SimpleQuote();
+
+         YieldTermStructure curve1 = new FlatForward(today, rate1, new Actual360());
+         YieldTermStructure curve2 = new FlatForward(today + new Period(1, TimeUnit.Years), rate2, new Actual360());
+
+         Date switchDate = today + new Period(2, TimeUnit.Years);
+         YieldTermStructure spliced = new SplicedYieldTermStructure(new Handle<YieldTermStructure>(curve1),
+                                                                    new Handle<YieldTermStructure>(curve2),
+                                                                    switchDate);
+
+         double tolerance = 1e-10;
+         foreach (double r1 in new[] { 0.01, 0.02, 0.03 })
+         {
+            foreach (double r2 in new[] { 0.01, 0.02, 0.03 })
+            {
+               rate1.setValue(r1);
+               rate2.setValue(r2);
+               Date d = today + new Period(1, TimeUnit.Years);
+               QAssert.AreEqual(curve1.discount(d), spliced.discount(d), tolerance);
+               double adj = curve1.discount(switchDate) / curve2.discount(switchDate);
+               d = today + new Period(3, TimeUnit.Years);
+               QAssert.AreEqual(adj * curve2.discount(d), spliced.discount(d), tolerance);
+
+               double fwdBefore = spliced.forwardRate(switchDate - 1, switchDate, new Actual360(), Compounding.Continuous).value();
+               double fwdAfter = spliced.forwardRate(switchDate, switchDate + 1, new Actual360(), Compounding.Continuous).value();
+               QAssert.AreEqual(r1, fwdBefore, tolerance);
+               QAssert.AreEqual(r2, fwdAfter, tolerance);
+               QAssert.AreEqual(curve1.discount(switchDate), spliced.discount(switchDate), tolerance);
+            }
+         }
+      }
+
+      [Fact]
+      public void testSplicedFlatZeroBeyondLastNode()
+      {
+         // Testing spliced term structure used to keep the zero rate flat beyond the last node of a zero curve
+         Date today = new Date(15, Month.March, 2026);
+         Settings.setEvaluationDate(today);
+         DayCounter dc = new Actual365Fixed();
+
+         // steep long end, so that the default extrapolation (flat instantaneous forward)
+         // would differ noticeably from a flat zero rate
+         List<Date> dates = new List<Date>
+         {
+            today,
+            today + new Period(1, TimeUnit.Years),
+            today + new Period(5, TimeUnit.Years),
+            today + new Period(10, TimeUnit.Years),
+            today + new Period(20, TimeUnit.Years),
+            today + new Period(30, TimeUnit.Years)
+         };
+         List<double> zeros = new List<double> { 0.030, 0.031, 0.033, 0.036, 0.040, 0.055 };
+
+         var zeroCurve = new InterpolatedZeroCurve<Linear>(dates, zeros, dc, new Linear());
+         zeroCurve.enableExtrapolation();
+         Date lastDate = dates[dates.Count - 1];
+         double zMax = zeros[zeros.Count - 1];
+
+         YieldTermStructure flat = new FlatForward(today, zMax, dc, Compounding.Continuous, Frequency.NoFrequency);
+         YieldTermStructure spliced = new SplicedYieldTermStructure(new Handle<YieldTermStructure>(zeroCurve),
+                                                                    new Handle<YieldTermStructure>(flat),
+                                                                    lastDate);
+
+         // up to (and including) the last node the spliced curve is the zero curve
+         for (Date d = today + 1; d <= lastDate; d += new Period(1, TimeUnit.Months))
+         {
+            QAssert.AreEqual(zeroCurve.discount(d), spliced.discount(d), 1e-15);
+            QAssert.AreEqual(zeroCurve.zeroRate(d, dc, Compounding.Continuous, Frequency.NoFrequency).value(),
+                             spliced.zeroRate(d, dc, Compounding.Continuous, Frequency.NoFrequency).value(), 1e-14);
+         }
+         QAssert.AreEqual(zeroCurve.discount(lastDate), spliced.discount(lastDate), 1e-15);
+
+         // beyond the last node the zero rate stays flat at zMax
+         bool forwardDiffers = false;
+         for (int months = 1; months <= 20 * 12; ++months)
+         {
+            Date d = lastDate + new Period(months, TimeUnit.Months);
+            double t = dc.yearFraction(today, d);
+            QAssert.AreEqual(zMax, spliced.zeroRate(d, dc, Compounding.Continuous, Frequency.NoFrequency).value(), 1e-12);
+            QAssert.AreEqual(Math.Exp(-zMax * t), spliced.discount(d), 1e-14);
+            if (Math.Abs(zeroCurve.zeroRate(d, dc, Compounding.Continuous, Frequency.NoFrequency, true).value() - zMax) > 1e-4)
+               forwardDiffers = true;
+         }
+         // sanity check: the default extrapolation of the zero curve is not flat in the zero rate
+         QAssert.IsTrue(forwardDiffers, "zero curve extrapolation unexpectedly flat in the zero rate");
+      }
+
+      [Fact]
+      public void testSplicedObs()
+      {
+         // Testing observability of spliced term structure
+         Date today = new Date(15, Month.March, 2026);
+         Settings.setEvaluationDate(today);
+         DayCounter dc = new Actual365Fixed();
+         Date switchDate = today + new Period(30, TimeUnit.Years);
+         Date testDate = today + new Period(40, TimeUnit.Years);
+
+         RelinkableHandle<YieldTermStructure> h1 = new RelinkableHandle<YieldTermStructure>();
+         SimpleQuote z2 = new SimpleQuote(0.04);
+         YieldTermStructure curve2 = new FlatForward(today, z2, dc);
+         YieldTermStructure spliced = new SplicedYieldTermStructure(h1, new Handle<YieldTermStructure>(curve2), switchDate);
+
+         Flag flag = new Flag();
+         spliced.registerWith(flag.update);
+
+         // relinking curve1
+         SimpleQuote z1 = new SimpleQuote(0.03);
+         YieldTermStructure curve1 = new FlatForward(today, z1, dc);
+         h1.linkTo(curve1);
+         if (!flag.isUp())
+            QAssert.Fail("Observer was not notified of curve1 relinking");
+
+         double t = dc.yearFraction(today, testDate);
+         double tSwitch = dc.yearFraction(today, switchDate);
+         double expected = Math.Exp(-0.03 * tSwitch - 0.04 * (t - tSwitch));
+         QAssert.AreEqual(expected, spliced.discount(testDate), 1e-14);
+
+         // quote change in curve1: the cached anchor must be reset
+         flag.lower();
+         z1.setValue(0.05);
+         if (!flag.isUp())
+            QAssert.Fail("Observer was not notified of curve1 quote change");
+         expected = Math.Exp(-0.05 * tSwitch - 0.04 * (t - tSwitch));
+         QAssert.AreEqual(expected, spliced.discount(testDate), 1e-14);
+         QAssert.AreEqual(Math.Exp(-0.05 * 10.0), spliced.discount(10.0), 1e-14);
+
+         // quote change in curve2
+         flag.lower();
+         z2.setValue(0.06);
+         if (!flag.isUp())
+            QAssert.Fail("Observer was not notified of curve2 quote change");
+         expected = Math.Exp(-0.05 * tSwitch - 0.06 * (t - tSwitch));
+         QAssert.AreEqual(expected, spliced.discount(testDate), 1e-14);
+
+         // relinking curve1 to a different curve
+         flag.lower();
+         h1.linkTo(new FlatForward(today, 0.02, dc));
+         if (!flag.isUp())
+            QAssert.Fail("Observer was not notified of curve1 relinking");
+         expected = Math.Exp(-0.02 * tSwitch - 0.06 * (t - tSwitch));
+         QAssert.AreEqual(expected, spliced.discount(testDate), 1e-14);
+      }
+
+      [Fact]
+      public void testSplicedDayCounterMismatch()
+      {
+         // Testing that spliced term structure requires curves with the same day counter
+         Date today = Settings.evaluationDate();
+         YieldTermStructure curve1 = new FlatForward(today, 0.03, new Actual365Fixed());
+         YieldTermStructure curve2 = new FlatForward(today, 0.04, new Actual360());
+         YieldTermStructure spliced = new SplicedYieldTermStructure(new Handle<YieldTermStructure>(curve1),
+                                                                    new Handle<YieldTermStructure>(curve2),
+                                                                    today + new Period(10, TimeUnit.Years));
+         Assert.ThrowsAny<Exception>(() => spliced.discount(today + new Period(1, TimeUnit.Years)));
+      }
    }
 }
