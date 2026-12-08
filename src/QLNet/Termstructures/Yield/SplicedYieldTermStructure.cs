@@ -17,6 +17,8 @@
  FOR A PARTICULAR PURPOSE.  See the license for more details.
 */
 
+using System.Threading;
+
 namespace QLNet
 {
    /// <summary>
@@ -35,9 +37,29 @@ namespace QLNet
       private Handle<YieldTermStructure> curve1_;
       private Handle<YieldTermStructure> curve2_;
       private Date switchDate_;
-      private double? switchTime_;
-      private double? offset_;
-      private double? anchor_;
+      // Lazily computed splice state. It is published as a single immutable object,
+      // so that concurrent readers see either an empty state or a complete one.
+      // Each update() installs a new empty instance: a thread that started computing
+      // before the reset compares against the old instance and cannot publish stale values.
+      private SpliceState state_ = new SpliceState();
+
+      private sealed class SpliceState
+      {
+         public SpliceState() { }
+
+         public SpliceState(double switchTime, double offset, double? anchor)
+         {
+            IsComputed = true;
+            SwitchTime = switchTime;
+            Offset = offset;
+            Anchor = anchor;
+         }
+
+         public bool IsComputed { get; }
+         public double SwitchTime { get; }
+         public double Offset { get; }
+         public double? Anchor { get; }
+      }
 
       public SplicedYieldTermStructure(Handle<YieldTermStructure> curve1,
                                        Handle<YieldTermStructure> curve2,
@@ -67,24 +89,34 @@ namespace QLNet
 
       protected override double discountImpl(double t)
       {
-         if (switchTime_ == null)
+         SpliceState current = Volatile.Read(ref state_);
+         SpliceState state = current;
+         if (!state.IsComputed)
          {
             Utils.QL_REQUIRE(curve1_.link.dayCounter() == curve2_.link.dayCounter(), () =>
                              "the two curves must have the same day counter");
-            switchTime_ = timeFromReference(switchDate_);
-            offset_ = timeFromReference(curve2_.link.referenceDate());
+            state = new SpliceState(timeFromReference(switchDate_),
+                                    timeFromReference(curve2_.link.referenceDate()),
+                                    null);
+            // publish only if no other thread did it and no update() reset it meanwhile;
+            // in any case this call goes on with its own, complete, local state
+            Interlocked.CompareExchange(ref state_, state, current);
+            current = state;
          }
-         if (t <= switchTime_.Value)
+         if (t <= state.SwitchTime)
             return curve1_.link.discount(t, true);
-         // subtracting offset_ from switchTime_ and t below implicitly assumes
+         // subtracting the offset from the switch time and t below implicitly assumes
          // that the supplied daycount convention is additive such that
          // yearFraction(d1, d3) == yearFraction(d1, d2) + yearFraction(d2, d3).
-         if (anchor_ == null)
+         if (state.Anchor == null)
          {
-            anchor_ = curve1_.link.discount(switchTime_.Value, true) /
-                      curve2_.link.discount(switchTime_.Value - offset_.Value, true);
+            double anchor = curve1_.link.discount(state.SwitchTime, true) /
+                            curve2_.link.discount(state.SwitchTime - state.Offset, true);
+            SpliceState withAnchor = new SpliceState(state.SwitchTime, state.Offset, anchor);
+            Interlocked.CompareExchange(ref state_, withAnchor, current);
+            state = withAnchor;
          }
-         return anchor_.Value * curve2_.link.discount(t - offset_.Value, true);
+         return state.Anchor.Value * curve2_.link.discount(t - state.Offset, true);
       }
 
       #endregion
@@ -93,9 +125,7 @@ namespace QLNet
 
       public override void update()
       {
-         switchTime_ = null;
-         offset_ = null;
-         anchor_ = null;
+         Volatile.Write(ref state_, new SpliceState());
          setupExtrapolation();
          if (!curve1_.empty())
          {
