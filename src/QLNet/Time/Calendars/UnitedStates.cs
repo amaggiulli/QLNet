@@ -515,6 +515,13 @@ namespace QLNet
             // Good Friday 2015, 2021, 2023 , 2026 are early close
             if ((close.DayOfYear == em-3 && y is 2015 or 2021 or 2023 or 2026 )) return true;
 
+            // New Year's Day on a Saturday is not moved to Friday, December 31st,
+            // which stays a business day with an early close (e.g. 2021, 2027;
+            // see <https://www.sifma.org/resources/general/holiday-schedule/>)
+            if (close.Month == (int)Month.December && close.Day == 31
+                && close.DayOfWeek == DayOfWeek.Friday)
+               return true;
+
             return false;
          }
       }
