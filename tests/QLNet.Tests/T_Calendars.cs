@@ -1746,6 +1746,7 @@ namespace TestSuite
       }
 
       [Theory]
+      [InlineData("2021/12/31")]
       [InlineData("2022/12/30")]
       [InlineData("2023/04/07")]
       [InlineData("2023/05/26")]
@@ -1765,6 +1766,12 @@ namespace TestSuite
       [InlineData("2026/11/27")]
       [InlineData("2026/12/24")]
       [InlineData("2026/12/31")]
+      [InlineData("2027/03/25")]
+      [InlineData("2027/05/28")]
+      [InlineData("2027/07/02")]
+      [InlineData("2027/11/26")]
+      [InlineData("2027/12/23")]
+      [InlineData("2027/12/31")]
       public void testUsGovernmentBondMarketEarlyClose(DateTime expectedEarlyClose)
       {
          Calendar c = new UnitedStates(UnitedStates.Market.GovernmentBond);
