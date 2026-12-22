@@ -1724,7 +1724,58 @@ public class CallableBondsTests
                       + "    (sweep from " + sweepStart + " to " + sweepEnd + ")");
    }
 
-   private static CallableFixedRateBond makeExCouponBond(List<double> notionals, CallabilitySchedule calls, Period exCouponPeriod)
+   [Theory]
+   [InlineData(16, 0)]  // last day before the ex-coupon date
+   [InlineData(17, 0)]  // ex-coupon date
+   [InlineData(30, 0)]  // last day before the payment
+   [InlineData(16, 30)]
+   [InlineData(17, 30)]
+   public void testBlackEngineZeroVolatilityWithExCouponPeriod(int settlementDay, int settlementLag)
+   {
+      // Testing the Black engine against the discounted cash flows of a bond which is certainly called,
+      // with the discount curve starting on or before the settlement date
+      var settlement = new Date(settlementDay, Month.November, 2026);
+      var today = settlement - settlementLag;
+      Settings.setEvaluationDate(today);
+
+      var curve = new FlatForward(today, 0.04, new Actual365Fixed());
+      var callDate = new Date(1, Month.December, 2028);
+      var strike = 50.0;
+      var bond = makeExCouponBond(null, [new Callability(new Bond.Price(strike, Bond.Price.Type.Clean),
+         Callability.Type.Call, callDate)], new Period(14, TimeUnit.Days), settlementLag);
+      bond.setPricingEngine(new BlackCallableFixedRateBondEngine(new Handle<Quote>(new SimpleQuote(1.0e-10)),
+         new Handle<YieldTermStructure>(curve)));
+
+      var income = bond.cashflows()
+         .Where(cashflow => cashflow.date() > settlement && cashflow.date() <= callDate && !cashflow.tradingExCoupon(settlement))
+         .Sum(cashflow => cashflow.amount() * curve.discount(cashflow.date()));
+      var expected = (income + strike * curve.discount(callDate)) / curve.discount(settlement);
+
+      QAssert.AreEqual(expected, bond.dirtyPrice(), 1.0e-8);
+   }
+
+   [Theory]
+   [InlineData(Callability.Type.Call)]
+   [InlineData(Callability.Type.Put)]
+   public void testBlackEngineContinuityOnExCouponDate(Callability.Type type)
+   {
+      // Testing that the clean price given by the Black engine does not jump on the ex-coupon date
+      double cleanPrice(int settlementDay)
+      {
+         var today = new Date(settlementDay, Month.November, 2026);
+         Settings.setEvaluationDate(today);
+         var bond = makeExCouponBond(null, [new Callability(new Bond.Price(100.0, Bond.Price.Type.Clean),
+            type, new Date(1, Month.December, 2028))], new Period(14, TimeUnit.Days));
+         bond.setPricingEngine(new BlackCallableFixedRateBondEngine(new Handle<Quote>(new SimpleQuote(0.2)),
+            new Handle<YieldTermStructure>(new FlatForward(today, 0.04, new Actual365Fixed()))));
+         return bond.cleanPrice();
+      }
+
+      QAssert.AreEqual(cleanPrice(16), cleanPrice(17), 0.01);
+   }
+
+   private static CallableFixedRateBond makeExCouponBond(List<double> notionals, CallabilitySchedule calls, Period exCouponPeriod,
+      int settlementDays = 0)
    {
       // 5% semiannual, 1 December 2024 - 1 December 2034; notionals == null selects the bullet constructor
       var schedule = new Schedule(new Date(1, Month.December, 2024), new Date(1, Month.December, 2034),
@@ -1733,9 +1784,9 @@ public class CallableBondsTests
       var dayCounter = new Thirty360(Thirty360.Thirty360Convention.BondBasis);
 
       return notionals == null
-         ? new CallableFixedRateBond(0, 100.0, schedule, [0.05], dayCounter, BusinessDayConvention.Unadjusted,
+         ? new CallableFixedRateBond(settlementDays, 100.0, schedule, [0.05], dayCounter, BusinessDayConvention.Unadjusted,
             100.0, schedule.date(0), calls, exCouponPeriod, new NullCalendar())
-         : new CallableFixedRateBond(0, 100.0, schedule, [0.05], notionals, dayCounter, BusinessDayConvention.Unadjusted,
+         : new CallableFixedRateBond(settlementDays, 100.0, schedule, [0.05], notionals, dayCounter, BusinessDayConvention.Unadjusted,
             100.0, schedule.date(0), calls, exCouponPeriod, new NullCalendar());
    }
 
