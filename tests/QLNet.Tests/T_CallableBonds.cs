@@ -1370,6 +1370,125 @@ public class CallableBondsTests
                       + "    day after:    " + dayAfter);
    }
 
+   private static CallableFixedRateBond makeConstantNotionalBond(bool amortizingConstructor, bool withCalls, Date maturity)
+   {
+      var schedule = new Schedule(new Date(1, Month.December, 2024), maturity,
+         new Period(Frequency.Semiannual), new NullCalendar(), BusinessDayConvention.Unadjusted,
+         BusinessDayConvention.Unadjusted, DateGeneration.Rule.Backward, false);
+      var dayCounter = new Thirty360(Thirty360.Thirty360Convention.BondBasis);
+
+      var calls = new CallabilitySchedule();
+      if (withCalls)
+      {
+         for (var callDate = new Date(1, Month.December, 2026); callDate < maturity; callDate += new Period(1, TimeUnit.Months))
+            calls.Add(new Callability(new Bond.Price(100.0, Bond.Price.Type.Clean), Callability.Type.Call, callDate));
+      }
+
+      return amortizingConstructor
+         ? new CallableFixedRateBond(0, 100.0, schedule, [0.05],
+            Enumerable.Repeat(100.0, schedule.size() - 1).ToList(), dayCounter,
+            BusinessDayConvention.Unadjusted, 100.0, schedule.date(0), calls)
+         : new CallableFixedRateBond(0, 100.0, schedule, [0.05], dayCounter,
+            BusinessDayConvention.Unadjusted, 100.0, schedule.date(0), calls);
+   }
+
+   [Theory]
+   [InlineData(false, 2027)]
+   [InlineData(false, 2042)]
+   [InlineData(true, 2027)]
+   [InlineData(true, 2042)]
+   public void testConstantNotionalAmortizingMatchesBullet(bool withCalls, int maturityYear)
+   {
+      // Testing that a constant notional schedule gives the same results as the bullet bond
+      var today = new Date(15, Month.January, 2025);
+      Settings.setEvaluationDate(today);
+
+      var curveDayCounter = new Actual365Fixed();
+      var termStructure = new Handle<YieldTermStructure>(new FlatForward(today, 0.04, curveDayCounter));
+      var model = new HullWhite(termStructure, 0.03, 0.01);
+
+      (double Price, double Oas, double OasDuration) Calculate(bool amortizingConstructor)
+      {
+         var bond = makeConstantNotionalBond(amortizingConstructor, withCalls, new Date(1, Month.December, maturityYear));
+         bond.setPricingEngine(new TreeCallableFixedRateBondEngine(model, 100, termStructure));
+
+         var price = bond.cleanPrice();
+         var oas = bond.OAS(103.0, termStructure, curveDayCounter, Compounding.Compounded, Frequency.Semiannual);
+         var duration = bond.effectiveDuration(oas, termStructure, curveDayCounter, Compounding.Compounded, Frequency.Semiannual);
+         return (price, oas, duration);
+      }
+
+      var bullet = Calculate(false);
+      var amortizing = Calculate(true);
+
+      if (Math.Abs(amortizing.Price - bullet.Price) > 1.0e-8 ||
+          Math.Abs(amortizing.Oas - bullet.Oas) > 1.0e-8 ||
+          Math.Abs(amortizing.OasDuration - bullet.OasDuration) > 1.0e-5)
+         QAssert.Fail("constant notional schedule does not match the bullet bond (calls: " + withCalls
+                      + ", maturity: " + maturityYear + "):\n"
+                      + "    price:        " + amortizing.Price + " vs " + bullet.Price + "\n"
+                      + "    OAS (bp):     " + amortizing.Oas * 1.0e4 + " vs " + bullet.Oas * 1.0e4 + "\n"
+                      + "    OAS duration: " + amortizing.OasDuration + " vs " + bullet.OasDuration);
+   }
+
+   [Fact]
+   public void testAmortizingCallableArgumentsIncludeFinalCoupon()
+   {
+      // Testing that the last coupon is passed to the engine, and the redemption is not passed twice
+      var today = new Date(15, Month.January, 2025);
+      Settings.setEvaluationDate(today);
+
+      var maturity = new Date(1, Month.December, 2027);
+      var bond = makeConstantNotionalBond(true, false, maturity);
+      var arguments = new CallableBond.Arguments();
+      bond.setupArguments(arguments);
+
+      Assert.Equal(6, arguments.couponDates.Count);
+      Assert.Equal(maturity, arguments.couponDates.Last());
+      Assert.Equal(2.5, arguments.couponAmounts.Last(), 10);
+      Assert.Equal(maturity, arguments.redemptionDate);
+      Assert.Equal(100.0, arguments.redemption, 10);
+   }
+
+   [Theory]
+   [InlineData(2025)]
+   [InlineData(2032)] // after the first sink
+   [InlineData(2034)] // in the last coupon period
+   public void testAmortizingCallableMatchesDiscountedCashflows(int evaluationYear)
+   {
+      // Testing that, without calls, the tree reprices the cash flows of a bond with several sinks
+      var today = new Date(15, Month.July, evaluationYear);
+      Settings.setEvaluationDate(today);
+
+      var curve = new FlatForward(today, 0.04, new Actual365Fixed());
+      var termStructure = new Handle<YieldTermStructure>(curve);
+      var model = new HullWhite(termStructure, 0.03, 0.01);
+
+      var schedule = new Schedule(new Date(1, Month.December, 2024), new Date(1, Month.December, 2034),
+         new Period(Frequency.Semiannual), new NullCalendar(), BusinessDayConvention.Unadjusted,
+         BusinessDayConvention.Unadjusted, DateGeneration.Rule.Backward, false);
+
+      // sinks of 20, 25 and 25 on 1 December 2031, 2032 and 2033, the last 30 at maturity
+      var notionals = new List<double>();
+      for (var i = 0; i < schedule.size() - 1; i++)
+         notionals.Add(i < 14 ? 100.0 : i < 16 ? 80.0 : i < 18 ? 55.0 : 30.0);
+
+      var bond = new CallableFixedRateBond(0, 100.0, schedule, [0.05], notionals,
+         new Thirty360(Thirty360.Thirty360Convention.BondBasis), BusinessDayConvention.Unadjusted,
+         100.0, schedule.date(0));
+      bond.setPricingEngine(new TreeCallableFixedRateBondEngine(model, 100, termStructure));
+
+      var expected = bond.cashflows()
+         .Where(cashflow => cashflow.date() > today)
+         .Sum(cashflow => cashflow.amount() * curve.discount(cashflow.date())) * 100.0 / bond.notional(today);
+      var calculated = bond.dirtyPrice();
+
+      if (Math.Abs(calculated - expected) > 1.0e-8)
+         QAssert.Fail("failed to reprice the cash flows of an amortizing bond on " + today + ":\n"
+                      + "    calculated: " + calculated + "\n"
+                      + "    expected:   " + expected);
+   }
+
    [Fact]
    public void testBlackEngineDeepInTheMoney()
    {
