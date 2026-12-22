@@ -990,7 +990,7 @@ namespace QLNet
       protected List<(Date Date, double Amount)> AggregateDeterministicCashflows(Date settlement)
       {
          return cashflows_
-            .Where(cashflow => !cashflow.hasOccurred(settlement, false) && cashflow != redemption())
+            .Where(cashflow => !cashflow.hasOccurred(settlement, false) && !ReferenceEquals(cashflow, redemption()))
             .GroupBy(cashflow => cashflow.date())
             .Select(group => (group.Key, group.Sum(cashflow => cashflow.amount())))
             .OrderBy(item => item.Key)
