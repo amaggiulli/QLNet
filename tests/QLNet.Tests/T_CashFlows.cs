@@ -266,5 +266,69 @@ namespace TestSuite
          .withFixingDays(null)
          .withNotionals(100.0);
       }
+
+      [Theory]
+      [InlineData(Compounding.Continuous, 1)]   // cum coupon
+      [InlineData(Compounding.Continuous, 27)]  // ex-coupon
+      [InlineData(Compounding.Compounded, 1)]
+      [InlineData(Compounding.Compounded, 27)]
+      [InlineData(Compounding.Simple, 1)]
+      [InlineData(Compounding.Simple, 27)]
+      [InlineData(Compounding.SimpleThenCompounded, 1)]
+      [InlineData(Compounding.SimpleThenCompounded, 27)]
+      public void testYieldBpsMatchesCouponBump(Compounding compounding, int settlementDay)
+      {
+         // Testing yield-based BPS against a one-basis-point coupon increase, with an ex-coupon period
+         Date settlement = new Date(settlementDay, Month.December, 2023);
+         Settings.setEvaluationDate(settlement);
+         Calendar calendar = new NullCalendar();
+         Schedule schedule = new Schedule(new Date(1, Month.January, 2020), new Date(1, Month.January, 2030),
+                                          new Period(Frequency.Semiannual), calendar, BusinessDayConvention.Unadjusted,
+                                          BusinessDayConvention.Unadjusted, DateGeneration.Rule.Backward, false);
+
+         foreach (DayCounter dayCounter in new DayCounter[]
+         {
+            new Actual365Fixed(),
+            new Thirty360(Thirty360.Thirty360Convention.BondBasis),
+            new ActualActual(ActualActual.Convention.ISMA),
+            new ActualActual(ActualActual.Convention.ISMA, schedule)
+         })
+         {
+            FixedRateBond makeBond(double rate) => new FixedRateBond(0, 100.0, schedule, new List<double> { rate },
+               dayCounter, BusinessDayConvention.Unadjusted, 100.0, null, calendar, new Period(7, TimeUnit.Days),
+               calendar, BusinessDayConvention.Unadjusted, false);
+            FixedRateBond bond = makeBond(0.06);
+            InterestRate yield = new InterestRate(0.05, dayCounter, compounding, Frequency.Semiannual);
+
+            double expected = BondFunctions.dirtyPrice(makeBond(0.0601), yield, settlement) -
+                              BondFunctions.dirtyPrice(bond, yield, settlement);
+            QAssert.AreEqual(expected, BondFunctions.bps(bond, yield, settlement), 1.0e-12);
+         }
+      }
+
+      [Theory]
+      [InlineData(Compounding.Simple)]
+      [InlineData(Compounding.SimpleThenCompounded)]
+      [InlineData(Compounding.Compounded)]
+      public void testYieldBpsWithNonCouponCashFlow(Compounding compounding)
+      {
+         // Testing yield-based BPS for a leg with a fee paid before the first coupon
+         Date settlement = new Date(15, Month.January, 2024);
+         DayCounter dayCounter = new Actual365Fixed();
+         Date firstCouponDate = settlement + 180;
+         Date lastCouponDate = settlement + 360;
+         List<CashFlow> makeLeg(double rate) => new List<CashFlow>
+         {
+            new SimpleCashFlow(-3.0, settlement + 90),
+            new FixedRateCoupon(firstCouponDate, 100.0, rate, dayCounter, settlement, firstCouponDate),
+            new FixedRateCoupon(lastCouponDate, 100.0, rate, dayCounter, firstCouponDate, lastCouponDate)
+         };
+         List<CashFlow> leg = makeLeg(0.05);
+         InterestRate yield = new InterestRate(0.09, dayCounter, compounding, Frequency.Semiannual);
+
+         double expected = CashFlows.npv(makeLeg(0.0501), yield, false, settlement) -
+                           CashFlows.npv(leg, yield, false, settlement);
+         QAssert.AreEqual(expected, CashFlows.bps(leg, yield, false, settlement), 1.0e-12);
+      }
    }
 }

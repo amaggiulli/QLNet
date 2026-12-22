@@ -987,9 +987,24 @@ namespace QLNet
          if (npvDate == null)
             npvDate = settlementDate;
 
-         FlatForward flatRate = new FlatForward(settlementDate, yield.rate(), yield.dayCounter(),
-                                                yield.compounding(), yield.frequency());
-         return bps(leg, flatRate, includeSettlementDateFlows, settlementDate, npvDate);
+         // same stepwise discounting used for the NPV given a constant yield
+         double bps = 0.0;
+         double discount = 1.0;
+         Date lastDate = npvDate;
+         DayCounter dc = yield.dayCounter();
+
+         for (int i = 0; i < leg.Count; ++i)
+         {
+            if (leg[i].hasOccurred(settlementDate, includeSettlementDateFlows))
+               continue;
+
+            discount *= yield.discountFactor(getStepwiseDiscountTime(leg[i], dc, npvDate, lastDate));
+            lastDate = leg[i].date();
+
+            if (leg[i] is Coupon coupon && !coupon.tradingExCoupon(settlementDate))
+               bps += coupon.nominal() * coupon.accrualPeriod() * discount;
+         }
+         return Const.BASIS_POINT * bps;
       }
 
       public static double bps(Leg leg, double yield, DayCounter dayCounter, Compounding compounding, Frequency frequency,
