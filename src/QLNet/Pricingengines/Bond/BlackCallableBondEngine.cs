@@ -72,8 +72,9 @@ namespace QLNet
          var fixedLeg = arguments_.cashflows;
          var value = CashFlows.npv(fixedLeg, discountCurve_, false, settle);
          var npv = CashFlows.npv(fixedLeg, discountCurve_, false,  discountCurve_.link.referenceDate());
-         var fwdCashPrice = (value - spotIncome()) /
-                            discountCurve_.link.discount(exerciseDate);
+         // both value and income are discounted to the settlement date
+         var fwdCashPrice = (value - spotIncome()) *
+                            discountCurve_.link.discount(settle) / discountCurve_.link.discount(exerciseDate);
          var cashStrike = arguments_.callabilityPrices[0] * arguments_.faceAmount / 100.0;
          var type = (arguments_.putCallSchedule[0].type() ==
                      Callability.Type.Call ? Option.Type.Call : Option.Type.Put);
@@ -117,7 +118,8 @@ namespace QLNet
 
          /* the following assumes
             1. cashflows are in ascending order !
-            2. income = coupons paid between settlementDate() and put/call date
+            2. income = coupons paid between settlementDate() and put/call date,
+               excluding the ones already trading ex-coupon at settlement
          */
          var income = 0.0;
          for (var i = 0; i < cf.Count - 1; ++i)
@@ -126,8 +128,9 @@ namespace QLNet
             {
                if (cf[i].hasOccurred(optionMaturity, false))
                {
-                  income += cf[i].amount() *
-                            discountCurve_.link.discount(cf[i].date());
+                  if (!cf[i].tradingExCoupon(settlement))
+                     income += cf[i].amount() *
+                               discountCurve_.link.discount(cf[i].date());
                }
                else
                {
