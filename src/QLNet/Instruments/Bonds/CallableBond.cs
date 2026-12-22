@@ -167,7 +167,7 @@ namespace QLNet
 
             for (int i = 0; i < cfs.Count; i++)
             {
-               if (!cfs[i].hasOccurred(settlement, false))
+               if (!cfs[i].hasOccurred(settlement, false) && !cfs[i].tradingExCoupon(settlement))
                {
                   if (cfs[i] is QLNet.FixedRateCoupon)
                   {
@@ -990,7 +990,9 @@ namespace QLNet
       protected List<(Date Date, double Amount)> AggregateDeterministicCashflows(Date settlement)
       {
          return cashflows_
-            .Where(cashflow => !cashflow.hasOccurred(settlement, false) && !ReferenceEquals(cashflow, redemption()))
+            .Where(cashflow => !cashflow.hasOccurred(settlement, false) &&
+                               !cashflow.tradingExCoupon(settlement) &&
+                               !ReferenceEquals(cashflow, redemption()))
             .GroupBy(cashflow => cashflow.date())
             .Select(group => (group.Key, group.Sum(cashflow => cashflow.amount())))
             .OrderBy(item => item.Key)
@@ -1046,7 +1048,9 @@ namespace QLNet
             {
                if (cashflows_[i] is Coupon coupon)
                {
-                  return coupon.accruedAmount(settlement);
+                  var accruedAmount = coupon.accruedAmount(settlement);
+                  // as in callAccrued(): a call pays the interest accrued since the last payment date
+                  return coupon.tradingExCoupon(settlement) ? coupon.amount() + accruedAmount : accruedAmount;
                }
 
                return 0.0;
