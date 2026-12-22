@@ -1724,6 +1724,162 @@ public class CallableBondsTests
                       + "    (sweep from " + sweepStart + " to " + sweepEnd + ")");
    }
 
+   private static CallableFixedRateBond makeExCouponBond(List<double> notionals, CallabilitySchedule calls, Period exCouponPeriod)
+   {
+      // 5% semiannual, 1 December 2024 - 1 December 2034; notionals == null selects the bullet constructor
+      var schedule = new Schedule(new Date(1, Month.December, 2024), new Date(1, Month.December, 2034),
+         new Period(Frequency.Semiannual), new NullCalendar(), BusinessDayConvention.Unadjusted,
+         BusinessDayConvention.Unadjusted, DateGeneration.Rule.Backward, false);
+      var dayCounter = new Thirty360(Thirty360.Thirty360Convention.BondBasis);
+
+      return notionals == null
+         ? new CallableFixedRateBond(0, 100.0, schedule, [0.05], dayCounter, BusinessDayConvention.Unadjusted,
+            100.0, schedule.date(0), calls, exCouponPeriod, new NullCalendar())
+         : new CallableFixedRateBond(0, 100.0, schedule, [0.05], notionals, dayCounter, BusinessDayConvention.Unadjusted,
+            100.0, schedule.date(0), calls, exCouponPeriod, new NullCalendar());
+   }
+
+   // sinks of 20 on 1 December 2026, 30 on 1 December 2029 and 20 on 1 December 2032, the last 30 at maturity
+   private static List<double> makeSinkingNotionals()
+   {
+      return Enumerable.Range(0, 20).Select(i => i < 4 ? 100.0 : i < 10 ? 80.0 : i < 16 ? 50.0 : 30.0).ToList();
+   }
+
+   [Theory]
+   [InlineData(false, 16)] // last day before the ex-coupon date
+   [InlineData(false, 17)] // ex-coupon date
+   [InlineData(false, 30)] // last day before the payment
+   [InlineData(true, 16)]
+   [InlineData(true, 17)]
+   [InlineData(true, 30)]
+   public void testExCouponSettlementMatchesDiscountedCashflows(bool sinking, int settlementDay)
+   {
+      // Testing that a coupon trading ex-coupon at settlement is not priced, while the principal paid on the same date is
+      var today = new Date(settlementDay, Month.November, 2026);
+      Settings.setEvaluationDate(today);
+
+      var curve = new FlatForward(today, 0.04, new Actual365Fixed());
+      var termStructure = new Handle<YieldTermStructure>(curve);
+      var model = new HullWhite(termStructure, 0.03, 0.01);
+
+      var bond = makeExCouponBond(sinking ? makeSinkingNotionals() : null, null, new Period(14, TimeUnit.Days));
+      bond.setPricingEngine(new TreeCallableFixedRateBondEngine(model, 100, termStructure));
+
+      var expected = bond.cashflows()
+         .Where(cashflow => cashflow.date() > today && !cashflow.tradingExCoupon(today))
+         .Sum(cashflow => cashflow.amount() * curve.discount(cashflow.date())) * 100.0 / bond.notional(today);
+      var calculated = bond.dirtyPrice();
+
+      if (Math.Abs(calculated - expected) > 1.0e-8)
+         QAssert.Fail("failed to reprice the cash flows of a bond settling on " + today + ":\n"
+                      + "    calculated: " + calculated + "\n"
+                      + "    expected:   " + expected);
+   }
+
+   [Theory]
+   [InlineData(false)]
+   [InlineData(true)]
+   public void testExCouponSettlementOas(bool sinking)
+   {
+      // Testing that settling ex-coupon leaves the OAS in line with the same callable bond without an ex-coupon period
+      var today = new Date(24, Month.November, 2026);
+      Settings.setEvaluationDate(today);
+
+      var dayCounter = new Actual365Fixed();
+      var termStructure = new Handle<YieldTermStructure>(new FlatForward(today, 0.04, dayCounter));
+      var model = new HullWhite(termStructure, 0.03, 0.01);
+
+      double CalculateOas(Period exCouponPeriod)
+      {
+         var calls = new CallabilitySchedule();
+         for (var year = 2027; year < 2034; year++)
+            calls.Add(new Callability(new Bond.Price(100.0, Bond.Price.Type.Clean), Callability.Type.Call,
+               new Date(1, Month.December, year)));
+
+         var bond = makeExCouponBond(sinking ? makeSinkingNotionals() : null, calls, exCouponPeriod);
+         bond.setPricingEngine(new TreeCallableFixedRateBondEngine(model, 100, termStructure));
+         return bond.OAS(101.0, termStructure, dayCounter, Compounding.Compounded, Frequency.Semiannual) * 1.0e4;
+      }
+
+      var exCoupon = CalculateOas(new Period(14, TimeUnit.Days));
+      var cumCoupon = CalculateOas(null);
+
+      // the two differ only by the discounting of one coupon over a week
+      if (Math.Abs(exCoupon - cumCoupon) > 1.0)
+         QAssert.Fail("OAS jumps when the bond settles ex-coupon:\n"
+                      + "    OAS (bp) with an ex-coupon period:    " + exCoupon + "\n"
+                      + "    OAS (bp) without an ex-coupon period: " + cumCoupon);
+   }
+
+   [Theory]
+   [InlineData(10)] // settling cum-coupon
+   [InlineData(24)] // settling ex-coupon
+   public void testConstantNotionalAmortizingMatchesBulletWithExCouponCall(int settlementDay)
+   {
+      // Testing that a clean call inside a later ex-coupon period has the same dirty price in both constructors
+      var today = new Date(settlementDay, Month.November, 2026);
+      Settings.setEvaluationDate(today);
+
+      var dayCounter = new Actual365Fixed();
+      var termStructure = new Handle<YieldTermStructure>(new FlatForward(today, 0.04, dayCounter));
+      var model = new HullWhite(termStructure, 0.03, 0.01);
+
+      (double CallPrice, double Price, double Oas) Calculate(List<double> notionals)
+      {
+         var calls = new CallabilitySchedule
+         {
+            new Callability(new Bond.Price(100.0, Bond.Price.Type.Clean), Callability.Type.Call, new Date(24, Month.May, 2028))
+         };
+         var bond = makeExCouponBond(notionals, calls, new Period(14, TimeUnit.Days));
+         bond.setPricingEngine(new TreeCallableFixedRateBondEngine(model, 100, termStructure));
+
+         var arguments = new CallableBond.Arguments();
+         bond.setupArguments(arguments);
+         return (arguments.callabilityPrices[0], bond.dirtyPrice(),
+            bond.OAS(101.0, termStructure, dayCounter, Compounding.Compounded, Frequency.Semiannual));
+      }
+
+      var bullet = Calculate(null);
+      var amortizing = Calculate(Enumerable.Repeat(100.0, 20).ToList());
+
+      // 173 days of accrued on a 30/360 basis
+      Assert.Equal(100.0 + 5.0 * 173 / 360, bullet.CallPrice, 8);
+      Assert.Equal(bullet.CallPrice, amortizing.CallPrice, 8);
+      Assert.Equal(bullet.Price, amortizing.Price, 8);
+      Assert.Equal(bullet.Oas, amortizing.Oas, 8);
+   }
+
+   [Theory]
+   [InlineData(29, 0.0749518, 106.8021978)] // last cum-coupon day
+   [InlineData(30, 0.0749618, 102.8241758)] // ex-coupon date
+   [InlineData(31, 0.0749599, 102.8461538)]
+   public void testExCouponGiltOnCallableTree(int settlementDay, double yield, double expected)
+   {
+      // Testing the callable tree, without calls, against the market values of T_Bonds.testExCouponGilt
+      var today = new Date(settlementDay, Month.May, 2013);
+      Settings.setEvaluationDate(today);
+
+      var calendar = new UnitedKingdom();
+      var issueDate = new Date(29, Month.February, 1996);
+      var schedule = new Schedule(issueDate, new Date(7, Month.June, 2021), new Period(6, TimeUnit.Months),
+         new NullCalendar(), BusinessDayConvention.Unadjusted, BusinessDayConvention.Unadjusted,
+         DateGeneration.Rule.Forward, true, new Date(7, Month.June, 1996));
+      var bond = new CallableFixedRateBond(0, 100.0, schedule, [0.08],
+         new ActualActual(ActualActual.Convention.ISMA), BusinessDayConvention.Unadjusted, 100.0, issueDate, null,
+         new Period(6, TimeUnit.Days), calendar);
+
+      var termStructure = new Handle<YieldTermStructure>(
+         new FlatForward(today, yield, new Actual365Fixed(), Compounding.Compounded, Frequency.Semiannual));
+      bond.setPricingEngine(new TreeCallableFixedRateBondEngine(new HullWhite(termStructure, 0.03, 0.01), 100, termStructure));
+
+      // the flat Actual/365 curve only approximates the ISMA yield convention
+      var calculated = bond.dirtyPrice();
+      if (Math.Abs(calculated - expected) > 0.05)
+         QAssert.Fail("failed to reproduce the gilt dirty price settling on " + today + ":\n"
+                      + "    calculated: " + calculated + "\n"
+                      + "    expected:   " + expected);
+   }
+
    [Fact]
    public void testIncompleteCallerSuppliedGridIsRejected()
    {
