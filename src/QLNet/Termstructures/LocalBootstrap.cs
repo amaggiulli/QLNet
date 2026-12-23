@@ -64,7 +64,8 @@ namespace QLNet
 
          curve_.interpolation_.update();
 
-         var penalties = rateHelpers_.GetRange(start_, localisation_).Select(c => Math.Abs(c.quoteError())).ToList();
+         // signed errors: their absolute value is not differentiable at the solution, which stalls the solver
+         var penalties = rateHelpers_.GetRange(start_, localisation_).Select(c => c.quoteError()).ToList();
          return new Vector(penalties);
       }
    }
