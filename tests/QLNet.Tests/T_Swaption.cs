@@ -556,30 +556,6 @@ namespace TestSuite
                swap_u365.setPricingEngine(swapEngine);
                swap_a365.setPricingEngine(swapEngine);
 
-               List<CashFlow> swapFixedLeg_u360 = swap_u360.fixedLeg();
-               List<CashFlow> swapFixedLeg_a360 = swap_a360.fixedLeg();
-               List<CashFlow> swapFixedLeg_u365 = swap_u365.fixedLeg();
-               List<CashFlow> swapFixedLeg_a365 = swap_a365.fixedLeg();
-
-               // FlatForward curves
-               // FLOATING_POINT_EXCEPTION
-               Handle<YieldTermStructure> termStructure_u360  = new Handle<YieldTermStructure>(
-                  new FlatForward(vars.settlement, swap_u360.fairRate(),
-                                  new Thirty360(Thirty360.Thirty360Convention.BondBasis), Compounding.Compounded,
-                                  vars.fixedFrequency));
-               Handle<YieldTermStructure> termStructure_a360 = new Handle<YieldTermStructure>(
-                  new FlatForward(vars.settlement, swap_a360.fairRate(),
-                                  new Thirty360(Thirty360.Thirty360Convention.BondBasis), Compounding.Compounded,
-                                  vars.fixedFrequency));
-               Handle<YieldTermStructure> termStructure_u365 = new Handle<YieldTermStructure>(
-                  new FlatForward(vars.settlement, swap_u365.fairRate(),
-                                  new Actual365Fixed(), Compounding.Compounded,
-                                  vars.fixedFrequency));
-               Handle<YieldTermStructure> termStructure_a365 = new Handle<YieldTermStructure>(
-                  new FlatForward(vars.settlement, swap_a365.fairRate(),
-                                  new Actual365Fixed(), Compounding.Compounded,
-                                  vars.fixedFrequency));
-
                // Annuity calculated by swap method fixedLegBPS().
                // Fixed leg conventions: Unadjusted, 30/360
                double annuity_u360 = swap_u360.fixedLegBPS() / 0.0001;
@@ -598,40 +574,21 @@ namespace TestSuite
                annuity_u365 = swap_u365.swapType == VanillaSwap.Type.Payer ?
                               -annuity_u365 : annuity_u365;
 
-               // Calculation of Modified Annuity (cash settlement)
+               // Calculation of Modified Annuity (cash settlement), i.e. the value of the fixed leg
+               // discounted at the fair rate, divided by the strike. The leg must be discounted
+               // from one cash flow to the next as in the engine: with 30/360 a period can have
+               // a different length when it is split
+               double cashAnnuity(VanillaSwap swap, DayCounter dayCounter) =>
+                  CashFlows.npv(swap.fixedLeg(), new InterestRate(swap.fairRate(), dayCounter, Compounding.Compounded,
+                     vars.fixedFrequency), false, vars.settlement) / strike;
                // Fixed leg conventions of swap: unadjusted, 30/360
-               double cashannuity_u360 = 0.0;
-               int k;
-               for (k = 0; k < swapFixedLeg_u360.Count; k++)
-               {
-                  cashannuity_u360 += swapFixedLeg_u360[k].amount() / strike
-                                      * termStructure_u360.currentLink().discount(
-                                         swapFixedLeg_u360[k].date());
-               }
+               double cashannuity_u360 = cashAnnuity(swap_u360, new Thirty360(Thirty360.Thirty360Convention.BondBasis));
                // Fixed leg conventions of swap: unadjusted, act/365
-               double cashannuity_u365 = 0.0;
-               for (k = 0; k < swapFixedLeg_u365.Count; k++)
-               {
-                  cashannuity_u365 += swapFixedLeg_u365[k].amount() / strike
-                                      * termStructure_u365.currentLink().discount(
-                                         swapFixedLeg_u365[k].date());
-               }
+               double cashannuity_u365 = cashAnnuity(swap_u365, new Actual365Fixed());
                // Fixed leg conventions of swap: modified following, 30/360
-               double cashannuity_a360 = 0.0;
-               for (k = 0; k < swapFixedLeg_a360.Count; k++)
-               {
-                  cashannuity_a360 += swapFixedLeg_a360[k].amount() / strike
-                                      * termStructure_a360.currentLink().discount(
-                                         swapFixedLeg_a360[k].date());
-               }
+               double cashannuity_a360 = cashAnnuity(swap_a360, new Thirty360(Thirty360.Thirty360Convention.BondBasis));
                // Fixed leg conventions of swap: modified following, act/365
-               double cashannuity_a365 = 0.0;
-               for (k = 0; k < swapFixedLeg_a365.Count; k++)
-               {
-                  cashannuity_a365 += swapFixedLeg_a365[k].amount() / strike
-                                      * termStructure_a365.currentLink().discount(
-                                         swapFixedLeg_a365[k].date());
-               }
+               double cashannuity_a365 = cashAnnuity(swap_a365, new Actual365Fixed());
 
                // Swaptions: underlying swap fixed leg conventions:
                // unadjusted, 30/360
