@@ -87,10 +87,23 @@
     - ps: ./dotnet-install.ps1 -Channel 10.0 -InstallDir "$env:ProgramFiles\dotnet"
   before_build:
   - cmd: "dotnet tool install --global dotnet-sonarscanner"
-  - cmd: "SET runner_args=\"\""
-  - cmd: "if \"%APPVEYOR_PULL_REQUEST_NUMBER%\"==\"\" SET runner_args=%sonar_commit_new%"
-  - cmd: "if not \"%APPVEYOR_PULL_REQUEST_NUMBER%\"==\"\" SET runner_args=%sonar_pr_new%"
-  - cmd: "dotnet sonarscanner begin %runner_args% /d:sonar.projectBaseDir=%CD%"
+  - ps: |
+      $ErrorActionPreference = 'Stop'
+      # AppVeyor can withhold the token from pull requests opened from forks: skip Sonar instead of failing
+      Set-AppveyorBuildVariable -Name 'sonar_enabled' -Value $(if ($env:sonar_token_new) { 'true' } else { 'false' })
+      $sonarArgs = '/k:QLNet /o:qlnet /d:sonar.host.url=https://sonarcloud.io' +
+        " /d:sonar.cs.opencover.reportsPaths=tests/*/TestResults/*/coverage.opencover.xml /d:sonar.projectBaseDir=$env:APPVEYOR_BUILD_FOLDER"
+      if ($env:APPVEYOR_PULL_REQUEST_NUMBER) {
+        # AppVeyor is not a CI that SonarQube Cloud detects: pass the pull request explicitly, otherwise the
+        # analysis of the PR merge commit is stored as an analysis of the main branch.
+        # The source branch name is chosen by the PR author: keep only characters that are safe on the cmd line
+        $branch = $env:APPVEYOR_PULL_REQUEST_HEAD_REPO_BRANCH -replace '[^A-Za-z0-9._/-]', '_'
+        $sonarArgs += " /d:sonar.pullrequest.key=$([int]$env:APPVEYOR_PULL_REQUEST_NUMBER) /d:sonar.pullrequest.branch=$branch /d:sonar.pullrequest.base=develop"
+      } else {
+        $sonarArgs += " /v:$env:APPVEYOR_BUILD_NUMBER"
+      }
+      Set-AppveyorBuildVariable -Name 'sonar_args' -Value $sonarArgs
+  - cmd: "if \"%sonar_enabled%\"==\"true\" dotnet sonarscanner begin %sonar_args% /d:sonar.token=%sonar_token_new%"
   build_script:
    - cmd:  dotnet build -c Release
   artifacts:
@@ -108,7 +121,7 @@
     - cmd: dotnet test -v=normal --no-build -p:Configuration=Release --collect "XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
   after_test:
     - cmd: if exist C:\projects\qlnet_develop\.sonarqube\out\sonar-project.properties (echo FOUND) else (echo MISSING)
-    - cmd: dotnet sonarscanner end /d:sonar.login=%sonar_token_new%  
+    - cmd: if "%sonar_enabled%"=="true" dotnet sonarscanner end /d:sonar.token=%sonar_token_new%
     - cmd: dotnet pack src/qlnet/qlnet.csproj -c Release -o ./
   deploy:
     - provider: NuGet
