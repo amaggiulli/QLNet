@@ -18,7 +18,6 @@
 */
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace QLNet
 {
@@ -66,11 +65,15 @@ namespace QLNet
          var a = (Vector)o;
          Utils.QL_REQUIRE(mesher_.layout().size() == a.size(),()=> "inconsistent array dimensions");
 
-         var iter = averageTimes_.Find(x => x.Equals(t));
-         var nTimes = averageTimes_.FindAll(x => x.Equals(t)).Count;
-         if (nTimes > 0)
+         // The solver passes back the stopping times unchanged, so an exact match is safe.
+         // The average times are sorted: repeated fixings are next to each other.
+         var first = averageTimes_.IndexOf(t);
+         if (first >= 0)
          {
-            var iT = iter - averageTimes_.First() + 1 + pastFixings_;
+            var last = averageTimes_.LastIndexOf(t);
+            var nTimes = last - first + 1;
+            // number of fixings up to and including time t
+            var iT = last + 1 + pastFixings_;
             var averageDirection = equityDirection_ == 0 ? 1 : 0;
             var xSpacing = mesher_.layout().spacing()[equityDirection_];
             var aSpacing = mesher_.layout().spacing()[averageDirection];

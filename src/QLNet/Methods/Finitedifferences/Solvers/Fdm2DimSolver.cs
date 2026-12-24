@@ -45,8 +45,8 @@ namespace QLNet
          initialValues_ =  new InitializedList<double>(solverDesc.mesher.layout().size());
          resultValues_ = new Matrix(solverDesc.mesher.layout().dim()[1], solverDesc.mesher.layout().dim()[0]);
 
-         x_= new InitializedList<double>(solverDesc.mesher.layout().dim()[0]);
-         y_ = new InitializedList<double>(solverDesc.mesher.layout().dim()[1]);
+         x_ = new List<double>(solverDesc.mesher.layout().dim()[0]);
+         y_ = new List<double>(solverDesc.mesher.layout().dim()[1]);
 
          var layout = solverDesc.mesher.layout();
          var endIter = layout.end();

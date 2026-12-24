@@ -40,7 +40,8 @@ namespace QLNet
             "Running average requires at least one past fixing");
 
          // 1. Mesher
-         var payoff = new StrikedTypePayoff(arguments_.payoff);
+         var payoff = arguments_.payoff as StrikedTypePayoff
+                      ?? throw new ArgumentException("non-striked payoff given");
          var maturity = process.time(arguments_.exercise.lastDate());
          var equityMesher = new FdmBlackScholesMesher(xGrid, process, maturity, payoff.strike());
 
