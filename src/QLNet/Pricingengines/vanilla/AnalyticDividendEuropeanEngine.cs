@@ -43,12 +43,27 @@ namespace QLNet
          Utils.QL_REQUIRE(payoff != null, () => "non-striked payoff given");
 
          Date settlementDate = process_.riskFreeRate().link.referenceDate();
-         double riskless = 0.0;
-         int i;
-         for (i = 0; i < arguments_.cashFlow.Count; i++)
-            if (arguments_.cashFlow[i].date() >= settlementDate)
-               riskless += arguments_.cashFlow[i].amount() *
-                           process_.riskFreeRate().link.discount(arguments_.cashFlow[i].date());
+         DayCounter rfdc = process_.riskFreeRate().link.dayCounter();
+         DayCounter dydc = process_.dividendYield().link.dayCounter();
+
+         double riskless = 0.0, delta_theta = 0.0, delta_rho = 0.0;
+         foreach (Dividend dividend in arguments_.cashFlow)
+         {
+            Date d = dividend.date();
+            if (d >= settlementDate)
+            {
+               // spot equivalent of the dividend, net of the dividend yield up to its payment
+               double discounted = dividend.amount() *
+                                   process_.riskFreeRate().link.discount(d) /
+                                   process_.dividendYield().link.discount(d);
+
+               riskless += discounted;
+               delta_theta -= discounted *
+                              (process_.riskFreeRate().link.zeroRate(d, rfdc, Compounding.Continuous, Frequency.Annual).value() -
+                               process_.dividendYield().link.zeroRate(d, dydc, Compounding.Continuous, Frequency.Annual).value());
+               delta_rho += discounted * process_.time(d);
+            }
+         }
 
          double spot = process_.stateVariable().link.value() - riskless;
          Utils.QL_REQUIRE(spot > 0.0, () => "negative or null underlying after subtracting dividends");
@@ -66,25 +81,10 @@ namespace QLNet
          results_.delta = black.delta(spot);
          results_.gamma = black.gamma(spot);
 
-         DayCounter rfdc  = process_.riskFreeRate().link.dayCounter();
          DayCounter voldc = process_.blackVolatility().link.dayCounter();
          double t = voldc.yearFraction(process_.blackVolatility().link.referenceDate(), arguments_.exercise.lastDate());
          results_.vega = black.vega(t);
 
-         double delta_theta = 0.0, delta_rho = 0.0;
-         for (i = 0; i < arguments_.cashFlow.Count; i++)
-         {
-            Date d = arguments_.cashFlow[i].date();
-            if (d >= settlementDate)
-            {
-               delta_theta -= arguments_.cashFlow[i].amount() *
-                              process_.riskFreeRate().link.zeroRate(d, rfdc, Compounding.Continuous, Frequency.Annual).value() *
-                              process_.riskFreeRate().link.discount(d);
-               double t1 = process_.time(d);
-               delta_rho += arguments_.cashFlow[i].amount() * t1 *
-                            process_.riskFreeRate().link.discount(t1);
-            }
-         }
          t = process_.time(arguments_.exercise.lastDate());
          try
          {
