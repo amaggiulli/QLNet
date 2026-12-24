@@ -1084,6 +1084,72 @@ namespace TestSuite
                            qRate.value(), rRate.value(), today_,
                            vol.value(), expected, calculated, tolerance);
             }
+
+            if (l.fixings < 100)
+            {
+               // consistency check of the PDE engine
+               option.setPricingEngine(new FdBlackScholesAsianEngine(stochProcess, 100, 100, 100));
+               calculated = option.NPV();
+               if (Math.Abs(calculated - expected) > tolerance)
+               {
+                  REPORT_FAILURE("FD value", averageType, runningSum, pastFixings,
+                              fixingDates, payoff, exercise, spot.value(),
+                              qRate.value(), rRate.value(), today_,
+                              vol.value(), expected, calculated, tolerance);
+               }
+            }
+         }
+      }
+
+      [Theory]
+      [InlineData(0, 1)]
+      [InlineData(0, 2)]
+      [InlineData(0, 3)]
+      [InlineData(1, 1)]
+      [InlineData(3, 1)]
+      [InlineData(3, 2)]
+      public void testFdArithmeticAverageWithFixingsAtMaturity(int pastFixings, int fixingsAtMaturity)
+      {
+         // Testing the finite-difference arithmetic average-price engine against the Black-Scholes formula
+
+         // When all the remaining fixings are on the exercise date, the average is
+         // (A + m S) / (n + m) and the option is a scaled European option on S with an adjusted strike.
+         Settings.setEvaluationDate(today_);
+         DayCounter dc = new Actual360();
+         var process = new BlackScholesMertonProcess(
+            new Handle<Quote>(new SimpleQuote(100.0)),
+            new Handle<YieldTermStructure>(Utilities.flatRate(today_, 0.03, dc)),
+            new Handle<YieldTermStructure>(Utilities.flatRate(today_, 0.06, dc)),
+            new Handle<BlackVolTermStructure>(Utilities.flatVol(today_, 0.20, dc)));
+
+         const double strike = 101.0;
+         var runningSum = 98.0 * pastFixings;
+         Date maturity = today_ + 270;
+         var fixingDates = Enumerable.Repeat(maturity, fixingsAtMaturity).ToList();
+         Exercise exercise = new EuropeanExercise(maturity);
+
+         double totalFixings = pastFixings + fixingsAtMaturity;
+         var weight = fixingsAtMaturity / totalFixings;
+         var adjustedStrike = (strike * totalFixings - runningSum) / fixingsAtMaturity;
+
+         foreach (var type in new[] { Option.Type.Call, Option.Type.Put })
+         {
+            var european = new VanillaOption(new PlainVanillaPayoff(type, adjustedStrike), exercise);
+            european.setPricingEngine(new AnalyticEuropeanEngine(process));
+            var expected = weight * european.NPV();
+
+            StrikedTypePayoff payoff = new PlainVanillaPayoff(type, strike);
+            var option = new DiscreteAveragingAsianOption(Average.Type.Arithmetic, runningSum, pastFixings,
+               fixingDates, payoff, exercise);
+            option.setPricingEngine(new FdBlackScholesAsianEngine(process, 100, 200, 200));
+            var calculated = option.NPV();
+
+            const double tolerance = 1.0e-2;
+            if (Math.Abs(calculated - expected) > tolerance)
+            {
+               REPORT_FAILURE("value", Average.Type.Arithmetic, runningSum, pastFixings, fixingDates, payoff,
+                  exercise, 100.0, 0.03, 0.06, today_, 0.20, expected, calculated, tolerance);
+            }
          }
       }
 
