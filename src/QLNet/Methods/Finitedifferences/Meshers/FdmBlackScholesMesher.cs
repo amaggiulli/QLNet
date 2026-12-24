@@ -1,5 +1,6 @@
 ﻿/*
  Copyright (C) 2017, 2020 Jean-Camille Tournier (jean-camille.tournier@avivainvestors.com)
+ Copyright (C) 2026 Andrea Maggiulli (a.maggiulli@gmail.com)
 
  This file is part of QLNet Project https://github.com/amaggiulli/qlnet
 
@@ -106,13 +107,12 @@ namespace QLNet
 
          dividendSchedule = dividendSchedule == null ? new DividendSchedule() : dividendSchedule;
          List<pair_double> intermediateSteps = new List<pair_double>();
-         for (int i = 0; i < dividendSchedule.Count
-              && process.time(dividendSchedule[i].date()) <= maturity; ++i)
-            intermediateSteps.Add(
-               new pair_double(
-                  process.time(dividendSchedule[i].date()),
-                  dividendSchedule[i].amount()
-               ));
+         foreach (Dividend dividend in dividendSchedule)
+         {
+            double t = process.time(dividend.date());
+            if (t <= maturity && t >= 0.0)
+               intermediateSteps.Add(new pair_double(t, dividend.amount()));
+         }
 
          int intermediateTimeSteps = (int)Math.Max(2, 24.0 * maturity);
          for (int i = 0; i < intermediateTimeSteps; ++i)
