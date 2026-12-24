@@ -914,5 +914,413 @@ namespace TestSuite
             testFdDegenerate<FDDividendAmericanEngine>(today, exercise);
          }
       }
+
+      // European price in the escrowed dividend model: Black-Scholes on the spot net of the
+      // present value of the dividends. AnalyticDividendEuropeanEngine is not used because it
+      // does not take the dividend yield into account when discounting the dividends.
+      private static VanillaOption escrowedEuropeanOption(StrikedTypePayoff payoff, Date maturity,
+                                                          GeneralizedBlackScholesProcess process,
+                                                          List<Date> dividendDates, List<double> dividends)
+      {
+         double spot = process.x0();
+         for (int i = 0; i < dividendDates.Count; i++)
+            spot -= dividends[i] * process.riskFreeRate().link.discount(dividendDates[i])
+                    / process.dividendYield().link.discount(dividendDates[i]);
+
+         var escrowedProcess = new BlackScholesMertonProcess(new Handle<Quote>(new SimpleQuote(spot)),
+                                                             process.dividendYield(), process.riskFreeRate(),
+                                                             process.blackVolatility());
+         var option = new VanillaOption(payoff, new EuropeanExercise(maturity));
+         option.setPricingEngine(new AnalyticEuropeanEngine(escrowedProcess));
+         return option;
+      }
+
+      private static IPricingEngine fdEngine(GeneralizedBlackScholesProcess process, int tGrid, int xGrid,
+                                             FdBlackScholesVanillaEngine.CashDividendModel model,
+                                             int dampingSteps = 0)
+      {
+         return new MakeFdBlackScholesVanillaEngine(process)
+                .withTGrid(tGrid)
+                .withXGrid(xGrid)
+                .withDampingSteps(dampingSteps)
+                .withCashDividendModel(model)
+                .getAsPricingEngine();
+      }
+
+      private static BlackScholesMertonProcess flatProcess(Date today, double spot, double q, double r,
+                                                           Quote vol, DayCounter dc)
+      {
+         return new BlackScholesMertonProcess(new Handle<Quote>(new SimpleQuote(spot)),
+                                              new Handle<YieldTermStructure>(Utilities.flatRate(today, q, dc)),
+                                              new Handle<YieldTermStructure>(Utilities.flatRate(today, r, dc)),
+                                              new Handle<BlackVolTermStructure>(Utilities.flatVol(today, vol, dc)));
+      }
+
+      private static void checkClose(string what, double calculated, double expected, double tolerance)
+      {
+         double error = Math.Abs(calculated - expected);
+         if (!(error <= tolerance))
+            QAssert.Fail("Failed to reproduce " + what
+                         + "\n    calculated: " + calculated
+                         + "\n    expected:   " + expected
+                         + "\n    difference: " + error
+                         + "\n    tolerance:  " + tolerance);
+      }
+
+      [Theory]
+      [InlineData(Option.Type.Put)]
+      [InlineData(Option.Type.Call)]
+      public void testEscrowedDividendModel(Option.Type type)
+      {
+         // Testing finite-difference European engine with the escrowed dividend model...
+         using (SavedSettings backup = new SavedSettings())
+         {
+            Date today = new Date(12, Month.October, 2019);
+            Settings.setEvaluationDate(today);
+            var process = flatProcess(today, 100.0, 0.063, 0.094, new SimpleQuote(0.3), new Actual365Fixed());
+
+            Date maturity = today + new Period(1, TimeUnit.Years);
+            var payoff = new PlainVanillaPayoff(type, 100.0);
+            var dividendDates = new List<Date> { today + new Period(3, TimeUnit.Months), today + new Period(9, TimeUnit.Months) };
+            var dividends = new List<double> { 8.3, 6.8 };
+
+            var reference = escrowedEuropeanOption(payoff, maturity, process, dividendDates, dividends);
+
+            var option = new DividendVanillaOption(payoff, new EuropeanExercise(maturity), dividendDates, dividends);
+
+            // both the builder and the two constructors must honour the dividend model
+            const FdBlackScholesVanillaEngine.CashDividendModel escrowed = FdBlackScholesVanillaEngine.CashDividendModel.Escrowed;
+            var engines = new List<IPricingEngine>
+            {
+               fdEngine(process, 50, 200, escrowed, 1),
+               new FdBlackScholesVanillaEngine(process, 50, 200, 1, cashDividendModel: escrowed),
+               new FdBlackScholesVanillaEngine(process, null, 50, 200, 1, cashDividendModel: escrowed)
+            };
+
+            const double tol = 0.0025;
+            foreach (IPricingEngine engine in engines)
+            {
+               option.setPricingEngine(engine);
+               checkClose("escrowed European value", option.NPV(), reference.NPV(), tol);
+               checkClose("escrowed European delta", option.delta(), reference.delta(), tol);
+            }
+         }
+      }
+
+      [Fact]
+      public void testFdEuropeanValuesWithEscrowedDividends()
+      {
+         // Testing finite-difference European option values with the escrowed dividend model...
+         using (SavedSettings backup = new SavedSettings())
+         {
+            Date today = new Date(12, Month.October, 2019);
+            Settings.setEvaluationDate(today);
+            DayCounter dc = new Actual360();
+
+            foreach (Option.Type type in new[] { Option.Type.Call, Option.Type.Put })
+            foreach (double strike in new[] { 50.0, 99.5, 100.0, 100.5, 150.0 })
+            foreach (int length in new[] { 1, 2 })
+            {
+               Date maturity = today + new Period(length, TimeUnit.Years);
+               var dividendDates = new List<Date>();
+               var dividends = new List<double>();
+               for (Date d = today + new Period(3, TimeUnit.Months); d < maturity; d += new Period(6, TimeUnit.Months))
+               {
+                  dividendDates.Add(d);
+                  dividends.Add(5.0);
+               }
+
+               var payoff = new PlainVanillaPayoff(type, strike);
+               var option = new DividendVanillaOption(payoff, new EuropeanExercise(maturity), dividendDates, dividends);
+
+               foreach (double q in new[] { 0.00, 0.10, 0.30 })
+               foreach (double r in new[] { 0.01, 0.05, 0.15 })
+               foreach (double v in new[] { 0.05, 0.20, 0.40 })
+               {
+                  var process = flatProcess(today, 100.0, q, r, new SimpleQuote(v), dc);
+                  option.setPricingEngine(fdEngine(process, 40, 400, FdBlackScholesVanillaEngine.CashDividendModel.Escrowed));
+                  double calculated = option.NPV();
+                  if (calculated > 100.0 * 1.0e-5)
+                  {
+                     double expected = escrowedEuropeanOption(payoff, maturity, process, dividendDates, dividends).NPV();
+                     double error = Math.Abs(calculated - expected);
+                     if (error > 1.0e-2)
+                        REPORT_FAILURE("value", payoff, option.exercise(), 100.0, q, r, today, v,
+                                       expected, calculated, error, 1.0e-2);
+                  }
+               }
+            }
+         }
+      }
+
+      [Theory]
+      [InlineData(FdBlackScholesVanillaEngine.CashDividendModel.Spot)]
+      [InlineData(FdBlackScholesVanillaEngine.CashDividendModel.Escrowed)]
+      public void testFdEuropeanWithDividendToday(FdBlackScholesVanillaEngine.CashDividendModel model)
+      {
+         // Testing finite-differences dividend European option with dividend on today's date...
+         using (SavedSettings backup = new SavedSettings())
+         {
+            Date today = new Date(27, Month.February, 2005);
+            Settings.setEvaluationDate(today);
+            Date maturity = new Date(13, Month.April, 2005);
+            var process = flatProcess(today, 54.625, 0.0, 0.0, new SimpleQuote(0.282922), new Actual360());
+
+            // today's dividend must be taken into account
+            var dividendDates = new List<Date> { today };
+            var dividends = new List<double> { 1.0 };
+            var payoff = new PlainVanillaPayoff(Option.Type.Call, 55.0);
+
+            var option = new DividendVanillaOption(payoff, new EuropeanExercise(maturity), dividendDates, dividends);
+            option.setPricingEngine(fdEngine(process, 50, 400, model));
+
+            double expected = escrowedEuropeanOption(payoff, maturity, process, dividendDates, dividends).NPV();
+            checkClose("European value with a dividend today", option.NPV(), expected, 1e-4);
+
+            if (model == FdBlackScholesVanillaEngine.CashDividendModel.Spot)
+               Assert.Equal("theta not provided", Assert.Throws<ArgumentException>(() => option.theta()).Message);
+            else
+               option.theta(); // must not throw
+         }
+      }
+
+      [Theory]
+      [InlineData(FdBlackScholesVanillaEngine.CashDividendModel.Spot, false)]
+      [InlineData(FdBlackScholesVanillaEngine.CashDividendModel.Spot, true)]
+      [InlineData(FdBlackScholesVanillaEngine.CashDividendModel.Escrowed, false)]
+      [InlineData(FdBlackScholesVanillaEngine.CashDividendModel.Escrowed, true)]
+      public void testFdPastDividendsAreIgnored(FdBlackScholesVanillaEngine.CashDividendModel model, bool futureDividend)
+      {
+         // Testing that finite-differences engines ignore dividends already paid...
+         using (SavedSettings backup = new SavedSettings())
+         {
+            Date today = new Date(26, Month.October, 2025);
+            Settings.setEvaluationDate(today);
+            var process = flatProcess(today, 100.0, 0.063, 0.094, new SimpleQuote(0.3), new Actual365Fixed());
+            Date maturity = today + 365;
+
+            var dates = new List<Date>();
+            var amounts = new List<double>();
+            if (futureDividend)
+            {
+               dates.Add(today + 90);
+               amounts.Add(8.3);
+            }
+            var datesWithPast = new List<Date> { today - 30, today - 1 };
+            var amountsWithPast = new List<double> { 6.8, 5.0 };
+            datesWithPast.AddRange(dates);
+            amountsWithPast.AddRange(amounts);
+
+            var exercises = new List<Exercise>
+            {
+               new EuropeanExercise(maturity),
+               new AmericanExercise(today, maturity),
+               new BermudanExercise(new List<Date> { today + 100, today + 200, maturity })
+            };
+
+            foreach (Exercise exercise in exercises)
+            {
+               foreach (Option.Type type in new[] { Option.Type.Call, Option.Type.Put })
+               {
+                  var payoff = new PlainVanillaPayoff(type, 100.0);
+                  var expected = new DividendVanillaOption(payoff, exercise, dates, amounts);
+                  var calculated = new DividendVanillaOption(payoff, exercise, datesWithPast, amountsWithPast);
+                  expected.setPricingEngine(fdEngine(process, 50, 100, model));
+                  calculated.setPricingEngine(fdEngine(process, 50, 100, model));
+
+                  Assert.Equal(expected.NPV(), calculated.NPV());
+                  Assert.Equal(expected.delta(), calculated.delta());
+                  Assert.Equal(expected.gamma(), calculated.gamma());
+                  Assert.Equal(expected.theta(), calculated.theta());
+               }
+            }
+         }
+      }
+
+      [Theory]
+      [InlineData(0)]
+      [InlineData(67)]
+      [InlineData(365)]
+      public void testZeroStrikeCallWithCashDividends(int dividendDay)
+      {
+         // Testing zero strike call with cash dividend model...
+         using (SavedSettings backup = new SavedSettings())
+         {
+            Date today = new Date(26, Month.October, 2025);
+            Settings.setEvaluationDate(today);
+            var process = flatProcess(today, 100.0, 0.063, 0.094, new SimpleQuote(0.3), new Actual365Fixed());
+            Date maturity = today + new Period(1, TimeUnit.Years);
+            Date dividendDate = today + dividendDay;
+
+            var payoff = new PlainVanillaPayoff(Option.Type.Call, 0.0);
+            var dividendDates = new List<Date> { dividendDate };
+            var dividends = new List<double> { 5.0 };
+            IPricingEngine engine = fdEngine(process, 100, 400, FdBlackScholesVanillaEngine.CashDividendModel.Escrowed);
+
+            YieldTermStructure qTS = process.dividendYield().link;
+            YieldTermStructure rTS = process.riskFreeRate().link;
+            const double tol = 1e-3;
+
+            var european = new DividendVanillaOption(payoff, new EuropeanExercise(maturity), dividendDates, dividends);
+            european.setPricingEngine(engine);
+            checkClose("zero strike European call", european.NPV(),
+                       process.x0() * qTS.discount(maturity)
+                       - 5.0 * rTS.discount(dividendDate) / qTS.discount(dividendDate) * qTS.discount(maturity), tol);
+
+            var american = new DividendVanillaOption(payoff, new AmericanExercise(maturity), dividendDates, dividends);
+            american.setPricingEngine(engine);
+            checkClose("zero strike American call", american.NPV(), process.x0(), tol);
+
+            // exercising today pays the full spot, not the spot net of the dividends
+            var bermudan = new DividendVanillaOption(payoff, new BermudanExercise(new List<Date> { today, maturity }),
+                                                     dividendDates, dividends);
+            bermudan.setPricingEngine(engine);
+            checkClose("zero strike Bermudan call", bermudan.NPV(), process.x0(), tol);
+         }
+      }
+
+      [Theory]
+      [InlineData(Option.Type.Call)]
+      [InlineData(Option.Type.Put)]
+      public void testAmericanOptionsWithEscrowedDividends(Option.Type type)
+      {
+         // Testing American option with escrowed dividend model...
+         using (SavedSettings backup = new SavedSettings())
+         {
+            Date today = new Date(26, Month.October, 2025);
+            Settings.setEvaluationDate(today);
+            DayCounter dc = new Actual365Fixed();
+            const double v = 0.3, dividend = 5.0, spot = 100.0;
+            var vol = new SimpleQuote(v);
+            var process = flatProcess(today, spot, 0.05, 0.15, vol, dc);
+            Date maturity = today + new Period(18, TimeUnit.Months);
+
+            foreach (Date dividendDate in new[] { today, new Date(1, Month.January, 2026), new Date(1, Month.January, 2027), maturity })
+            {
+               var option = new DividendVanillaOption(new PlainVanillaPayoff(type, 95.0), new AmericanExercise(maturity),
+                                                      new List<Date> { dividendDate }, new List<double> { dividend });
+
+               vol.setValue(v);
+               option.setPricingEngine(fdEngine(process, 100, 400, FdBlackScholesVanillaEngine.CashDividendModel.Escrowed));
+               double escrowedNPV = option.NPV();
+
+               double scale = (spot - dividend) / spot;
+               vol.setValue(Math.Sqrt((v * v * dc.yearFraction(today, dividendDate) * scale * scale
+                                       + v * v * dc.yearFraction(dividendDate, maturity)) / dc.yearFraction(today, maturity)));
+               option.setPricingEngine(fdEngine(process, 100, 400, FdBlackScholesVanillaEngine.CashDividendModel.Spot));
+
+               checkClose("American " + type + " with a dividend on " + dividendDate, escrowedNPV, option.NPV(), 0.1);
+            }
+         }
+      }
+
+      [Theory]
+      [InlineData(Option.Type.Call)]
+      [InlineData(Option.Type.Put)]
+      public void testBermudanOptionsWithEscrowedDividends(Option.Type type)
+      {
+         // Testing Bermudan option with escrowed dividend model...
+         using (SavedSettings backup = new SavedSettings())
+         {
+            Date today = new Date(26, Month.October, 2025);
+            Settings.setEvaluationDate(today);
+            var process = flatProcess(today, 100.0, 0.05, 0.10, new SimpleQuote(0.3), new Actual365Fixed());
+            Date maturity = today + new Period(6, TimeUnit.Months);
+            var payoff = new PlainVanillaPayoff(type, 95.0);
+            var dividendDates = new List<Date> { today + new Period(2, TimeUnit.Months), today + new Period(5, TimeUnit.Months) };
+            var dividends = new List<double> { 5.0, 4.0 };
+            IPricingEngine engine = fdEngine(process, 100, 400, FdBlackScholesVanillaEngine.CashDividendModel.Escrowed);
+
+            Func<Exercise, double> price = exercise =>
+            {
+               var option = new DividendVanillaOption(payoff, exercise, dividendDates, dividends);
+               option.setPricingEngine(engine);
+               return option.NPV();
+            };
+
+            // exercise at maturity only is a European option
+            double european = escrowedEuropeanOption(payoff, maturity, process, dividendDates, dividends).NPV();
+            checkClose("Bermudan option with one exercise date",
+                       price(new BermudanExercise(new List<Date> { maturity })), european, 1e-2);
+
+            // daily exercise is close to an American option
+            var allDates = new List<Date>();
+            for (Date d = today; d <= maturity; d += 1)
+               allDates.Add(d);
+            double american = price(new AmericanExercise(today, maturity));
+            checkClose("Bermudan option with daily exercise", price(new BermudanExercise(allDates)), american, 1e-2);
+
+            // the call is worth exercising just before a dividend is paid, the put just after the last one
+            Date early = type == Option.Type.Call ? dividendDates[0] : dividendDates[1] + 1;
+            double bermudan = price(new BermudanExercise(new List<Date> { early, maturity }));
+            QAssert.IsTrue(bermudan > european + 0.05 && bermudan < american,
+                           "Bermudan " + type + " value " + bermudan + " not between the European value " + european
+                           + " and the American value " + american);
+         }
+      }
+
+      [Fact]
+      public void testEscrowedDividendAdjustmentInvariance()
+      {
+         // Testing escrowed dividend model with past and unsorted dividends...
+         using (SavedSettings backup = new SavedSettings())
+         {
+            Date today = new Date(26, Month.October, 2025);
+            Settings.setEvaluationDate(today);
+            var process = flatProcess(today, 100.0, 0.05, 0.10, new SimpleQuote(0.3), new Actual365Fixed());
+            Date maturity = today + new Period(1, TimeUnit.Years);
+            Date first = today + 100, second = today + 200;
+
+            foreach (Exercise exercise in new Exercise[]
+               {
+                  new EuropeanExercise(maturity),
+                  new AmericanExercise(today, maturity),
+                  new BermudanExercise(new List<Date> { today + 99, today + 199, maturity })
+               })
+            {
+               var expected = new DividendVanillaOption(new PlainVanillaPayoff(Option.Type.Call, 90.0), exercise,
+                                                        new List<Date> { first, second }, new List<double> { 5.0, 3.0 });
+               var calculated = new DividendVanillaOption(new PlainVanillaPayoff(Option.Type.Call, 90.0), exercise,
+                                                          new List<Date> { second, today - 30, first }, new List<double> { 3.0, 7.0, 5.0 });
+               IPricingEngine engine = fdEngine(process, 50, 200, FdBlackScholesVanillaEngine.CashDividendModel.Escrowed);
+               expected.setPricingEngine(engine);
+               double expectedNPV = expected.NPV();
+               calculated.setPricingEngine(engine);
+               checkClose("value with past and unsorted dividends", calculated.NPV(), expectedNPV, 1e-10);
+            }
+         }
+      }
+
+      [Fact]
+      public void testEscrowedDividendModelFailures()
+      {
+         // Testing the cases refused by the escrowed dividend model...
+         using (SavedSettings backup = new SavedSettings())
+         {
+            Date today = new Date(26, Month.October, 2025);
+            Settings.setEvaluationDate(today);
+            DayCounter dc = new Actual365Fixed();
+            var process = flatProcess(today, 100.0, 0.05, 0.10, new SimpleQuote(0.3), dc);
+            Date maturity = today + new Period(1, TimeUnit.Years);
+            var payoff = new PlainVanillaPayoff(Option.Type.Call, 100.0);
+
+            var quantoHelper = new FdmQuantoHelper(Utilities.flatRate(today, 0.10, dc), Utilities.flatRate(today, 0.02, dc),
+                                                   Utilities.flatVol(today, 0.1, dc), 0.3, 1.0);
+            var option = new DividendVanillaOption(payoff, new EuropeanExercise(maturity),
+                                                   new List<Date> { today + 100 }, new List<double> { 5.0 });
+            option.setPricingEngine(new MakeFdBlackScholesVanillaEngine(process)
+                                    .withQuantoHelper(quantoHelper)
+                                    .withCashDividendModel(FdBlackScholesVanillaEngine.CashDividendModel.Escrowed)
+                                    .getAsPricingEngine());
+            Assert.Equal("Escrowed dividend model is not supported for Quanto-Options",
+                         Assert.Throws<ArgumentException>(() => option.NPV()).Message);
+
+            var tooLarge = new DividendVanillaOption(payoff, new EuropeanExercise(maturity),
+                                                     new List<Date> { today + 100 }, new List<double> { 150.0 });
+            tooLarge.setPricingEngine(fdEngine(process, 50, 100, FdBlackScholesVanillaEngine.CashDividendModel.Escrowed));
+            Assert.Equal("spot minus dividends becomes negative",
+                         Assert.Throws<ArgumentException>(() => tooLarge.NPV()).Message);
+         }
+      }
    }
 }
