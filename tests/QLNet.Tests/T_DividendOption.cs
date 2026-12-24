@@ -314,6 +314,115 @@ namespace TestSuite
          }
       }
 
+      [Theory]
+      [InlineData(Option.Type.Put, 16.6830)]
+      [InlineData(Option.Type.Call, 5.5882)]
+      public void testEuropeanValuesWithDividendYield(Option.Type type, double expectedValue)
+      {
+         // Testing dividend European option with cash dividends and dividend yield...
+         using (SavedSettings backup = new SavedSettings())
+         {
+            DayCounter dc = new Actual365Fixed();
+            Date today = new Date(12, Month.October, 2019);
+            Settings.setEvaluationDate(today);
+
+            const double s = 100.0, q = 0.063, r = 0.094, v = 0.3;
+            var spot = new SimpleQuote(s);
+            var rRate = new SimpleQuote(r);
+            var vol = new SimpleQuote(v);
+            var qTS = new Handle<YieldTermStructure>(Utilities.flatRate(q, dc));
+            var rTS = new Handle<YieldTermStructure>(Utilities.flatRate(rRate, dc));
+            var volTS = new Handle<BlackVolTermStructure>(Utilities.flatVol(vol, dc));
+            var process = new BlackScholesMertonProcess(new Handle<Quote>(spot), qTS, rTS, volTS);
+
+            Date maturity = today + new Period(1, TimeUnit.Years);
+            var payoff = new PlainVanillaPayoff(type, 100.0);
+            var exercise = new EuropeanExercise(maturity);
+            var dividendDates = new List<Date> { today + new Period(3, TimeUnit.Months), today + new Period(9, TimeUnit.Months) };
+            var dividends = new List<double> { 8.3, 6.8 };
+
+            var option = new DividendVanillaOption(payoff, exercise, dividendDates, dividends);
+            option.setPricingEngine(new AnalyticDividendEuropeanEngine(process));
+
+            // independent reference: no cash dividends, spot net of their present value. A dividend
+            // paid at t lowers the forward by its amount, i.e. the spot by D * Pr(t) / Pq(t).
+            Func<double> reference = () =>
+            {
+               double netSpot = spot.value();
+               for (int i = 0; i < dividendDates.Count; i++)
+                  netSpot -= dividends[i] * rTS.link.discount(dividendDates[i]) / qTS.link.discount(dividendDates[i]);
+
+               var netProcess = new BlackScholesMertonProcess(new Handle<Quote>(new SimpleQuote(netSpot)), qTS, rTS, volTS);
+               var netOption = new VanillaOption(payoff, exercise);
+               netOption.setPricingEngine(new AnalyticEuropeanEngine(netProcess));
+               return netOption.NPV();
+            };
+
+            Func<SimpleQuote, double, double> slope = (quote, h) =>
+            {
+               double x = quote.value();
+               quote.setValue(x + h);
+               double up = reference();
+               quote.setValue(x - h);
+               double down = reference();
+               quote.setValue(x);
+               return (up - down) / (2 * h);
+            };
+
+            double value = reference();
+            var expected = new Dictionary<string, double>
+            {
+               ["value"] = value,
+               ["delta"] = slope(spot, 1e-2),
+               ["rho"] = slope(rRate, 1e-5),
+               ["vega"] = slope(vol, 1e-5)
+            };
+            spot.setValue(s + 1e-2);
+            double valueUp = reference();
+            spot.setValue(s - 1e-2);
+            double valueDown = reference();
+            spot.setValue(s);
+            expected["gamma"] = (valueUp - 2 * value + valueDown) / 1e-4;
+
+            Settings.setEvaluationDate(today + 1);
+            double tomorrow = reference();
+            Settings.setEvaluationDate(today - 1);
+            double yesterday = reference();
+            Settings.setEvaluationDate(today);
+            expected["theta"] = (tomorrow - yesterday) / dc.yearFraction(today - 1, today + 1);
+
+            var calculated = new Dictionary<string, double>
+            {
+               ["value"] = option.NPV(),
+               ["delta"] = option.delta(),
+               ["gamma"] = option.gamma(),
+               ["theta"] = option.theta(),
+               ["rho"] = option.rho(),
+               ["vega"] = option.vega()
+            };
+
+            var failures = new List<string>();
+            if (Math.Abs(calculated["value"] - expectedValue) > 5e-5)
+               failures.Add("value: calculated " + calculated["value"] + ", expected " + expectedValue);
+            foreach (KeyValuePair<string, double> it in expected)
+            {
+               double tolerance = it.Key == "value" ? 1e-10 : 1e-5;
+               double error = it.Key == "value"
+                              ? Math.Abs(calculated[it.Key] - it.Value)
+                              : Utilities.relativeError(it.Value, calculated[it.Key], s);
+               if (!(error <= tolerance))
+                  failures.Add(it.Key + ": calculated " + calculated[it.Key] + ", expected " + it.Value + ", error " + error);
+            }
+
+            // implied volatility relies on the same engine
+            double impliedVol = option.impliedVolatility(value, process, 1e-8);
+            if (Math.Abs(impliedVol - v) > 1e-6)
+               failures.Add("implied volatility: calculated " + impliedVol + ", expected " + v);
+
+            QAssert.IsTrue(failures.Count == 0, type + " with cash dividends and dividend yield:\n" + string.Join("\n", failures));
+         }
+      }
+
       // Reference pg. 253 - Hull - Options, Futures, and Other Derivatives 5th ed
       // Exercise 12.8
       // Doesn't quite work.  Need to deal with date conventions
