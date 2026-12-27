@@ -916,10 +916,10 @@ namespace TestSuite
       }
 
       // European price in the escrowed dividend model: Black-Scholes on the spot net of the
-      // present value of the dividends. AnalyticDividendEuropeanEngine is not used because it
-      // does not take the dividend yield into account when discounting the dividends.
+      // present value of the dividends. AnalyticDividendEuropeanEngine is not used, to keep the
+      // reference independent of the engines for dividend options.
       private static VanillaOption escrowedEuropeanOption(StrikedTypePayoff payoff, Date maturity,
-                                                          GeneralizedBlackScholesProcess process,
+                                                          BlackScholesMertonProcess process,
                                                           List<Date> dividendDates, List<double> dividends)
       {
          double spot = process.x0();
