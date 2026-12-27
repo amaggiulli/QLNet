@@ -1,6 +1,7 @@
 ﻿/*
  Copyright (C) 2009 Philippe Real (ph_real@hotmail.com)
  Copyright (C) 2019 Jean-Camille Tournier (jean-camille.tournier@avivainvestors.com)
+ Copyright (C) 2026 Andrea Maggiulli (a.maggiulli@gmail.com)
 
  This file is part of QLNet Project https://github.com/amaggiulli/qlnet
 
@@ -124,11 +125,7 @@ namespace QLNet
 
          swaption.initialize(lattice, stoppingTimes.Last());
 
-         double nextExercise;
-
-         List<double> listExercise = new List<double>();
-         listExercise.AddRange(stoppingTimes.FindAll(x => x >= 0));
-         nextExercise = listExercise[0];
+         double nextExercise = stoppingTimes.First(x => x >= 0);
          swaption.rollback(nextExercise);
 
          results_.value = swaption.presentValue();

@@ -1,5 +1,6 @@
 ﻿/*
  Copyright (C) 2017 Jean-Camille Tournier (jean-camille.tournier@avivainvestors.com)
+ Copyright (C) 2026 Andrea Maggiulli (a.maggiulli@gmail.com)
 
  This file is part of QLNet Project https://github.com/amaggiulli/qlnet
 
@@ -41,6 +42,7 @@ namespace QLNet
          schemeDesc_ = schemeDesc == null ? new FdmSchemeDesc().Douglas() : schemeDesc;
          localVol_ = localVol;
          illegalLocalVolOverwrite_ = illegalLocalVolOverwrite;
+         cashDividendModel_ = cashDividendModel;
 
          process_.registerWith(update);
       }
@@ -62,6 +64,7 @@ namespace QLNet
          localVol_ = localVol;
          illegalLocalVolOverwrite_ = illegalLocalVolOverwrite;
          quantoHelper_ = quantoHelper;
+         cashDividendModel_ = cashDividendModel;
 
          process_.registerWith(update);
       }
@@ -75,6 +78,7 @@ namespace QLNet
 
          double spotAdjustment = 0.0;
          DividendSchedule dividendSchedule = new DividendSchedule();
+         EscrowedDividendAdjustment escrowedDivAdj = null;
 
          switch (cashDividendModel_)
          {
@@ -82,20 +86,27 @@ namespace QLNet
                dividendSchedule = arguments_.cashFlow;
                break;
             case CashDividendModel.Escrowed:
-               foreach (Dividend divIter in dividendSchedule)
+               Utils.QL_REQUIRE(quantoHelper_ == null,
+                                () => "Escrowed dividend model is not supported for Quanto-Options");
+
+               if (arguments_.exercise.type() != Exercise.Type.European)
                {
-                  Date divDate = divIter.date();
-
-                  if (divDate <= exerciseDate && divDate >= settlementDate)
+                  // add dividend dates as stopping times, sorted as the step conditions require
+                  foreach (Date divDate in arguments_.cashFlow.Select(d => d.date())
+                           .Where(d => d >= settlementDate && d <= exerciseDate)
+                           .OrderBy(d => d))
                   {
-                     double divAmount = divIter.amount();
-                     double discount =
-                        process_.riskFreeRate().currentLink().discount(divDate) /
-                        process_.dividendYield().currentLink().discount(divDate);
-
-                     spotAdjustment -= divAmount * discount;
+                     dividendSchedule.Add(new FixedDividend(0.0, divDate));
                   }
                }
+
+               escrowedDivAdj = new EscrowedDividendAdjustment(arguments_.cashFlow,
+                                                               process_.riskFreeRate(),
+                                                               process_.dividendYield(),
+                                                               d => process_.time(d),
+                                                               maturity);
+
+               spotAdjustment = escrowedDivAdj.dividendAdjustment(process_.time(settlementDate));
 
                Utils.QL_REQUIRE(process_.x0() + spotAdjustment > 0.0,
                                 () => "spot minus dividends becomes negative");
@@ -106,7 +117,8 @@ namespace QLNet
          }
 
          // 1. Mesher
-         StrikedTypePayoff payoff = arguments_.payoff as StrikedTypePayoff;
+         StrikedTypePayoff payoff = arguments_.payoff as StrikedTypePayoff
+                                     ?? throw new ArgumentException("non-striked payoff given");
 
          Fdm1dMesher equityMesher =
             new FdmBlackScholesMesher(
@@ -122,10 +134,15 @@ namespace QLNet
          // 2. Calculator
          FdmInnerValueCalculator calculator = new FdmLogInnerValue(payoff, mesher, 0);
 
+         // on early exercise the holder gets the full spot, escrowed dividends included
+         FdmInnerValueCalculator earlyExerciseCalculator = escrowedDivAdj == null
+                                                           ? calculator
+                                                           : new FdmEscrowedLogInnerValueCalculator(escrowedDivAdj, payoff, mesher, 0);
+
          // 3. Step conditions
          FdmStepConditionComposite conditions = FdmStepConditionComposite.vanillaComposite(
-                                                   arguments_.cashFlow, arguments_.exercise,
-                                                   mesher, calculator,
+                                                   dividendSchedule, arguments_.exercise,
+                                                   mesher, earlyExerciseCalculator,
                                                    process_.riskFreeRate().currentLink().referenceDate(),
                                                    process_.riskFreeRate().currentLink().dayCounter());
 
@@ -148,11 +165,17 @@ namespace QLNet
             payoff.strike(), solverDesc, schemeDesc_,
             localVol_, illegalLocalVolOverwrite_);
 
-         double spot = process_.x0();
+         double spot = process_.x0() + spotAdjustment;
          results_.value = solver.valueAt(spot);
          results_.delta = solver.deltaAt(spot);
          results_.gamma = solver.gammaAt(spot);
-         results_.theta = solver.thetaAt(spot);
+
+         // theta is not available when the option can be exercised, or a dividend is paid, today
+         bool stopsToday = conditions.stoppingTimes().Count > 0 && conditions.stoppingTimes()[0] <= 0.0;
+         if (stopsToday)
+            results_.theta = null;
+         else
+            results_.theta = solver.thetaAt(spot);
       }
 
       protected GeneralizedBlackScholesProcess process_;

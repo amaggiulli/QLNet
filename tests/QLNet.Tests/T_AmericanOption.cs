@@ -654,6 +654,123 @@ namespace TestSuite
 
       }
 
+      private static DividendVanillaOption dividendAmericanOption(Option.Type type, double strike, Date today, Date maturity,
+                                                                  List<Date> dividendDates, List<double> dividends)
+      {
+         return new DividendVanillaOption(new PlainVanillaPayoff(type, strike), new AmericanExercise(today, maturity),
+                                          dividendDates, dividends);
+      }
 
+      private static IPricingEngine fdDividendEngine(GeneralizedBlackScholesProcess process,
+                                                     FdBlackScholesVanillaEngine.CashDividendModel model)
+      {
+         return new MakeFdBlackScholesVanillaEngine(process)
+                .withTGrid(100)
+                .withXGrid(400)
+                .withCashDividendModel(model)
+                .getAsPricingEngine();
+      }
+
+      private static BlackScholesMertonProcess dividendProcess(double q, double r, Quote vol)
+      {
+         DayCounter dc = new Actual360();
+         return new BlackScholesMertonProcess(new Handle<Quote>(new SimpleQuote(100.0)),
+                                              new Handle<YieldTermStructure>(Utilities.flatRate(q, dc)),
+                                              new Handle<YieldTermStructure>(Utilities.flatRate(r, dc)),
+                                              new Handle<BlackVolTermStructure>(Utilities.flatVol(vol, dc)));
+      }
+
+      private static void checkEscrowedVsSpot(string what, double escrowed, double spot, double tolerance)
+      {
+         double difference = Math.Abs(escrowed - spot);
+         if (!(difference <= tolerance))
+            QAssert.Fail("failed to compare American option " + what + " with escrowed and spot dividend model"
+                         + "\n    escrowed div: " + escrowed
+                         + "\n    spot div:     " + spot
+                         + "\n    difference:   " + difference
+                         + "\n    tolerance:    " + tolerance);
+      }
+
+      [Fact]
+      public void testEscrowedVsSpotAmericanOption()
+      {
+         // Testing escrowed vs spot dividend model for American options...
+         using (SavedSettings backup = new SavedSettings())
+         {
+            Date today = new Date(27, Month.February, 2021);
+            Settings.setEvaluationDate(today);
+            var vol = new SimpleQuote(0.3);
+            var process = dividendProcess(0.08, 0.04, vol);
+
+            var option = dividendAmericanOption(Option.Type.Call, 100.0, today, today + new Period(12, TimeUnit.Months),
+                                                new List<Date> { today + new Period(10, TimeUnit.Months) },
+                                                new List<double> { 10.0 });
+
+            option.setPricingEngine(fdDividendEngine(process, FdBlackScholesVanillaEngine.CashDividendModel.Spot));
+            double spotNpv = option.NPV();
+            double spotDelta = option.delta();
+
+            vol.setValue(100 / 90.0 * 0.3);
+            option.setPricingEngine(fdDividendEngine(process, FdBlackScholesVanillaEngine.CashDividendModel.Escrowed));
+
+            checkEscrowedVsSpot("NPV", option.NPV(), spotNpv, 1e-2);
+            checkEscrowedVsSpot("delta", option.delta(), spotDelta, 1e-2);
+         }
+      }
+
+      [Fact]
+      public void testTodayIsDividendDate()
+      {
+         // Testing escrowed vs spot dividend model on dividend dates for American options...
+         using (SavedSettings backup = new SavedSettings())
+         {
+            Date today = new Date(27, Month.February, 2021);
+            Settings.setEvaluationDate(today);
+            var vol = new SimpleQuote(0.3);
+            var process = dividendProcess(0.05, 0.07, vol);
+            Date maturity = today + new Period(12, TimeUnit.Months);
+            var dividends = new List<double> { 5.0, 5.0 };
+            const double tol = 5e-2;
+
+            var option = dividendAmericanOption(Option.Type.Put, 90.0, today, maturity,
+                                                new List<Date> { today, today + new Period(11, TimeUnit.Months) }, dividends);
+
+            option.setPricingEngine(fdDividendEngine(process, FdBlackScholesVanillaEngine.CashDividendModel.Spot));
+            double spotNpv = option.NPV();
+            double spotDelta = option.delta();
+            Assert.Equal("theta not provided", Assert.Throws<ArgumentException>(() => option.theta()).Message);
+
+            vol.setValue(100 / 95.0 * 0.3);
+            option.setPricingEngine(fdDividendEngine(process, FdBlackScholesVanillaEngine.CashDividendModel.Escrowed));
+            checkEscrowedVsSpot("NPV", option.NPV(), spotNpv, tol);
+            checkEscrowedVsSpot("delta", option.delta(), spotDelta, tol);
+            Assert.Equal("theta not provided", Assert.Throws<ArgumentException>(() => option.theta()).Message);
+         }
+      }
+
+      [Fact]
+      public void testTomorrowIsDividendDate()
+      {
+         // Testing escrowed vs spot dividend model with a dividend tomorrow for American options...
+         using (SavedSettings backup = new SavedSettings())
+         {
+            Date today = new Date(27, Month.February, 2021);
+            Settings.setEvaluationDate(today);
+            var vol = new SimpleQuote(0.3);
+            var process = dividendProcess(0.05, 0.07, vol);
+
+            var option = dividendAmericanOption(Option.Type.Put, 90.0, today, today + new Period(12, TimeUnit.Months),
+                                                new List<Date> { today + 1, today + new Period(11, TimeUnit.Months) },
+                                                new List<double> { 5.0, 5.0 });
+
+            option.setPricingEngine(fdDividendEngine(process, FdBlackScholesVanillaEngine.CashDividendModel.Spot));
+            double spotNpv = option.NPV();
+
+            vol.setValue(100 / 95.0 * 0.3);
+            option.setPricingEngine(fdDividendEngine(process, FdBlackScholesVanillaEngine.CashDividendModel.Escrowed));
+            checkEscrowedVsSpot("NPV", option.NPV(), spotNpv, 5e-2);
+            option.theta(); // must not throw
+         }
+      }
    }
 }

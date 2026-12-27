@@ -1,5 +1,6 @@
 ﻿/*
  Copyright (C) 2017 Jean-Camille Tournier (jean-camille.tournier@avivainvestors.com)
+ Copyright (C) 2026 Andrea Maggiulli (a.maggiulli@gmail.com)
 
  This file is part of QLNet Project https://github.com/amaggiulli/qlnet
 
@@ -75,8 +76,13 @@ namespace QLNet
 
          if (!cashFlow.empty())
          {
+            // dividends already paid, or paid after maturity, do not affect the option
+            Date maturityDate = exercise.lastDate();
+            DividendSchedule dividends = new DividendSchedule();
+            dividends.AddRange(cashFlow.Where(d => d.date() >= refDate && d.date() <= maturityDate));
+
             FdmDividendHandler dividendCondition =
-               new FdmDividendHandler(cashFlow, mesher,
+               new FdmDividendHandler(dividends, mesher,
                                       refDate, dayCounter, 0);
 
             stepConditions.Add(dividendCondition);
