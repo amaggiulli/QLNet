@@ -17,6 +17,9 @@
     <PackageLicenseUrl>https://github.com/amaggiulli/QLNet/blob/develop/LICENSE</PackageLicenseUrl>
     <PackageProjectUrl>http://github.com/amaggiulli/qlnet</PackageProjectUrl>
     <PackageTags>QLNet QuantLib quantitative finance financial</PackageTags>
+    <!-- Both targets compile the same source: let Sonar analyse only net10.0, the one the tests run on.
+         Remove this if code is ever made conditional on netstandard2.0 -->
+    <SonarQubeExclude Condition="'$(TargetFramework)' == 'netstandard2.0'">true</SonarQubeExclude>
     <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
   </PropertyGroup>
 
