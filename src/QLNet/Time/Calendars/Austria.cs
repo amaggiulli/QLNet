@@ -93,7 +93,7 @@ namespace QLNet
             var em = easterMonday(y);
             if (isWeekend(w)
                 // New Year's Day
-                || (d == 1 && m == Month.February)
+                || (d == 1 && m == Month.January)
                 // Epiphany
                 || (d == 6 && m == Month.January)
                 // Easter Monday

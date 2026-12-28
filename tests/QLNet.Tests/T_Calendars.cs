@@ -789,6 +789,42 @@ namespace TestSuite
       }
 
       [Fact]
+      public void testAustriaSettlement()
+      {
+         // Testing Austrian settlement holiday list
+         var expectedHol = new List<Date>
+         {
+            new Date(1, Month.January, 2025),
+            new Date(6, Month.January, 2025),
+            new Date(21, Month.April, 2025),
+            new Date(1, Month.May, 2025),
+            new Date(29, Month.May, 2025),
+            new Date(9, Month.June, 2025),
+            new Date(19, Month.June, 2025),
+            new Date(15, Month.August, 2025),
+            new Date(8, Month.December, 2025),
+            new Date(25, Month.December, 2025),
+            new Date(26, Month.December, 2025),
+
+            new Date(1, Month.January, 2027),
+            new Date(6, Month.January, 2027),
+            new Date(29, Month.March, 2027),
+            new Date(6, Month.May, 2027),
+            new Date(17, Month.May, 2027),
+            new Date(27, Month.May, 2027),
+            new Date(26, Month.October, 2027),
+            new Date(1, Month.November, 2027),
+            new Date(8, Month.December, 2027)
+         };
+
+         Calendar c = new Austria(Austria.Market.Settlement);
+         var hol = c.holidayList(new Date(1, Month.January, 2025), new Date(31, Month.December, 2025));
+         hol.AddRange(c.holidayList(new Date(1, Month.January, 2027), new Date(31, Month.December, 2027)));
+
+         Assert.Equal(expectedHol, hol);
+      }
+
+      [Fact]
       public void testDenmark()
       {
          // Testing Denmark holiday list
