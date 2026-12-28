@@ -120,7 +120,8 @@
     file_version: '{version}'
     informational_version: '{version}'
   test_script:
-    - cmd: dotnet test -v=normal --no-build -p:Configuration=Release --collect "XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
+    # SingleHit: record only whether a line ran, not how many times. Sonar needs no more, and counting every hit made the tests about 4 times slower
+    - cmd: dotnet test -v=normal --no-build -p:Configuration=Release --collect "XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.SingleHit=true
   after_test:
     - cmd: if "%sonar_enabled%"=="true" dotnet sonarscanner end /d:sonar.token=%sonar_token_new%
     - cmd: dotnet pack src/qlnet/qlnet.csproj -c Release -o ./
