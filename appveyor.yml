@@ -10,7 +10,7 @@
   version: '{build}'
   configuration: Release
   platform: Any CPU
-  image: Visual Studio 2022
+  image: Visual Studio 2026
   test: off
   skip_tags: true
   pull_requests:
@@ -26,8 +26,9 @@
         if ($env:APPVEYOR_PULL_REQUEST_NUMBER) { $version = "$version-pr$($env:APPVEYOR_PULL_REQUEST_NUMBER).$($env:APPVEYOR_BUILD_ID)" }
         # fail the build instead of packing with the '{build}' fallback version
         Update-AppveyorBuild -Version $version
-    - ps: Invoke-WebRequest 'https://dot.net/v1/dotnet-install.ps1' -OutFile dotnet-install.ps1
-    - ps: ./dotnet-install.ps1 -Channel 10.0 -InstallDir "$env:ProgramFiles\dotnet"
+    # The image's preinstalled .NET 10 SDK builds every target. AppVeyor updates the image SDKs only every
+    # few months: a move to .NET 11 needs a dotnet-install.ps1 -Channel 11.0 step until the image has it
+    - cmd: dotnet --list-sdks
   build_script:
    - cmd:  dotnet build -c Release
   after_build:
@@ -63,7 +64,7 @@
   version: '{build}'
   configuration: Release
   platform: Any CPU
-  image: Visual Studio 2022
+  image: Visual Studio 2026
   skip_tags: true
   clone_folder: c:\projects\qlnet_develop
   test: off
@@ -83,8 +84,9 @@
         if ($env:APPVEYOR_PULL_REQUEST_NUMBER) { $tag = "pr$($env:APPVEYOR_PULL_REQUEST_NUMBER).$($env:APPVEYOR_BUILD_ID)" }
         # fail the build instead of packing with the '{build}' fallback version
         Update-AppveyorBuild -Version ("{0}.{1}.{2}-{3}" -f $v.Major, $v.Minor, ($v.Build + 1), $tag)
-    - ps: Invoke-WebRequest 'https://dot.net/v1/dotnet-install.ps1' -OutFile dotnet-install.ps1
-    - ps: ./dotnet-install.ps1 -Channel 10.0 -InstallDir "$env:ProgramFiles\dotnet"
+    # The image's preinstalled .NET 10 SDK builds every target. AppVeyor updates the image SDKs only every
+    # few months: a move to .NET 11 needs a dotnet-install.ps1 -Channel 11.0 step until the image has it
+    - cmd: dotnet --list-sdks
   before_build:
   - cmd: "dotnet tool install --global dotnet-sonarscanner"
   - ps: |
@@ -120,7 +122,6 @@
   test_script:
     - cmd: dotnet test -v=normal --no-build -p:Configuration=Release --collect "XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
   after_test:
-    - cmd: if exist C:\projects\qlnet_develop\.sonarqube\out\sonar-project.properties (echo FOUND) else (echo MISSING)
     - cmd: if "%sonar_enabled%"=="true" dotnet sonarscanner end /d:sonar.token=%sonar_token_new%
     - cmd: dotnet pack src/qlnet/qlnet.csproj -c Release -o ./
   deploy:
@@ -140,9 +141,11 @@
   version: '{build}'
   configuration: Release
   platform: Any CPU
-  image: Visual Studio 2022
+  image: Visual Studio 2026
   skip_tags: true
   clone_folder: c:\projects\qlnet_feature
+  # A branch with an open pull request is already built by the PR build (develop block): do not build it twice
+  skip_branch_with_pr: true
   init:
     - cmd: set JAVA_HOME=C:\Program Files\Java\jdk11
   install:
@@ -155,8 +158,9 @@
         if ($env:APPVEYOR_PULL_REQUEST_NUMBER) { $tag = "pr$($env:APPVEYOR_PULL_REQUEST_NUMBER).$($env:APPVEYOR_BUILD_ID)" }
         # fail the build instead of packing with the '{build}' fallback version
         Update-AppveyorBuild -Version ("{0}.{1}.{2}-{3}" -f $v.Major, $v.Minor, ($v.Build + 1), $tag)
-    - ps: Invoke-WebRequest 'https://dot.net/v1/dotnet-install.ps1' -OutFile dotnet-install.ps1
-    - ps: ./dotnet-install.ps1 -Channel 10.0 -InstallDir "$env:ProgramFiles\dotnet"
+    # The image's preinstalled .NET 10 SDK builds every target. AppVeyor updates the image SDKs only every
+    # few months: a move to .NET 11 needs a dotnet-install.ps1 -Channel 11.0 step until the image has it
+    - cmd: dotnet --list-sdks
   before_build:
     - cmd: dotnet restore qlnet.sln
   build_script:
