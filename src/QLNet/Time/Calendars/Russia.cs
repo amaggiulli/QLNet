@@ -216,7 +216,7 @@ namespace QLNet
                      case Month.January: return d == 2;
                      case Month.March:   return d == 9;
                      case Month.April:   return d == 30;
-                     case Month.June:    return d == 12;
+                     case Month.June:    return d == 11;
                      default:      return false;
                   }
                case 2013:
@@ -236,7 +236,6 @@ namespace QLNet
                   switch (month)
                   {
                      case Month.January: return d == 1 || d == 2 || d == 7;
-                     case Month.May:     return d == 4;
                      default:      return false;
                   }
                case 2016:

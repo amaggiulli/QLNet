@@ -29,10 +29,14 @@ namespace QLNet
    /// Sundays
    /// New Year's Day, January 1st
    /// Day after New Year's Day, January 2nd
+   /// Epiphany, January 6th (since 2024)
+   /// St John the Baptist, January 7th (since 2024)
    /// Unification Day, January 24th
+   /// Orthodox Good Friday (since 2018)
    /// Orthodox Easter (only Sunday and Monday)
    /// Labour Day, May 1st
    /// Pentecost with Monday (50th and 51st days after the Orthodox Easter)
+   /// Children's Day, June 1st (since 2017)
    /// St Marys Day, August 15th
    /// Feast of St Andrew, November 30th
    /// National Day, December 1st
@@ -90,8 +94,14 @@ namespace QLNet
                 || (d == 1 && m == Month.January)
                 // Day after New Year's Day
                 || (d == 2 && m == Month.January)
+                // Epiphany (since 2024)
+                || (d == 6 && m == Month.January && y >= 2024)
+                // St John the Baptist (since 2024)
+                || (d == 7 && m == Month.January && y >= 2024)
                 // Unification Day
                 || (d == 24 && m == Month.January)
+                // Orthodox Good Friday (since 2018)
+                || (dd == em - 3 && y >= 2018)
                 // Orthodox Easter Monday
                 || (dd == em)
                 // Labour Day

@@ -1,4 +1,4 @@
-/*
+﻿/*
  Copyright (C) 2008-2024 Andrea Maggiulli (a.maggiulli@gmail.com)
  Copyright (C) 2008 Siarhei Novik (snovik@gmail.com)
 
@@ -2412,6 +2412,790 @@ namespace TestSuite
          QAssert.IsTrue(c.isHoliday(new Date(5, Month.January, 2039)));
          QAssert.IsTrue(c.isHoliday(new Date(26, Month.December, 2039)));
          QAssert.IsTrue(c.isHoliday(new Date(15, Month.December, 2040)));
+      }
+
+      [Fact]
+      public void testItalySettlement()
+      {
+         // Testing Italian settlement holiday list
+         Calendar c = new Italy(Italy.Market.Settlement);
+
+         var expectedHol = new List<Date>
+         {
+            new Date(1, Month.January, 2002),
+            new Date(1, Month.April, 2002),
+            new Date(25, Month.April, 2002),
+            new Date(1, Month.May, 2002),
+            new Date(15, Month.August, 2002),
+            new Date(1, Month.November, 2002),
+            new Date(25, Month.December, 2002),
+            new Date(26, Month.December, 2002),
+
+            new Date(1, Month.January, 2003),
+            new Date(6, Month.January, 2003),
+            new Date(21, Month.April, 2003),
+            new Date(25, Month.April, 2003),
+            new Date(1, Month.May, 2003),
+            new Date(2, Month.June, 2003),
+            new Date(15, Month.August, 2003),
+            new Date(8, Month.December, 2003),
+            new Date(25, Month.December, 2003),
+            new Date(26, Month.December, 2003),
+
+            new Date(1, Month.January, 2004),
+            new Date(6, Month.January, 2004),
+            new Date(12, Month.April, 2004),
+            new Date(2, Month.June, 2004),
+            new Date(1, Month.November, 2004),
+            new Date(8, Month.December, 2004)
+         };
+         Assert.Equal(expectedHol, c.holidayList(new Date(1, Month.January, 2002), new Date(31, Month.December, 2004)));
+
+         expectedHol = new List<Date>
+         {
+            new Date(1, Month.January, 1999),
+            new Date(6, Month.January, 1999),
+            new Date(5, Month.April, 1999),
+            new Date(1, Month.November, 1999),
+            new Date(8, Month.December, 1999),
+            new Date(31, Month.December, 1999)
+         };
+         Assert.Equal(expectedHol, c.holidayList(new Date(1, Month.January, 1999), new Date(31, Month.December, 1999)));
+
+         // Saint Francis of Assisi is a public holiday since 2026
+         expectedHol = new List<Date>
+         {
+            new Date(6, Month.January, 2028),
+            new Date(17, Month.April, 2028),
+            new Date(25, Month.April, 2028),
+            new Date(1, Month.May, 2028),
+            new Date(2, Month.June, 2028),
+            new Date(15, Month.August, 2028),
+            new Date(4, Month.October, 2028),
+            new Date(1, Month.November, 2028),
+            new Date(8, Month.December, 2028),
+            new Date(25, Month.December, 2028),
+            new Date(26, Month.December, 2028)
+         };
+         Assert.Equal(expectedHol, c.holidayList(new Date(1, Month.January, 2028), new Date(31, Month.December, 2028)));
+
+         Calendar exchange = new Italy(Italy.Market.Exchange);
+         var republicDay = new Date(2, Month.June, 2025);
+         Assert.True(c.isHoliday(republicDay));
+         Assert.True(exchange.isBusinessDay(republicDay));
+      }
+
+      [Fact]
+      public void testRussia()
+      {
+         // Testing Russia holiday list
+         var expectedHol = new List<Date>
+         {
+            // exhaustive holiday list for the year 2012
+            new Date(1, Month.January, 2012),
+            new Date(2, Month.January, 2012),
+            new Date(7, Month.January, 2012),
+            new Date(8, Month.January, 2012),
+            new Date(14, Month.January, 2012),
+            new Date(15, Month.January, 2012),
+            new Date(21, Month.January, 2012),
+            new Date(22, Month.January, 2012),
+            new Date(28, Month.January, 2012),
+            new Date(29, Month.January, 2012),
+            new Date(4, Month.February, 2012),
+            new Date(5, Month.February, 2012),
+            new Date(11, Month.February, 2012),
+            new Date(12, Month.February, 2012),
+            new Date(18, Month.February, 2012),
+            new Date(19, Month.February, 2012),
+            new Date(23, Month.February, 2012),
+            new Date(25, Month.February, 2012),
+            new Date(26, Month.February, 2012),
+            new Date(3, Month.March, 2012),
+            new Date(4, Month.March, 2012),
+            new Date(8, Month.March, 2012),
+            new Date(9, Month.March, 2012),
+            new Date(10, Month.March, 2012),
+            new Date(17, Month.March, 2012),
+            new Date(18, Month.March, 2012),
+            new Date(24, Month.March, 2012),
+            new Date(25, Month.March, 2012),
+            new Date(31, Month.March, 2012),
+            new Date(1, Month.April, 2012),
+            new Date(7, Month.April, 2012),
+            new Date(8, Month.April, 2012),
+            new Date(14, Month.April, 2012),
+            new Date(15, Month.April, 2012),
+            new Date(21, Month.April, 2012),
+            new Date(22, Month.April, 2012),
+            new Date(29, Month.April, 2012),
+            new Date(30, Month.April, 2012),
+            new Date(1, Month.May, 2012),
+            new Date(6, Month.May, 2012),
+            new Date(9, Month.May, 2012),
+            new Date(13, Month.May, 2012),
+            new Date(19, Month.May, 2012),
+            new Date(20, Month.May, 2012),
+            new Date(26, Month.May, 2012),
+            new Date(27, Month.May, 2012),
+            new Date(2, Month.June, 2012),
+            new Date(3, Month.June, 2012),
+            new Date(10, Month.June, 2012),
+            new Date(11, Month.June, 2012),
+            new Date(12, Month.June, 2012),
+            new Date(16, Month.June, 2012),
+            new Date(17, Month.June, 2012),
+            new Date(23, Month.June, 2012),
+            new Date(24, Month.June, 2012),
+            new Date(30, Month.June, 2012),
+            new Date(1, Month.July, 2012),
+            new Date(7, Month.July, 2012),
+            new Date(8, Month.July, 2012),
+            new Date(14, Month.July, 2012),
+            new Date(15, Month.July, 2012),
+            new Date(21, Month.July, 2012),
+            new Date(22, Month.July, 2012),
+            new Date(28, Month.July, 2012),
+            new Date(29, Month.July, 2012),
+            new Date(4, Month.August, 2012),
+            new Date(5, Month.August, 2012),
+            new Date(11, Month.August, 2012),
+            new Date(12, Month.August, 2012),
+            new Date(18, Month.August, 2012),
+            new Date(19, Month.August, 2012),
+            new Date(25, Month.August, 2012),
+            new Date(26, Month.August, 2012),
+            new Date(1, Month.September, 2012),
+            new Date(2, Month.September, 2012),
+            new Date(8, Month.September, 2012),
+            new Date(9, Month.September, 2012),
+            new Date(15, Month.September, 2012),
+            new Date(16, Month.September, 2012),
+            new Date(22, Month.September, 2012),
+            new Date(23, Month.September, 2012),
+            new Date(29, Month.September, 2012),
+            new Date(30, Month.September, 2012),
+            new Date(6, Month.October, 2012),
+            new Date(7, Month.October, 2012),
+            new Date(13, Month.October, 2012),
+            new Date(14, Month.October, 2012),
+            new Date(20, Month.October, 2012),
+            new Date(21, Month.October, 2012),
+            new Date(27, Month.October, 2012),
+            new Date(28, Month.October, 2012),
+            new Date(3, Month.November, 2012),
+            new Date(4, Month.November, 2012),
+            new Date(5, Month.November, 2012),
+            new Date(10, Month.November, 2012),
+            new Date(11, Month.November, 2012),
+            new Date(17, Month.November, 2012),
+            new Date(18, Month.November, 2012),
+            new Date(24, Month.November, 2012),
+            new Date(25, Month.November, 2012),
+            new Date(1, Month.December, 2012),
+            new Date(2, Month.December, 2012),
+            new Date(8, Month.December, 2012),
+            new Date(9, Month.December, 2012),
+            new Date(15, Month.December, 2012),
+            new Date(16, Month.December, 2012),
+            new Date(22, Month.December, 2012),
+            new Date(23, Month.December, 2012),
+            new Date(29, Month.December, 2012),
+            new Date(30, Month.December, 2012),
+            new Date(31, Month.December, 2012),
+
+            // exhaustive holiday list for the year 2013
+            new Date(1, Month.January, 2013),
+            new Date(2, Month.January, 2013),
+            new Date(3, Month.January, 2013),
+            new Date(4, Month.January, 2013),
+            new Date(5, Month.January, 2013),
+            new Date(6, Month.January, 2013),
+            new Date(7, Month.January, 2013),
+            new Date(12, Month.January, 2013),
+            new Date(13, Month.January, 2013),
+            new Date(19, Month.January, 2013),
+            new Date(20, Month.January, 2013),
+            new Date(26, Month.January, 2013),
+            new Date(27, Month.January, 2013),
+            new Date(2, Month.February, 2013),
+            new Date(3, Month.February, 2013),
+            new Date(9, Month.February, 2013),
+            new Date(10, Month.February, 2013),
+            new Date(16, Month.February, 2013),
+            new Date(17, Month.February, 2013),
+            new Date(23, Month.February, 2013),
+            new Date(24, Month.February, 2013),
+            new Date(2, Month.March, 2013),
+            new Date(3, Month.March, 2013),
+            new Date(8, Month.March, 2013),
+            new Date(9, Month.March, 2013),
+            new Date(10, Month.March, 2013),
+            new Date(16, Month.March, 2013),
+            new Date(17, Month.March, 2013),
+            new Date(23, Month.March, 2013),
+            new Date(24, Month.March, 2013),
+            new Date(30, Month.March, 2013),
+            new Date(31, Month.March, 2013),
+            new Date(6, Month.April, 2013),
+            new Date(7, Month.April, 2013),
+            new Date(13, Month.April, 2013),
+            new Date(14, Month.April, 2013),
+            new Date(20, Month.April, 2013),
+            new Date(21, Month.April, 2013),
+            new Date(27, Month.April, 2013),
+            new Date(28, Month.April, 2013),
+            new Date(1, Month.May, 2013),
+            new Date(4, Month.May, 2013),
+            new Date(5, Month.May, 2013),
+            new Date(9, Month.May, 2013),
+            new Date(11, Month.May, 2013),
+            new Date(12, Month.May, 2013),
+            new Date(18, Month.May, 2013),
+            new Date(19, Month.May, 2013),
+            new Date(25, Month.May, 2013),
+            new Date(26, Month.May, 2013),
+            new Date(1, Month.June, 2013),
+            new Date(2, Month.June, 2013),
+            new Date(8, Month.June, 2013),
+            new Date(9, Month.June, 2013),
+            new Date(12, Month.June, 2013),
+            new Date(15, Month.June, 2013),
+            new Date(16, Month.June, 2013),
+            new Date(22, Month.June, 2013),
+            new Date(23, Month.June, 2013),
+            new Date(29, Month.June, 2013),
+            new Date(30, Month.June, 2013),
+            new Date(6, Month.July, 2013),
+            new Date(7, Month.July, 2013),
+            new Date(13, Month.July, 2013),
+            new Date(14, Month.July, 2013),
+            new Date(20, Month.July, 2013),
+            new Date(21, Month.July, 2013),
+            new Date(27, Month.July, 2013),
+            new Date(28, Month.July, 2013),
+            new Date(3, Month.August, 2013),
+            new Date(4, Month.August, 2013),
+            new Date(10, Month.August, 2013),
+            new Date(11, Month.August, 2013),
+            new Date(17, Month.August, 2013),
+            new Date(18, Month.August, 2013),
+            new Date(24, Month.August, 2013),
+            new Date(25, Month.August, 2013),
+            new Date(31, Month.August, 2013),
+            new Date(1, Month.September, 2013),
+            new Date(7, Month.September, 2013),
+            new Date(8, Month.September, 2013),
+            new Date(14, Month.September, 2013),
+            new Date(15, Month.September, 2013),
+            new Date(21, Month.September, 2013),
+            new Date(22, Month.September, 2013),
+            new Date(28, Month.September, 2013),
+            new Date(29, Month.September, 2013),
+            new Date(5, Month.October, 2013),
+            new Date(6, Month.October, 2013),
+            new Date(12, Month.October, 2013),
+            new Date(13, Month.October, 2013),
+            new Date(19, Month.October, 2013),
+            new Date(20, Month.October, 2013),
+            new Date(26, Month.October, 2013),
+            new Date(27, Month.October, 2013),
+            new Date(2, Month.November, 2013),
+            new Date(3, Month.November, 2013),
+            new Date(4, Month.November, 2013),
+            new Date(9, Month.November, 2013),
+            new Date(10, Month.November, 2013),
+            new Date(16, Month.November, 2013),
+            new Date(17, Month.November, 2013),
+            new Date(23, Month.November, 2013),
+            new Date(24, Month.November, 2013),
+            new Date(30, Month.November, 2013),
+            new Date(1, Month.December, 2013),
+            new Date(7, Month.December, 2013),
+            new Date(8, Month.December, 2013),
+            new Date(14, Month.December, 2013),
+            new Date(15, Month.December, 2013),
+            new Date(21, Month.December, 2013),
+            new Date(22, Month.December, 2013),
+            new Date(28, Month.December, 2013),
+            new Date(29, Month.December, 2013),
+            new Date(31, Month.December, 2013),
+
+            // exhaustive holiday list for the year 2014
+            new Date(1, Month.January, 2014),
+            new Date(2, Month.January, 2014),
+            new Date(3, Month.January, 2014),
+            new Date(4, Month.January, 2014),
+            new Date(5, Month.January, 2014),
+            new Date(7, Month.January, 2014),
+            new Date(11, Month.January, 2014),
+            new Date(12, Month.January, 2014),
+            new Date(18, Month.January, 2014),
+            new Date(19, Month.January, 2014),
+            new Date(25, Month.January, 2014),
+            new Date(26, Month.January, 2014),
+            new Date(1, Month.February, 2014),
+            new Date(2, Month.February, 2014),
+            new Date(8, Month.February, 2014),
+            new Date(9, Month.February, 2014),
+            new Date(15, Month.February, 2014),
+            new Date(16, Month.February, 2014),
+            new Date(22, Month.February, 2014),
+            new Date(23, Month.February, 2014),
+            new Date(1, Month.March, 2014),
+            new Date(2, Month.March, 2014),
+            new Date(8, Month.March, 2014),
+            new Date(9, Month.March, 2014),
+            new Date(10, Month.March, 2014),
+            new Date(15, Month.March, 2014),
+            new Date(16, Month.March, 2014),
+            new Date(22, Month.March, 2014),
+            new Date(23, Month.March, 2014),
+            new Date(29, Month.March, 2014),
+            new Date(30, Month.March, 2014),
+            new Date(5, Month.April, 2014),
+            new Date(6, Month.April, 2014),
+            new Date(12, Month.April, 2014),
+            new Date(13, Month.April, 2014),
+            new Date(19, Month.April, 2014),
+            new Date(20, Month.April, 2014),
+            new Date(26, Month.April, 2014),
+            new Date(27, Month.April, 2014),
+            new Date(1, Month.May, 2014),
+            new Date(3, Month.May, 2014),
+            new Date(4, Month.May, 2014),
+            new Date(9, Month.May, 2014),
+            new Date(10, Month.May, 2014),
+            new Date(11, Month.May, 2014),
+            new Date(17, Month.May, 2014),
+            new Date(18, Month.May, 2014),
+            new Date(24, Month.May, 2014),
+            new Date(25, Month.May, 2014),
+            new Date(31, Month.May, 2014),
+            new Date(1, Month.June, 2014),
+            new Date(7, Month.June, 2014),
+            new Date(8, Month.June, 2014),
+            new Date(12, Month.June, 2014),
+            new Date(14, Month.June, 2014),
+            new Date(15, Month.June, 2014),
+            new Date(21, Month.June, 2014),
+            new Date(22, Month.June, 2014),
+            new Date(28, Month.June, 2014),
+            new Date(29, Month.June, 2014),
+            new Date(5, Month.July, 2014),
+            new Date(6, Month.July, 2014),
+            new Date(12, Month.July, 2014),
+            new Date(13, Month.July, 2014),
+            new Date(19, Month.July, 2014),
+            new Date(20, Month.July, 2014),
+            new Date(26, Month.July, 2014),
+            new Date(27, Month.July, 2014),
+            new Date(2, Month.August, 2014),
+            new Date(3, Month.August, 2014),
+            new Date(9, Month.August, 2014),
+            new Date(10, Month.August, 2014),
+            new Date(16, Month.August, 2014),
+            new Date(17, Month.August, 2014),
+            new Date(23, Month.August, 2014),
+            new Date(24, Month.August, 2014),
+            new Date(30, Month.August, 2014),
+            new Date(31, Month.August, 2014),
+            new Date(6, Month.September, 2014),
+            new Date(7, Month.September, 2014),
+            new Date(13, Month.September, 2014),
+            new Date(14, Month.September, 2014),
+            new Date(20, Month.September, 2014),
+            new Date(21, Month.September, 2014),
+            new Date(27, Month.September, 2014),
+            new Date(28, Month.September, 2014),
+            new Date(4, Month.October, 2014),
+            new Date(5, Month.October, 2014),
+            new Date(11, Month.October, 2014),
+            new Date(12, Month.October, 2014),
+            new Date(18, Month.October, 2014),
+            new Date(19, Month.October, 2014),
+            new Date(25, Month.October, 2014),
+            new Date(26, Month.October, 2014),
+            new Date(1, Month.November, 2014),
+            new Date(2, Month.November, 2014),
+            new Date(4, Month.November, 2014),
+            new Date(8, Month.November, 2014),
+            new Date(9, Month.November, 2014),
+            new Date(15, Month.November, 2014),
+            new Date(16, Month.November, 2014),
+            new Date(22, Month.November, 2014),
+            new Date(23, Month.November, 2014),
+            new Date(29, Month.November, 2014),
+            new Date(30, Month.November, 2014),
+            new Date(6, Month.December, 2014),
+            new Date(7, Month.December, 2014),
+            new Date(13, Month.December, 2014),
+            new Date(14, Month.December, 2014),
+            new Date(20, Month.December, 2014),
+            new Date(21, Month.December, 2014),
+            new Date(27, Month.December, 2014),
+            new Date(28, Month.December, 2014),
+            new Date(31, Month.December, 2014),
+
+            // exhaustive holiday list for the year 2015
+            new Date(1, Month.January, 2015),
+            new Date(2, Month.January, 2015),
+            new Date(3, Month.January, 2015),
+            new Date(4, Month.January, 2015),
+            new Date(7, Month.January, 2015),
+            new Date(10, Month.January, 2015),
+            new Date(11, Month.January, 2015),
+            new Date(17, Month.January, 2015),
+            new Date(18, Month.January, 2015),
+            new Date(24, Month.January, 2015),
+            new Date(25, Month.January, 2015),
+            new Date(31, Month.January, 2015),
+            new Date(1, Month.February, 2015),
+            new Date(7, Month.February, 2015),
+            new Date(8, Month.February, 2015),
+            new Date(14, Month.February, 2015),
+            new Date(15, Month.February, 2015),
+            new Date(21, Month.February, 2015),
+            new Date(22, Month.February, 2015),
+            new Date(23, Month.February, 2015),
+            new Date(28, Month.February, 2015),
+            new Date(1, Month.March, 2015),
+            new Date(7, Month.March, 2015),
+            new Date(8, Month.March, 2015),
+            new Date(9, Month.March, 2015),
+            new Date(14, Month.March, 2015),
+            new Date(15, Month.March, 2015),
+            new Date(21, Month.March, 2015),
+            new Date(22, Month.March, 2015),
+            new Date(28, Month.March, 2015),
+            new Date(29, Month.March, 2015),
+            new Date(4, Month.April, 2015),
+            new Date(5, Month.April, 2015),
+            new Date(11, Month.April, 2015),
+            new Date(12, Month.April, 2015),
+            new Date(18, Month.April, 2015),
+            new Date(19, Month.April, 2015),
+            new Date(25, Month.April, 2015),
+            new Date(26, Month.April, 2015),
+            new Date(1, Month.May, 2015),
+            new Date(2, Month.May, 2015),
+            new Date(3, Month.May, 2015),
+            new Date(9, Month.May, 2015),
+            new Date(10, Month.May, 2015),
+            new Date(11, Month.May, 2015),
+            new Date(16, Month.May, 2015),
+            new Date(17, Month.May, 2015),
+            new Date(23, Month.May, 2015),
+            new Date(24, Month.May, 2015),
+            new Date(30, Month.May, 2015),
+            new Date(31, Month.May, 2015),
+            new Date(6, Month.June, 2015),
+            new Date(7, Month.June, 2015),
+            new Date(12, Month.June, 2015),
+            new Date(13, Month.June, 2015),
+            new Date(14, Month.June, 2015),
+            new Date(20, Month.June, 2015),
+            new Date(21, Month.June, 2015),
+            new Date(27, Month.June, 2015),
+            new Date(28, Month.June, 2015),
+            new Date(4, Month.July, 2015),
+            new Date(5, Month.July, 2015),
+            new Date(11, Month.July, 2015),
+            new Date(12, Month.July, 2015),
+            new Date(18, Month.July, 2015),
+            new Date(19, Month.July, 2015),
+            new Date(25, Month.July, 2015),
+            new Date(26, Month.July, 2015),
+            new Date(1, Month.August, 2015),
+            new Date(2, Month.August, 2015),
+            new Date(8, Month.August, 2015),
+            new Date(9, Month.August, 2015),
+            new Date(15, Month.August, 2015),
+            new Date(16, Month.August, 2015),
+            new Date(22, Month.August, 2015),
+            new Date(23, Month.August, 2015),
+            new Date(29, Month.August, 2015),
+            new Date(30, Month.August, 2015),
+            new Date(5, Month.September, 2015),
+            new Date(6, Month.September, 2015),
+            new Date(12, Month.September, 2015),
+            new Date(13, Month.September, 2015),
+            new Date(19, Month.September, 2015),
+            new Date(20, Month.September, 2015),
+            new Date(26, Month.September, 2015),
+            new Date(27, Month.September, 2015),
+            new Date(3, Month.October, 2015),
+            new Date(4, Month.October, 2015),
+            new Date(10, Month.October, 2015),
+            new Date(11, Month.October, 2015),
+            new Date(17, Month.October, 2015),
+            new Date(18, Month.October, 2015),
+            new Date(24, Month.October, 2015),
+            new Date(25, Month.October, 2015),
+            new Date(31, Month.October, 2015),
+            new Date(1, Month.November, 2015),
+            new Date(4, Month.November, 2015),
+            new Date(7, Month.November, 2015),
+            new Date(8, Month.November, 2015),
+            new Date(14, Month.November, 2015),
+            new Date(15, Month.November, 2015),
+            new Date(21, Month.November, 2015),
+            new Date(22, Month.November, 2015),
+            new Date(28, Month.November, 2015),
+            new Date(29, Month.November, 2015),
+            new Date(5, Month.December, 2015),
+            new Date(6, Month.December, 2015),
+            new Date(12, Month.December, 2015),
+            new Date(13, Month.December, 2015),
+            new Date(19, Month.December, 2015),
+            new Date(20, Month.December, 2015),
+            new Date(26, Month.December, 2015),
+            new Date(27, Month.December, 2015),
+            new Date(31, Month.December, 2015),
+
+            // exhaustive holiday list for the year 2016
+            new Date(1, Month.January, 2016),
+            new Date(2, Month.January, 2016),
+            new Date(3, Month.January, 2016),
+            new Date(7, Month.January, 2016),
+            new Date(8, Month.January, 2016),
+            new Date(9, Month.January, 2016),
+            new Date(10, Month.January, 2016),
+            new Date(16, Month.January, 2016),
+            new Date(17, Month.January, 2016),
+            new Date(23, Month.January, 2016),
+            new Date(24, Month.January, 2016),
+            new Date(30, Month.January, 2016),
+            new Date(31, Month.January, 2016),
+            new Date(6, Month.February, 2016),
+            new Date(7, Month.February, 2016),
+            new Date(13, Month.February, 2016),
+            new Date(14, Month.February, 2016),
+            new Date(21, Month.February, 2016),
+            new Date(23, Month.February, 2016),
+            new Date(27, Month.February, 2016),
+            new Date(28, Month.February, 2016),
+            new Date(5, Month.March, 2016),
+            new Date(6, Month.March, 2016),
+            new Date(8, Month.March, 2016),
+            new Date(12, Month.March, 2016),
+            new Date(13, Month.March, 2016),
+            new Date(19, Month.March, 2016),
+            new Date(20, Month.March, 2016),
+            new Date(26, Month.March, 2016),
+            new Date(27, Month.March, 2016),
+            new Date(2, Month.April, 2016),
+            new Date(3, Month.April, 2016),
+            new Date(9, Month.April, 2016),
+            new Date(10, Month.April, 2016),
+            new Date(16, Month.April, 2016),
+            new Date(17, Month.April, 2016),
+            new Date(23, Month.April, 2016),
+            new Date(24, Month.April, 2016),
+            new Date(30, Month.April, 2016),
+            new Date(1, Month.May, 2016),
+            new Date(2, Month.May, 2016),
+            new Date(3, Month.May, 2016),
+            new Date(7, Month.May, 2016),
+            new Date(8, Month.May, 2016),
+            new Date(9, Month.May, 2016),
+            new Date(14, Month.May, 2016),
+            new Date(15, Month.May, 2016),
+            new Date(21, Month.May, 2016),
+            new Date(22, Month.May, 2016),
+            new Date(28, Month.May, 2016),
+            new Date(29, Month.May, 2016),
+            new Date(4, Month.June, 2016),
+            new Date(5, Month.June, 2016),
+            new Date(11, Month.June, 2016),
+            new Date(12, Month.June, 2016),
+            new Date(13, Month.June, 2016),
+            new Date(18, Month.June, 2016),
+            new Date(19, Month.June, 2016),
+            new Date(25, Month.June, 2016),
+            new Date(26, Month.June, 2016),
+            new Date(2, Month.July, 2016),
+            new Date(3, Month.July, 2016),
+            new Date(9, Month.July, 2016),
+            new Date(10, Month.July, 2016),
+            new Date(16, Month.July, 2016),
+            new Date(17, Month.July, 2016),
+            new Date(23, Month.July, 2016),
+            new Date(24, Month.July, 2016),
+            new Date(30, Month.July, 2016),
+            new Date(31, Month.July, 2016),
+            new Date(6, Month.August, 2016),
+            new Date(7, Month.August, 2016),
+            new Date(13, Month.August, 2016),
+            new Date(14, Month.August, 2016),
+            new Date(20, Month.August, 2016),
+            new Date(21, Month.August, 2016),
+            new Date(27, Month.August, 2016),
+            new Date(28, Month.August, 2016),
+            new Date(3, Month.September, 2016),
+            new Date(4, Month.September, 2016),
+            new Date(10, Month.September, 2016),
+            new Date(11, Month.September, 2016),
+            new Date(17, Month.September, 2016),
+            new Date(18, Month.September, 2016),
+            new Date(24, Month.September, 2016),
+            new Date(25, Month.September, 2016),
+            new Date(1, Month.October, 2016),
+            new Date(2, Month.October, 2016),
+            new Date(8, Month.October, 2016),
+            new Date(9, Month.October, 2016),
+            new Date(15, Month.October, 2016),
+            new Date(16, Month.October, 2016),
+            new Date(22, Month.October, 2016),
+            new Date(23, Month.October, 2016),
+            new Date(29, Month.October, 2016),
+            new Date(30, Month.October, 2016),
+            new Date(4, Month.November, 2016),
+            new Date(5, Month.November, 2016),
+            new Date(6, Month.November, 2016),
+            new Date(12, Month.November, 2016),
+            new Date(13, Month.November, 2016),
+            new Date(19, Month.November, 2016),
+            new Date(20, Month.November, 2016),
+            new Date(26, Month.November, 2016),
+            new Date(27, Month.November, 2016),
+            new Date(3, Month.December, 2016),
+            new Date(4, Month.December, 2016),
+            new Date(10, Month.December, 2016),
+            new Date(11, Month.December, 2016),
+            new Date(17, Month.December, 2016),
+            new Date(18, Month.December, 2016),
+            new Date(24, Month.December, 2016),
+            new Date(25, Month.December, 2016),
+            new Date(30, Month.December, 2016),
+            new Date(31, Month.December, 2016)
+         };
+
+         Calendar moex = new Russia(Russia.Market.MOEX);
+         Assert.Equal(expectedHol, moex.holidayList(new Date(1, Month.January, 2012), new Date(31, Month.December, 2016), true));
+
+         Calendar settlement = new Russia(Russia.Market.Settlement);
+         var holiday = new Date(6, Month.January, 2012);
+         Assert.True(settlement.isHoliday(holiday));
+         Assert.True(moex.isBusinessDay(holiday));
+      }
+
+      [Fact]
+      public void testFinlandCalendar()
+      {
+         // Testing Finland calendar
+         Calendar calendar = new Finland();
+         Assert.True(calendar.isHoliday(new Date(6, Month.December, 2024)));
+         Assert.True(calendar.isBusinessDay(new Date(5, Month.December, 2024)));
+      }
+
+      [Fact]
+      public void testPolandCalendars()
+      {
+         // Testing Poland calendars
+         Calendar settlement = new Poland(Poland.Market.Settlement);
+         Calendar exchange = new Poland(Poland.Market.Wse);
+         var holiday = new Date(6, Month.January, 2025);
+         Assert.True(settlement.isHoliday(holiday));
+         Assert.True(exchange.isHoliday(holiday));
+         Assert.True(settlement.isBusinessDay(new Date(7, Month.January, 2025)));
+         Assert.True(exchange.isBusinessDay(new Date(7, Month.January, 2025)));
+
+         // Christmas Eve became a settlement holiday in 2025.
+         Assert.True(settlement.isBusinessDay(new Date(24, Month.December, 2024)));
+         Assert.True(exchange.isHoliday(new Date(24, Month.December, 2024)));
+         foreach (var year in new[] { 2025, 2026 })
+         {
+            Assert.True(settlement.isHoliday(new Date(24, Month.December, year)));
+            Assert.True(exchange.isHoliday(new Date(24, Month.December, year)));
+            Assert.True(settlement.isBusinessDay(new Date(23, Month.December, year)));
+            Assert.True(exchange.isBusinessDay(new Date(23, Month.December, year)));
+         }
+
+         // The exchange is closed on Good Friday, which is not a public holiday.
+         foreach (var goodFriday in new[] { new Date(29, Month.March, 2024), new Date(18, Month.April, 2025),
+                                            new Date(3, Month.April, 2026) })
+         {
+            Assert.True(settlement.isBusinessDay(goodFriday));
+            Assert.True(exchange.isHoliday(goodFriday));
+            Assert.True(exchange.isBusinessDay(goodFriday - 1));
+         }
+      }
+
+      [Fact]
+      public void testSlovakiaCalendar()
+      {
+         // Testing Slovakia calendar
+         Calendar calendar = new Slovakia(Slovakia.Market.BSSE);
+         Assert.True(calendar.isHoliday(new Date(1, Month.September, 2023)));
+         Assert.True(calendar.isBusinessDay(new Date(2, Month.September, 2025)));
+
+         // State holidays that are no longer days off
+         Assert.True(calendar.isBusinessDay(new Date(1, Month.September, 2025)));
+         Assert.True(calendar.isBusinessDay(new Date(1, Month.September, 2026)));
+         Assert.True(calendar.isHoliday(new Date(17, Month.November, 2023)));
+         Assert.True(calendar.isBusinessDay(new Date(17, Month.November, 2025)));
+         Assert.True(calendar.isBusinessDay(new Date(17, Month.November, 2026)));
+
+         // May 8th and September 15th were working days in 2026 only
+         Assert.True(calendar.isHoliday(new Date(8, Month.May, 2025)));
+         Assert.True(calendar.isBusinessDay(new Date(8, Month.May, 2026)));
+         Assert.True(calendar.isHoliday(new Date(15, Month.September, 2025)));
+         Assert.True(calendar.isBusinessDay(new Date(15, Month.September, 2026)));
+         Assert.True(calendar.isHoliday(new Date(15, Month.September, 2027)));
+      }
+
+      [Fact]
+      public void testSwedenCalendar()
+      {
+         // Testing Sweden calendar
+         Calendar calendar = new Sweden();
+         Assert.True(calendar.isHoliday(new Date(6, Month.June, 2024)));
+         Assert.True(calendar.isBusinessDay(new Date(7, Month.June, 2024)));
+      }
+
+      [Fact]
+      public void testAustriaCalendars()
+      {
+         // Testing Austria calendars
+         Calendar settlement = new Austria(Austria.Market.Settlement);
+         Calendar exchange = new Austria(Austria.Market.Exchange);
+         Assert.True(settlement.isHoliday(new Date(1, Month.January, 2024)));
+         Assert.True(settlement.isHoliday(new Date(1, Month.May, 2024)));
+         Assert.True(settlement.isHoliday(new Date(26, Month.October, 2024)));
+         Assert.True(exchange.isHoliday(new Date(29, Month.March, 2024))); // Good Friday
+         Assert.True(exchange.isHoliday(new Date(24, Month.December, 2024)));
+         Assert.True(exchange.isBusinessDay(new Date(2, Month.January, 2024)));
+
+         // Whit Monday is a public holiday, but the exchange trades on it since 2023
+         Assert.True(settlement.isHoliday(new Date(20, Month.May, 2024)));
+         Assert.True(exchange.isHoliday(new Date(6, Month.June, 2022)));
+         foreach (var whitMonday in new[] { new Date(29, Month.May, 2023), new Date(20, Month.May, 2024),
+                                            new Date(9, Month.June, 2025), new Date(25, Month.May, 2026) })
+            Assert.True(exchange.isBusinessDay(whitMonday));
+      }
+
+      [Fact]
+      public void testRomaniaCalendars()
+      {
+         // Testing Romania calendars
+         Calendar publicCalendar = new Romania(Romania.Market.Public);
+         Calendar exchange = new Romania(Romania.Market.BVB);
+         Assert.True(publicCalendar.isHoliday(new Date(1, Month.January, 2024)));
+         Assert.True(publicCalendar.isHoliday(new Date(24, Month.January, 2024)));
+         Assert.True(publicCalendar.isHoliday(new Date(1, Month.May, 2024)));
+         Assert.True(publicCalendar.isHoliday(new Date(1, Month.June, 2024)));
+         Assert.True(publicCalendar.isHoliday(new Date(6, Month.April, 2018))); // Good Friday
+         Assert.True(publicCalendar.isHoliday(new Date(6, Month.January, 2025))); // Epiphany
+         Assert.True(publicCalendar.isHoliday(new Date(7, Month.January, 2025))); // St John the Baptist
+         Assert.True(publicCalendar.isBusinessDay(new Date(14, Month.April, 2017)));
+         Assert.True(publicCalendar.isBusinessDay(new Date(6, Month.January, 2023)));
+         Assert.True(exchange.isHoliday(new Date(1, Month.January, 2014)));
+         Assert.True(exchange.isHoliday(new Date(18, Month.April, 2025))); // Good Friday
+         Assert.True(exchange.isHoliday(new Date(6, Month.January, 2026)));
+         Assert.True(exchange.isHoliday(new Date(7, Month.January, 2026)));
+         Assert.True(exchange.isHoliday(new Date(10, Month.April, 2026))); // Good Friday
+         Assert.True(exchange.isBusinessDay(new Date(3, Month.January, 2024)));
       }
 
    }

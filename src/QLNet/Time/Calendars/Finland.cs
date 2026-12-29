@@ -36,7 +36,7 @@ namespace QLNet
    /// Easter Monday
    /// Ascension Thursday
    /// Labour Day, May 1st
-   /// Midsummer Eve (Friday between June 18-24)
+   /// Midsummer Eve (Friday between June 19-25)
    /// Independence Day, December 6th
    /// Christmas Eve, December 24th
    /// Christmas, December 25th
@@ -73,8 +73,8 @@ namespace QLNet
                 || (dd == em + 38)
                 // Labour Day
                 || (d == 1 && m == Month.May)
-                // Midsummer Eve (Friday between June 18-24)
-                || (w == DayOfWeek.Friday && (d >= 18 && d <= 24) && m == Month.June)
+                // Midsummer Eve (Friday between June 19-25)
+                || (w == DayOfWeek.Friday && (d >= 19 && d <= 25) && m == Month.June)
                 // Independence Day
                 || (d == 6 && m == Month.December)
                 // Christmas Eve

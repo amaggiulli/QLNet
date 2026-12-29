@@ -35,20 +35,40 @@ namespace QLNet
    /// Good Friday
    /// Easter Monday
    /// May Day, May 1st
-   /// Liberation of the Republic, May 8th
+   /// Liberation of the Republic, May 8th (a working day in 2026)
    /// SS. Cyril and Methodius, July 5th
    /// Slovak National Uprising, August 29th
-   /// Constitution of the Slovak Republic, September 1st
-   /// Our Lady of the Seven Sorrows, September 15th
+   /// Constitution of the Slovak Republic, September 1st (until 2023)
+   /// Our Lady of the Seven Sorrows, September 15th (a working day in 2026)
    /// All Saints Day, November 1st
-   /// Freedom and Democracy of the Slovak Republic, November 17th
+   /// Freedom and Democracy of the Slovak Republic, November 17th (until 2024)
    /// Christmas Eve, December 24th
    /// Christmas, December 25th
    /// St. Stephen, December 26th
    /// </remarks>
    public class Slovakia :  Calendar
    {
+      /// <summary>
+      /// Available Slovak calendar markets.
+      /// </summary>
+      public enum Market
+      {
+         /// <summary>
+         /// Bratislava stock exchange calendar.
+         /// </summary>
+         BSSE
+      }
+
       public Slovakia() : base(Impl.Singleton) { }
+
+      public Slovakia(Market m) : base()
+      {
+         _impl = m switch
+         {
+            Market.BSSE => Impl.Singleton,
+            _ => throw new ArgumentException("Unknown market: " + m)
+         };
+      }
 
       private class Impl : WesternImpl
       {
@@ -74,20 +94,20 @@ namespace QLNet
                 || (dd == em)
                 // May Day
                 || (d == 1 && m == Month.May)
-                // Liberation of the Republic
-                || (d == 8 && m == Month.May)
+                // Liberation of the Republic, a working day in 2026
+                || (d == 8 && m == Month.May && y != 2026)
                 // SS. Cyril and Methodius
                 || (d == 5 && m == Month.July)
                 // Slovak National Uprising
                 || (d == 29 && m == Month.August)
-                // Constitution of the Slovak Republic
-                || (d == 1 && m == Month.September)
-                // Our Lady of the Seven Sorrows
-                || (d == 15 && m == Month.September)
+                // Constitution of the Slovak Republic, a working day since 2024
+                || (d == 1 && m == Month.September && y < 2024)
+                // Our Lady of the Seven Sorrows, a working day in 2026
+                || (d == 15 && m == Month.September && y != 2026)
                 // All Saints Day
                 || (d == 1 && m == Month.November)
-                // Freedom and Democracy of the Slovak Republic
-                || (d == 17 && m == Month.November)
+                // Freedom and Democracy of the Slovak Republic, a working day since 2025
+                || (d == 17 && m == Month.November && y < 2025)
                 // Christmas Eve
                 || (d == 24 && m == Month.December)
                 // Christmas
