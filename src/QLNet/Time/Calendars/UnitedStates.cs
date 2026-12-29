@@ -25,7 +25,7 @@ namespace QLNet
    /// United States calendars
    /// </summary>
    /// <remarks>
-   /// Public holidays (see: http://www.opm.gov/fedhol/):
+   /// Public holidays (see: https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays):
    /// Saturdays
    /// Sundays
    /// New Year's Day, January 1st (possibly moved to Monday if
@@ -34,6 +34,8 @@ namespace QLNet
    /// Presidents' Day (a.k.a. Washington's birthday),
    /// third Monday in February
    /// Memorial Day, last Monday in May
+   /// Juneteenth, June 19th (moved to Monday if Sunday or
+   /// Friday if Saturday)
    /// Independence Day, July 4th (moved to Monday if Sunday or
    /// Friday if Saturday)
    /// Labor Day, first Monday in September
@@ -43,6 +45,12 @@ namespace QLNet
    /// Thanksgiving Day, fourth Thursday in November
    /// Christmas, December 25th (moved to Monday if Sunday or Friday
    /// if Saturday)
+   ///
+   /// Note that since 2015 Independence Day only impacts Libor if it
+   /// falls on a weekday (see https://www.theice.com/iba/libor,
+   /// https://www.theice.com/marketdata/reports/170 and
+   /// https://www.theice.com/publicdocs/LIBOR_Holiday_Calendar_2015.pdf
+   /// for the fixing and value date calendars).
    ///
    /// Holidays for the stock exchange (data from http://www.nyse.com):
    /// Saturdays
@@ -95,6 +103,26 @@ namespace QLNet
    /// Memorial Day, last Monday in May
    /// Independence Day, July 4th (moved to Monday if Sunday)
    /// Labor Day, first Monday in September
+   /// Thanksgiving Day, fourth Thursday in November
+   /// Christmas, December 25th (moved to Monday if Sunday)
+   ///
+   /// Holidays for the Federal Reserve Bankwire System
+   /// (data from https://www.federalreserve.gov/aboutthefed/k8.htm
+   /// and https://www.frbservices.org/about/holiday-schedules):
+   /// Saturdays
+   /// Sundays
+   /// New Year's Day, January 1st (possibly moved to Monday if
+   /// actually on Sunday)
+   /// Martin Luther King's birthday, third Monday in January (since
+   /// 1983)
+   /// Presidents' Day (a.k.a. Washington's birthday),
+   /// third Monday in February
+   /// Memorial Day, last Monday in May
+   /// Juneteenth, June 19th (moved to Monday if Sunday)
+   /// Independence Day, July 4th (moved to Monday if Sunday)
+   /// Labor Day, first Monday in September
+   /// Columbus Day, second Monday in October
+   /// Veterans' Day, November 11th (moved to Monday if Sunday)
    /// Thanksgiving Day, fourth Thursday in November
    /// Christmas, December 25th (moved to Monday if Sunday)
    ///
@@ -177,10 +205,10 @@ namespace QLNet
          }
       }
 
-      protected static bool isJuneteenth(int d, Month m, int y, DayOfWeek w)
+      protected static bool isJuneteenth(int d, Month m, int y, DayOfWeek w, bool moveToFriday = true)
       {
          // declared in 2021, but only observed by exchanges since 2022
-         return (d == 19 || (d == 20 && w == DayOfWeek.Monday) || (d == 18 && w == DayOfWeek.Friday))
+         return (d == 19 || (d == 20 && w == DayOfWeek.Monday) || (d == 18 && w == DayOfWeek.Friday && moveToFriday))
                 && m == Month.June && y >= 2022;
       }
 
@@ -349,8 +377,10 @@ namespace QLNet
                return false;
 
             // Special closings
-            if (// President Bush's Funeral
-               (y == 2018 && m == Month.December && d == 5)
+            if (// President Carter's Funeral
+               (y == 2025 && m == Month.January && d == 9)
+               // President Bush's Funeral
+               || (y == 2018 && m == Month.December && d == 5)
                // Hurricane Sandy
                || (y == 2012 && m == Month.October && (d == 29 || d == 30))
                // President Ford's funeral
@@ -459,6 +489,9 @@ namespace QLNet
                || (y == 2012 && m == Month.October && (d == 30))
                // President Reagan's funeral
                || (y == 2004 && m == Month.June && d == 11)
+               // Closure following the September 11 attacks
+               // See https://home.treasury.gov/news/press-releases/po605
+               || (y == 2001 && m == Month.September && d == 12)
             ) return false;
 
             return true;
@@ -599,8 +632,8 @@ namespace QLNet
                 || isWashingtonBirthday(d, m, y, w)
                 // Memorial Day (last Monday in May)
                 || isMemorialDay(d, m, y, w)
-                // Juneteenth (Monday if Sunday or Friday if Saturday)
-                || isJuneteenth(d, m, y, w)
+                // Juneteenth (Monday if Sunday)
+                || isJuneteenth(d, m, y, w, false)
                 // Independence Day (Monday if Sunday)
                 || ((d == 4 || (d == 5 && w == DayOfWeek.Monday)) && m == Month.July)
                 // Labor Day (first Monday in September)

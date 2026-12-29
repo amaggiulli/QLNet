@@ -34,7 +34,7 @@ namespace QLNet
    /// Easter Saturday
    /// Labour Day, May 1st
    /// Navy Day, May 21st
-   /// Day of Aboriginal People, celebrated on the Winter Solstice day, except in 2021, when it was the day after.
+   /// Day of Aboriginal People, around June 21st (observed on each Winter Solstice) (since 2021)
    /// Saint Peter and Saint Paul, June 29th (moved to the nearest Monday if it falls on a weekday)
    /// Our Lady of Mount Carmel, July 16th
    /// Assumption Day, August 15th
@@ -46,6 +46,7 @@ namespace QLNet
    /// All Saints' Day, November 1st
    /// Immaculate Conception, December 8th
    /// Christmas Day, December 25th
+   /// New Year's Eve, December 31st
    /// </remarks>
 
    public class Chile : Calendar
@@ -118,10 +119,14 @@ namespace QLNet
                 // New Year's Day
                 || (d == 1 && m == Month.January)
                 || (d == 2 && m == Month.January && w == DayOfWeek.Monday && y > 2016)
+                // Papal visit in 2018
+                || (d == 16 && m == Month.January && y == 2018)
                 // Good Friday
                 || (dd == em - 3)
                 // Easter Saturday
                 || (dd == em - 2)
+                // Census Day in 2017
+                || (d == 19 && m == Month.April && y == 2017)
                 // Labour Day
                 || (d == 1 && m == Month.May)
                 // Navy Day
@@ -136,6 +141,7 @@ namespace QLNet
                 // Assumption Day
                 || (d == 15 && m == Month.August)
                 // Independence Day
+                || (d == 16 && m == Month.September && y == 2022)
                 || (d == 17 && m == Month.September && ((w == DayOfWeek.Monday && y >= 2007) || (w == DayOfWeek.Friday && y > 2016)))
                 || (d == 18 && m == Month.September)
                 // Army Day
@@ -154,6 +160,8 @@ namespace QLNet
                 || (d == 8 && m == Month.December)
                 // Christmas Day
                 || (d == 25 && m == Month.December)
+                // New Year's Eve
+                || (d == 31 && m == Month.December)
                 )
                return false;
 

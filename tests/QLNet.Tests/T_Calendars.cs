@@ -3288,7 +3288,8 @@ namespace TestSuite
          "2025/09/19",
          "2025/10/31",
          "2025/12/08",
-         "2025/12/25"
+         "2025/12/25",
+         "2025/12/31"
          )]
       public void testChileCalendar2025(params String[] expectedHolidaysArray )
       {
@@ -4998,5 +4999,438 @@ namespace TestSuite
             QAssert.IsTrue(calendar.isHoliday(d) == expected, d.ToString());
          }
       }
+
+      private static void checkHolidayList(List<Date> calculated, List<Date> expected)
+      {
+         checkNewCalendarHolidays(calculated, expected);
+      }
+
+      [Fact]
+      public void testUSGovernmentBondMarketSeptember2001()
+      {
+         Calendar c = new UnitedStates(UnitedStates.Market.GovernmentBond);
+         QAssert.AreEqual("US government bond market", c.name());
+         var expectedHol = new List<Date>
+         {
+            new Date(3, Month.September, 2001),  // Labor Day
+            new Date(12, Month.September, 2001), // Closure following the September 11 attacks
+         };
+         checkHolidayList(c.holidayList(new Date(1, Month.September, 2001), new Date(30, Month.September, 2001)),
+                          expectedHol);
+
+         // the SOFR calendar inherits the government bond market closures
+         QAssert.IsTrue(new UnitedStates(UnitedStates.Market.SOFR).isHoliday(new Date(12, Month.September, 2001)));
+      }
+
+      [Fact]
+      public void testUSNewYorkStockExchangeCarterFuneral()
+      {
+         Calendar c = new UnitedStates(UnitedStates.Market.NYSE);
+         QAssert.IsTrue(c.isHoliday(new Date(9, Month.January, 2025))); // President Carter's funeral
+      }
+
+      [Fact]
+      public void testUSFederalReserveJuneteenth()
+      {
+         Calendar fedCalendar = new UnitedStates(UnitedStates.Market.FederalReserve);
+         QAssert.AreEqual("Federal Reserve Bankwire System", fedCalendar.name());
+
+         var expectedHol = new List<Date>
+         {
+            new Date(20, Month.June, 2022),
+            new Date(19, Month.June, 2023),
+            new Date(19, Month.June, 2024),
+            new Date(19, Month.June, 2025),
+            new Date(19, Month.June, 2027),
+            new Date(19, Month.June, 2028),
+            new Date(19, Month.June, 2029),
+            new Date(19, Month.June, 2030),
+            new Date(19, Month.June, 2031),
+            new Date(20, Month.June, 2033),
+         };
+
+         foreach (var holiday in expectedHol)
+         {
+            if (!fedCalendar.isHoliday(holiday))
+               QAssert.Fail(holiday + " should be a holiday for " + fedCalendar.name());
+         }
+
+         var notMovedToFriday = new Date(18, Month.June, 2027);
+         if (fedCalendar.isHoliday(notMovedToFriday))
+            QAssert.Fail(notMovedToFriday + " should not be a holiday for " + fedCalendar.name());
+      }
+
+      [Fact]
+      public void testUSLiborImpactCalendar()
+      {
+         Calendar settlement = new UnitedStates(UnitedStates.Market.Settlement);
+         Calendar liborImpact = new UnitedStates(UnitedStates.Market.LiborImpact);
+         QAssert.AreEqual("US with Libor impact", liborImpact.name());
+         var observedIndependenceDay = new Date(3, Month.July, 2020);
+         QAssert.IsTrue(settlement.isHoliday(observedIndependenceDay));
+         QAssert.IsTrue(liborImpact.isBusinessDay(observedIndependenceDay));
+      }
+
+      [Fact]
+      public void testUSNercCalendar()
+      {
+         Calendar settlement = new UnitedStates(UnitedStates.Market.Settlement);
+         Calendar nerc = new UnitedStates(UnitedStates.Market.NERC);
+         QAssert.AreEqual("North American Energy Reliability Council", nerc.name());
+         var juneteenth = new Date(19, Month.June, 2024);
+         QAssert.IsTrue(settlement.isHoliday(juneteenth));
+         QAssert.IsTrue(nerc.isBusinessDay(juneteenth));
+      }
+
+      [Fact]
+      public void testBrazilSettlementRecentYears()
+      {
+         var expectedHol = new List<Date>
+         {
+            // 2022
+            new Date(28, Month.February, 2022), // Carnival Monday
+            new Date(1, Month.March, 2022),     // Carnival Tuesday
+            new Date(15, Month.April, 2022),    // Good Friday
+            new Date(21, Month.April, 2022),    // Tiradentes
+            new Date(16, Month.June, 2022),     // Corpus Christi
+            new Date(7, Month.September, 2022), // Independence Day
+            new Date(12, Month.October, 2022),  // Nossa Sra. Aparecida
+            new Date(2, Month.November, 2022),  // All Souls' Day
+            new Date(15, Month.November, 2022), // Republic Day
+            // 2023
+            new Date(20, Month.February, 2023), // Carnival Monday
+            new Date(21, Month.February, 2023), // Carnival Tuesday
+            new Date(7, Month.April, 2023),     // Good Friday
+            new Date(21, Month.April, 2023),    // Tiradentes
+            new Date(1, Month.May, 2023),       // Labour Day
+            new Date(8, Month.June, 2023),      // Corpus Christi
+            new Date(7, Month.September, 2023), // Independence Day
+            new Date(12, Month.October, 2023),  // Nossa Sra. Aparecida
+            new Date(2, Month.November, 2023),  // All Souls' Day
+            new Date(15, Month.November, 2023), // Republic Day
+            new Date(25, Month.December, 2023), // Christmas
+            // 2024
+            new Date(1, Month.January, 2024),   // New Year's Day
+            new Date(12, Month.February, 2024), // Carnival Monday
+            new Date(13, Month.February, 2024), // Carnival Tuesday
+            new Date(29, Month.March, 2024),    // Good Friday
+            new Date(1, Month.May, 2024),       // Labour Day
+            new Date(30, Month.May, 2024),      // Corpus Christi
+            new Date(15, Month.November, 2024), // Republic Day
+            new Date(20, Month.November, 2024), // Black Awareness Day
+            new Date(25, Month.December, 2024), // Christmas
+            // 2025
+            new Date(1, Month.January, 2025),   // New Year's Day
+            new Date(3, Month.March, 2025),     // Carnival Monday
+            new Date(4, Month.March, 2025),     // Carnival Tuesday
+            new Date(18, Month.April, 2025),    // Good Friday
+            new Date(21, Month.April, 2025),    // Tiradentes
+            new Date(1, Month.May, 2025),       // Labour Day
+            new Date(19, Month.June, 2025),     // Corpus Christi
+            new Date(20, Month.November, 2025), // Black Awareness Day
+            new Date(25, Month.December, 2025), // Christmas
+            // 2026
+            new Date(1, Month.January, 2026),   // New Year's Day
+            new Date(16, Month.February, 2026), // Carnival Monday
+            new Date(17, Month.February, 2026), // Carnival Tuesday
+            new Date(3, Month.April, 2026),     // Good Friday
+            new Date(21, Month.April, 2026),    // Tiradentes
+            new Date(1, Month.May, 2026),       // Labour Day
+            new Date(4, Month.June, 2026),      // Corpus Christi
+            new Date(7, Month.September, 2026), // Independence Day
+            new Date(12, Month.October, 2026),  // Nossa Sra. Aparecida
+            new Date(2, Month.November, 2026),  // All Souls' Day
+            new Date(20, Month.November, 2026), // Black Awareness Day
+            new Date(25, Month.December, 2026), // Christmas
+         };
+
+         Calendar c = new Brazil(Brazil.Market.Settlement);
+         checkHolidayList(c.holidayList(new Date(1, Month.January, 2022), new Date(31, Month.December, 2026)), expectedHol);
+      }
+
+      [Fact]
+      public void testBrazilExchangeRecentYears()
+      {
+         var expectedHol = new List<Date>
+         {
+            // 2022
+            new Date(28, Month.February, 2022), // Carnival Monday
+            new Date(1, Month.March, 2022),     // Carnival Tuesday
+            new Date(15, Month.April, 2022),    // Good Friday
+            new Date(21, Month.April, 2022),    // Tiradentes
+            new Date(16, Month.June, 2022),     // Corpus Christi
+            new Date(7, Month.September, 2022), // Independence Day
+            new Date(12, Month.October, 2022),  // Nossa Sra. Aparecida
+            new Date(2, Month.November, 2022),  // All Souls' Day
+            new Date(15, Month.November, 2022), // Republic Day
+            new Date(30, Month.December, 2022), // last business day of the year
+            // 2023
+            new Date(20, Month.February, 2023), // Carnival Monday
+            new Date(21, Month.February, 2023), // Carnival Tuesday
+            new Date(7, Month.April, 2023),     // Good Friday
+            new Date(21, Month.April, 2023),    // Tiradentes
+            new Date(1, Month.May, 2023),       // Labour Day
+            new Date(8, Month.June, 2023),      // Corpus Christi
+            new Date(7, Month.September, 2023), // Independence Day
+            new Date(12, Month.October, 2023),  // Nossa Sra. Aparecida
+            new Date(2, Month.November, 2023),  // All Souls' Day
+            new Date(15, Month.November, 2023), // Republic Day
+            new Date(25, Month.December, 2023), // Christmas
+            new Date(29, Month.December, 2023), // last business day of the year
+            // 2024
+            new Date(1, Month.January, 2024),   // New Year's Day
+            new Date(12, Month.February, 2024), // Carnival Monday
+            new Date(13, Month.February, 2024), // Carnival Tuesday
+            new Date(29, Month.March, 2024),    // Good Friday
+            new Date(1, Month.May, 2024),       // Labour Day
+            new Date(30, Month.May, 2024),      // Corpus Christi
+            new Date(15, Month.November, 2024), // Republic Day
+            new Date(20, Month.November, 2024), // Black Consciousness Day
+            new Date(24, Month.December, 2024), // Christmas Eve
+            new Date(25, Month.December, 2024), // Christmas
+            new Date(31, Month.December, 2024), // last business day of the year
+            // 2025
+            new Date(1, Month.January, 2025),   // New Year's Day
+            new Date(3, Month.March, 2025),     // Carnival Monday
+            new Date(4, Month.March, 2025),     // Carnival Tuesday
+            new Date(18, Month.April, 2025),    // Good Friday
+            new Date(21, Month.April, 2025),    // Tiradentes
+            new Date(1, Month.May, 2025),       // Labour Day
+            new Date(19, Month.June, 2025),     // Corpus Christi
+            new Date(20, Month.November, 2025), // Black Consciousness Day
+            new Date(24, Month.December, 2025), // Christmas Eve
+            new Date(25, Month.December, 2025), // Christmas
+            new Date(31, Month.December, 2025), // last business day of the year
+            // 2026
+            new Date(1, Month.January, 2026),   // New Year's Day
+            new Date(16, Month.February, 2026), // Carnival Monday
+            new Date(17, Month.February, 2026), // Carnival Tuesday
+            new Date(3, Month.April, 2026),     // Good Friday
+            new Date(21, Month.April, 2026),    // Tiradentes
+            new Date(1, Month.May, 2026),       // Labour Day
+            new Date(4, Month.June, 2026),      // Corpus Christi
+            new Date(7, Month.September, 2026), // Independence Day
+            new Date(12, Month.October, 2026),  // Nossa Sra. Aparecida
+            new Date(2, Month.November, 2026),  // All Souls' Day
+            new Date(20, Month.November, 2026), // Black Consciousness Day
+            new Date(24, Month.December, 2026), // Christmas Eve
+            new Date(25, Month.December, 2026), // Christmas
+            new Date(31, Month.December, 2026), // last business day of the year
+         };
+
+         Calendar c = new Brazil(Brazil.Market.Exchange);
+         checkHolidayList(c.holidayList(new Date(1, Month.January, 2022), new Date(31, Month.December, 2026)), expectedHol);
+      }
+
+      [Fact]
+      public void testBrazilHolidayRuleChanges()
+      {
+         Calendar settlement = new Brazil(Brazil.Market.Settlement);
+         Calendar exchange = new Brazil(Brazil.Market.Exchange);
+
+         QAssert.IsTrue(settlement.isBusinessDay(new Date(24, Month.December, 2024)));
+         QAssert.IsTrue(exchange.isHoliday(new Date(24, Month.December, 2024)));
+
+         // Sao Paulo City Day and Revolution Day are exchange holidays up to 2021 only
+         QAssert.IsTrue(exchange.isHoliday(new Date(25, Month.January, 2021)));
+         QAssert.IsTrue(exchange.isHoliday(new Date(9, Month.July, 2021)));
+         QAssert.IsTrue(exchange.isBusinessDay(new Date(25, Month.January, 2022)));
+         QAssert.IsTrue(exchange.isBusinessDay(new Date(25, Month.January, 2023)));
+         QAssert.IsTrue(exchange.isBusinessDay(new Date(9, Month.July, 2024)));
+         QAssert.IsTrue(exchange.isBusinessDay(new Date(9, Month.July, 2025)));
+         // ...and never settlement holidays
+         QAssert.IsTrue(settlement.isBusinessDay(new Date(25, Month.January, 2021)));
+         QAssert.IsTrue(settlement.isBusinessDay(new Date(9, Month.July, 2021)));
+
+         // Black Awareness Day is a national holiday since 2024
+         QAssert.IsTrue(settlement.isBusinessDay(new Date(20, Month.November, 2023)));
+         QAssert.IsTrue(settlement.isHoliday(new Date(20, Month.November, 2024)));
+         QAssert.IsTrue(settlement.isHoliday(new Date(20, Month.November, 2025)));
+
+         // Black Consciousness Day was not an exchange holiday in 2022 and 2023
+         QAssert.IsTrue(exchange.isBusinessDay(new Date(20, Month.November, 2023)));
+         QAssert.IsTrue(exchange.isHoliday(new Date(20, Month.November, 2024)));
+
+         // Christmas Eve and the last business day of the year are exchange holidays only
+         QAssert.IsTrue(exchange.isHoliday(new Date(24, Month.December, 2025)));
+         QAssert.IsTrue(exchange.isHoliday(new Date(31, Month.December, 2025)));
+         QAssert.IsTrue(settlement.isBusinessDay(new Date(24, Month.December, 2025)));
+         QAssert.IsTrue(settlement.isBusinessDay(new Date(31, Month.December, 2025)));
+         QAssert.IsTrue(exchange.isBusinessDay(new Date(30, Month.December, 2025)));
+
+         // December 31st, 2022 is a Saturday: the exchange closes on Friday 30th
+         QAssert.IsTrue(exchange.isBusinessDay(new Date(29, Month.December, 2022)));
+         QAssert.IsTrue(exchange.isHoliday(new Date(30, Month.December, 2022)));
+         QAssert.IsTrue(settlement.isBusinessDay(new Date(30, Month.December, 2022)));
+
+         // December 31st, 2023 is a Sunday: the exchange closes on Friday 29th
+         QAssert.IsTrue(exchange.isBusinessDay(new Date(28, Month.December, 2023)));
+         QAssert.IsTrue(exchange.isHoliday(new Date(29, Month.December, 2023)));
+         QAssert.IsTrue(settlement.isBusinessDay(new Date(29, Month.December, 2023)));
+      }
+
+      [Fact]
+      public void testArgentinaCalendar()
+      {
+         Calendar calendar = new Argentina();
+         QAssert.IsTrue(calendar.isHoliday(new Date(1, Month.January, 2024)));
+         QAssert.IsTrue(calendar.isHoliday(new Date(28, Month.March, 2024)));     // Holy Thursday
+         QAssert.IsTrue(calendar.isHoliday(new Date(29, Month.March, 2024)));     // Good Friday
+         QAssert.IsTrue(calendar.isHoliday(new Date(2, Month.April, 2024)));      // Malvinas Day
+         QAssert.IsTrue(calendar.isHoliday(new Date(17, Month.June, 2024)));      // Guemes
+         QAssert.IsTrue(calendar.isHoliday(new Date(20, Month.June, 2024)));      // Belgrano
+         QAssert.IsTrue(calendar.isHoliday(new Date(19, Month.August, 2024)));    // San Martin
+         QAssert.IsTrue(calendar.isHoliday(new Date(24, Month.December, 2024)));
+         QAssert.IsTrue(calendar.isHoliday(new Date(25, Month.December, 2024)));
+         QAssert.IsTrue(calendar.isHoliday(new Date(24, Month.March, 2025)));     // Truth and Justice
+         QAssert.IsTrue(calendar.isHoliday(new Date(31, Month.March, 2020)));     // Malvinas Day, moved
+         QAssert.IsTrue(calendar.isBusinessDay(new Date(23, Month.February, 2009))); // before Carnival
+         QAssert.IsTrue(calendar.isHoliday(new Date(15, Month.February, 2010)));  // Carnival
+         QAssert.IsTrue(calendar.isHoliday(new Date(12, Month.February, 2024)));  // Carnival
+         QAssert.IsTrue(calendar.isHoliday(new Date(13, Month.February, 2024)));  // Carnival
+         QAssert.IsTrue(calendar.isHoliday(new Date(17, Month.June, 2022)));      // Guemes, on a Friday
+         QAssert.IsTrue(calendar.isHoliday(new Date(21, Month.June, 2021)));      // Guemes, from Thursday
+         QAssert.IsTrue(calendar.isHoliday(new Date(16, Month.June, 2025)));      // Guemes, from Tuesday
+         QAssert.IsTrue(calendar.isBusinessDay(new Date(18, Month.June, 2018)));  // Guemes on a Sunday
+         QAssert.IsTrue(calendar.isHoliday(new Date(28, Month.November, 2016)));  // National Sovereignty
+         QAssert.IsTrue(calendar.isHoliday(new Date(18, Month.November, 2024)));  // National Sovereignty
+         QAssert.IsTrue(calendar.isHoliday(new Date(24, Month.November, 2025)));  // National Sovereignty
+         QAssert.IsTrue(calendar.isBusinessDay(new Date(20, Month.November, 2025)));
+         QAssert.IsTrue(calendar.isBusinessDay(new Date(2, Month.April, 2020)));
+         QAssert.IsTrue(calendar.isBusinessDay(new Date(2, Month.January, 2024)));
+      }
+
+      [Fact]
+      public void testAustraliaCalendars()
+      {
+         Calendar settlement = new Australia(Australia.Market.Settlement);
+         Calendar exchange = new Australia(Australia.Market.ASX);
+         QAssert.IsTrue(settlement.isHoliday(new Date(1, Month.January, 2024)));
+         QAssert.IsTrue(settlement.isHoliday(new Date(26, Month.January, 2024)));
+         QAssert.IsTrue(settlement.isHoliday(new Date(25, Month.April, 2024)));
+         QAssert.IsTrue(exchange.isHoliday(new Date(29, Month.March, 2024)));  // Good Friday
+         QAssert.IsTrue(exchange.isHoliday(new Date(10, Month.June, 2024)));   // King's Birthday
+         QAssert.IsTrue(exchange.isBusinessDay(new Date(2, Month.January, 2024)));
+      }
+
+      [Fact]
+      public void testCanadaCalendars()
+      {
+         Calendar settlement = new Canada(Canada.Market.Settlement);
+         Calendar exchange = new Canada(Canada.Market.TSX);
+         QAssert.IsTrue(settlement.isHoliday(new Date(1, Month.January, 2024)));
+         QAssert.IsTrue(settlement.isHoliday(new Date(19, Month.February, 2024))); // Family Day
+         QAssert.IsTrue(settlement.isHoliday(new Date(1, Month.July, 2024)));
+         QAssert.IsTrue(exchange.isHoliday(new Date(29, Month.March, 2024)));      // Good Friday
+         QAssert.IsFalse(exchange.isHoliday(new Date(11, Month.November, 2024)));
+         QAssert.IsTrue(exchange.isBusinessDay(new Date(2, Month.January, 2024)));
+      }
+
+      [Fact]
+      public void testChileCalendar()
+      {
+         Calendar calendar = new Chile();
+         QAssert.IsTrue(calendar.isHoliday(new Date(1, Month.January, 2024)));
+         QAssert.IsTrue(calendar.isHoliday(new Date(29, Month.March, 2024))); // Good Friday
+         QAssert.IsTrue(calendar.isHoliday(new Date(21, Month.May, 2024)));
+         QAssert.IsTrue(calendar.isHoliday(new Date(18, Month.September, 2024)));
+         QAssert.IsTrue(calendar.isHoliday(new Date(19, Month.September, 2024)));
+         QAssert.IsTrue(calendar.isBusinessDay(new Date(2, Month.January, 2024)));
+      }
+
+      [Fact]
+      public void testNewZealand()
+      {
+         var auckland = new NewZealand(NewZealand.Market.Auckland);
+         var wellington = new NewZealand(NewZealand.Market.Wellington);
+         var nzfma = new NewZealand(NewZealand.Market.NZFMA);
+
+         foreach (var calendar in new Calendar[] { auckland, wellington, nzfma })
+         {
+            // mid-week New Year's day
+            QAssert.IsTrue(calendar.isHoliday(new Date(1, Month.January, 2025)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(2, Month.January, 2025)));
+            QAssert.IsTrue(calendar.isBusinessDay(new Date(3, Month.January, 2025)));
+            // New Year's day on Sunday
+            QAssert.IsTrue(calendar.isHoliday(new Date(1, Month.January, 2023)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(2, Month.January, 2023)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(3, Month.January, 2023)));
+            QAssert.IsTrue(calendar.isBusinessDay(new Date(4, Month.January, 2023)));
+            // New Year's day on Saturday
+            QAssert.IsTrue(calendar.isHoliday(new Date(1, Month.January, 2022)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(2, Month.January, 2022)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(3, Month.January, 2022)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(4, Month.January, 2022)));
+            QAssert.IsTrue(calendar.isBusinessDay(new Date(5, Month.January, 2022)));
+            // New Year's day on Friday
+            QAssert.IsTrue(calendar.isHoliday(new Date(1, Month.January, 2027)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(2, Month.January, 2027)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(3, Month.January, 2027)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(4, Month.January, 2027)));
+            QAssert.IsTrue(calendar.isBusinessDay(new Date(5, Month.January, 2027)));
+
+            // mid-week Christmas day
+            QAssert.IsTrue(calendar.isHoliday(new Date(25, Month.December, 2024)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(26, Month.December, 2024)));
+            QAssert.IsTrue(calendar.isBusinessDay(new Date(27, Month.December, 2024)));
+            // Christmas day on Sunday
+            QAssert.IsTrue(calendar.isHoliday(new Date(25, Month.December, 2022)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(26, Month.December, 2022)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(27, Month.December, 2022)));
+            QAssert.IsTrue(calendar.isBusinessDay(new Date(28, Month.December, 2022)));
+            // Christmas day on Saturday
+            QAssert.IsTrue(calendar.isHoliday(new Date(25, Month.December, 2021)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(26, Month.December, 2021)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(27, Month.December, 2021)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(28, Month.December, 2021)));
+            QAssert.IsTrue(calendar.isBusinessDay(new Date(29, Month.December, 2021)));
+            // Christmas day on Friday
+            QAssert.IsTrue(calendar.isHoliday(new Date(25, Month.December, 2026)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(26, Month.December, 2026)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(27, Month.December, 2026)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(28, Month.December, 2026)));
+            QAssert.IsTrue(calendar.isBusinessDay(new Date(29, Month.December, 2026)));
+
+            // Waitangi Day is moved to Monday but only since 2013
+            QAssert.IsTrue(calendar.isHoliday(new Date(8, Month.February, 2021)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(7, Month.February, 2022)));
+            QAssert.IsTrue(calendar.isBusinessDay(new Date(8, Month.February, 2010)));
+            QAssert.IsTrue(calendar.isBusinessDay(new Date(7, Month.February, 2011)));
+
+            // The same goes for ANZAC Day
+            QAssert.IsTrue(calendar.isHoliday(new Date(27, Month.April, 2020)));
+            QAssert.IsTrue(calendar.isHoliday(new Date(26, Month.April, 2021)));
+            QAssert.IsTrue(calendar.isBusinessDay(new Date(27, Month.April, 2009)));
+            QAssert.IsTrue(calendar.isBusinessDay(new Date(26, Month.April, 2010)));
+         }
+
+         // different Anniversary Day for the two calendars
+         QAssert.IsTrue(auckland.isBusinessDay(new Date(22, Month.January, 2024)));
+         QAssert.IsTrue(wellington.isHoliday(new Date(22, Month.January, 2024)));
+         QAssert.IsTrue(auckland.isHoliday(new Date(29, Month.January, 2024)));
+         QAssert.IsTrue(wellington.isBusinessDay(new Date(29, Month.January, 2024)));
+         QAssert.IsTrue(auckland.isBusinessDay(new Date(19, Month.January, 2026)));
+         QAssert.IsTrue(wellington.isHoliday(new Date(19, Month.January, 2026)));
+         QAssert.IsTrue(auckland.isHoliday(new Date(26, Month.January, 2026)));
+         QAssert.IsTrue(wellington.isBusinessDay(new Date(26, Month.January, 2026)));
+         QAssert.IsTrue(auckland.isBusinessDay(new Date(25, Month.January, 2027)));
+         QAssert.IsTrue(wellington.isHoliday(new Date(25, Month.January, 2027)));
+         QAssert.IsTrue(auckland.isHoliday(new Date(1, Month.February, 2027)));
+         QAssert.IsTrue(wellington.isBusinessDay(new Date(1, Month.February, 2027)));
+         // NZFMA observes both anniversary days through the end of 2025
+         QAssert.IsTrue(nzfma.isHoliday(new Date(22, Month.January, 2024)));
+         QAssert.IsTrue(nzfma.isHoliday(new Date(29, Month.January, 2024)));
+         QAssert.IsTrue(nzfma.isHoliday(new Date(20, Month.January, 2025)));
+         QAssert.IsTrue(nzfma.isHoliday(new Date(27, Month.January, 2025)));
+         // and neither from 2026 onward
+         QAssert.IsTrue(nzfma.isBusinessDay(new Date(19, Month.January, 2026)));
+         QAssert.IsTrue(nzfma.isBusinessDay(new Date(26, Month.January, 2026)));
+         QAssert.IsTrue(nzfma.isBusinessDay(new Date(25, Month.January, 2027)));
+         QAssert.IsTrue(nzfma.isBusinessDay(new Date(1, Month.February, 2027)));
+
+         // the default calendar is Wellington
+         QAssert.AreEqual(wellington.name(), new NewZealand().name());
+      }
+
    }
 }

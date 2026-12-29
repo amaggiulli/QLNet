@@ -30,11 +30,11 @@ namespace QLNet
        New Year's Day, January 1st (possibly moved to Monday)
        Family Day, third Monday of February (since 2008)
        Good Friday
-       Easter Monday
        Victoria Day, The Monday on or preceding 24 May
        Canada Day, July 1st (possibly moved to Monday)
        Provincial Holiday, first Monday of August
        Labour Day, first Monday of September
+       National Day for Truth and Reconciliation, September 30th (possibly moved to Monday)
        Thanksgiving Day, second Monday of October
        Remembrance Day, November 11th (possibly moved to Monday)
        Christmas, December 25th (possibly moved to Monday or Tuesday)
@@ -47,7 +47,6 @@ namespace QLNet
        New Year's Day, January 1st (possibly moved to Monday)
        Family Day, third Monday of February (since 2008)
        Good Friday
-       Easter Monday
        Victoria Day, The Monday on or preceding 24 May
        Canada Day, July 1st (possibly moved to Monday)
        Provincial Holiday, first Monday of August
@@ -110,8 +109,6 @@ namespace QLNet
                     && y >= 2008)
                 // Good Friday
                 || (dd == em - 3)
-                // Easter Monday
-                || (dd == em)
                 // The Monday on or preceding 24 May (Victoria Day)
                 || (d > 17 && d <= 24 && w == DayOfWeek.Monday && m == Month.May)
                 // July 1st, possibly moved to Monday (Canada Day)
@@ -161,8 +158,6 @@ namespace QLNet
                     && y >= 2008)
                 // Good Friday
                 || (dd == em - 3)
-                // Easter Monday
-                || (dd == em)
                 // The Monday on or preceding 24 May (Victoria Day)
                 || (d > 17 && d <= 24 && w == DayOfWeek.Monday && m == Month.May)
                 // July 1st, possibly moved to Monday (Canada Day)

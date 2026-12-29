@@ -27,20 +27,25 @@ namespace QLNet
    /// Australian calendar
    /// </summary>
    /// <remarks>
-   /// Holidays:
+   /// The settlement calendar follows Sydney (New South Wales) banking holidays.
+   /// Settlement holidays:
    /// Saturdays
    /// Sundays
-   /// New Year's Day, January 1st
+   /// New Year's Day, January 1st (possibly moved to Monday)
    /// Australia Day, January 26th (possibly moved to Monday)
    /// Good Friday
    /// Easter Monday
-   /// ANZAC Day. April 25th (possibly moved to Monday)
+   /// ANZAC Day, April 25th (with a Monday holiday when it falls on
+   /// Sunday up to 2010, and additional holidays on April 27, 2026
+   /// and April 26, 2027)
    /// Queen's Birthday, second Monday in June
    /// Bank Holiday, first Monday in August
    /// Labour Day, first Monday in October
+   /// APEC public holiday in Sydney, September 7, 2007
    /// Christmas, December 25th (possibly moved to Monday or Tuesday)
    /// Boxing Day, December 26th (possibly moved to Monday or
    /// Tuesday)
+   /// National Day of Mourning for Her Majesty, September 22, 2022
    /// </remarks>
    public class Australia : Calendar
    {
@@ -88,12 +93,21 @@ namespace QLNet
                 || (dd == em)
                 // ANZAC Day, April 25th
                 || (d == 25 && m == Month.April)
+                // Sunday substitution under the former Banks and Bank Holidays Act
+                || (d == 26 && m == Month.April && w == DayOfWeek.Monday && y <= 2010)
+                // Easter Monday was moved to Tuesday in 2011 to avoid ANZAC Day
+                || (d == 26 && m == Month.April && y == 2011)
+                // Additional ANZAC Day holidays declared for 2026 and 2027 only
+                || (d == 27 && m == Month.April && y == 2026)
+                || (d == 26 && m == Month.April && y == 2027)
                 // Queen's Birthday, second Monday in June
                 || ((d > 7 && d <= 14) && w == DayOfWeek.Monday && m == Month.June)
                 // Bank Holiday, first Monday in August
                 || (d <= 7 && w == DayOfWeek.Monday && m == Month.August)
                 // Labour Day, first Monday in October
                 || (d <= 7 && w == DayOfWeek.Monday && m == Month.October)
+                // APEC public holiday in Sydney, September 7 (only 2007)
+                || (d == 7 && m == Month.September && y == 2007)
                 // Christmas, December 25th (possibly Monday or Tuesday)
                 || ((d == 25 || (d == 27 && (w == DayOfWeek.Monday || w == DayOfWeek.Tuesday)))
                     && m == Month.December)
