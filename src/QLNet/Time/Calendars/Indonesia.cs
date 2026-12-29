@@ -320,16 +320,25 @@ namespace QLNet
             }
             if (y == 2014)
             {
-               if (// Lunar New Year
-                  ((d == 31 && m == Month.January) || (d <= 3 && m == Month.February))
-                  // Buddha's birthday
-                  || (d == 6 && m == Month.May)
-                  // Tuen Ng festival
-                  || (d == 2 && m == Month.June)
-                  // Mid-autumn festival
-                  || (d == 9 && m == Month.September)
-                  // Chung Yeung festival
-                  || (d == 2 && m == Month.October))
+               if (// Birthday of the prophet Muhammad SAW
+                  (d == 14 && m == Month.January)
+                  // Chinese New Year
+                  || (d == 31 && m == Month.January)
+                  // Saka New Year
+                  || (d == 31 && m == Month.March)
+                  // Birth of Buddha
+                  || (d == 15 && m == Month.May)
+                  // Isra' Mi'raj of the prophet Muhammad SAW
+                  || (d == 27 && m == Month.May)
+                  // Ascension Day of Jesus Christ
+                  || (d == 29 && m == Month.May)
+                  // Ied ul-Fitr
+                  || ((d >= 28 && m == Month.July) || (d == 1 && m == Month.August))
+                  // Public Holiday
+                  || (d == 26 && m == Month.December)
+                  // Trading Holiday
+                  || (d == 31 && m == Month.December)
+               )
                   return false;
             }
             return true;

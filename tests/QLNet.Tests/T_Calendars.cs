@@ -825,6 +825,100 @@ namespace TestSuite
       }
 
       [Fact]
+      public void testFranceSettlement()
+      {
+         // Testing French settlement holiday list
+         // Ascension and Whit Monday move with Easter (Easter Monday + 38 and + 49 days)
+         var expectedHol = new List<Date>
+         {
+            new Date(1, Month.January, 2018),
+            new Date(2, Month.April, 2018),
+            new Date(1, Month.May, 2018),
+            new Date(8, Month.May, 2018),
+            new Date(10, Month.May, 2018),
+            new Date(21, Month.May, 2018),
+            new Date(15, Month.August, 2018),
+            new Date(1, Month.November, 2018),
+            new Date(25, Month.December, 2018),
+
+            new Date(1, Month.January, 2024),
+            new Date(1, Month.April, 2024),
+            new Date(1, Month.May, 2024),
+            new Date(8, Month.May, 2024),
+            new Date(9, Month.May, 2024),
+            new Date(20, Month.May, 2024),
+            new Date(15, Month.August, 2024),
+            new Date(1, Month.November, 2024),
+            new Date(11, Month.November, 2024),
+            new Date(25, Month.December, 2024),
+
+            new Date(1, Month.January, 2025),
+            new Date(21, Month.April, 2025),
+            new Date(1, Month.May, 2025),
+            new Date(8, Month.May, 2025),
+            new Date(29, Month.May, 2025),
+            new Date(9, Month.June, 2025),
+            new Date(14, Month.July, 2025),
+            new Date(15, Month.August, 2025),
+            new Date(11, Month.November, 2025),
+            new Date(25, Month.December, 2025),
+
+            new Date(1, Month.January, 2027),
+            new Date(29, Month.March, 2027),
+            new Date(6, Month.May, 2027),
+            new Date(17, Month.May, 2027),
+            new Date(14, Month.July, 2027),
+            new Date(1, Month.November, 2027),
+            new Date(11, Month.November, 2027)
+         };
+
+         Calendar c = new France(France.Market.Settlement);
+         var hol = new List<Date>();
+         foreach (var year in new[] { 2018, 2024, 2025, 2027 })
+            hol.AddRange(c.holidayList(new Date(1, Month.January, year), new Date(31, Month.December, year)));
+
+         Assert.Equal(expectedHol, hol);
+      }
+
+      [Fact]
+      public void testIndonesia2014()
+      {
+         // Testing Indonesian exchange holidays for 2014
+         Calendar c = new Indonesia(Indonesia.Market.IDX);
+
+         var holidays = new List<Date>
+         {
+            new Date(14, Month.January, 2014),
+            new Date(31, Month.January, 2014),
+            new Date(31, Month.March, 2014),
+            new Date(15, Month.May, 2014),
+            new Date(27, Month.May, 2014),
+            new Date(29, Month.May, 2014),
+            new Date(28, Month.July, 2014),
+            new Date(29, Month.July, 2014),
+            new Date(30, Month.July, 2014),
+            new Date(31, Month.July, 2014),
+            new Date(1, Month.August, 2014),
+            new Date(26, Month.December, 2014),
+            new Date(31, Month.December, 2014)
+         };
+         foreach (var d in holidays)
+            Assert.True(c.isHoliday(d), d + " should be a holiday");
+
+         // Hong Kong holidays that were listed for Indonesia by mistake
+         var businessDays = new List<Date>
+         {
+            new Date(3, Month.February, 2014),
+            new Date(6, Month.May, 2014),
+            new Date(2, Month.June, 2014),
+            new Date(9, Month.September, 2014),
+            new Date(2, Month.October, 2014)
+         };
+         foreach (var d in businessDays)
+            Assert.True(c.isBusinessDay(d), d + " should be a business day");
+      }
+
+      [Fact]
       public void testDenmark()
       {
          // Testing Denmark holiday list

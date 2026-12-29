@@ -33,8 +33,8 @@ namespace QLNet
    ///  Easter Monday
    ///  Labour Day, May 1st
    ///  Armistice 1945, May 8th
-   ///  Ascension, May 10th
-   ///  Pentecôte, May 21st
+   ///  Ascension Thursday
+   ///  Whit Monday
    ///  Fête nationale, July 14th
    ///  Assumption, August 15th
    ///  All Saint's Day, November 1st
@@ -98,9 +98,9 @@ namespace QLNet
                 // Victoire 1945
                 || (d == 8 && m == Month.May)
                 // Ascension
-                || (d == 10 && m == Month.May)
-                // Pentecote
-                || (d == 21 && m == Month.May)
+                || (dd == em + 38)
+                // Lundi de Pentecote
+                || (dd == em + 49)
                 // Fete nationale
                 || (d == 14 && m == Month.July)
                 // Assomption
