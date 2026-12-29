@@ -38,16 +38,18 @@ namespace QLNet
    /// Saturdays
    /// Sundays
    /// New Year's Day, January 1st
+   /// January 2nd
    /// Good Friday
    /// Easter Monday
    /// Labour Day, May 1st
    /// Ascension
    /// Sir Seretse Khama Day, July 1st
-   /// Presidents' Day
+   /// Presidents' Day, third Monday of July, and the following Tuesday
    /// Independence Day, September 30th
    /// Botswana Day, October 1st
    /// Christmas, December 25th 
    /// Boxing Day, December 26th
+   /// Public holiday in honour of former President Festus Mogae, May 15th, 2026
    /// </remarks>
    public class Botswana : Calendar
    {
@@ -57,7 +59,7 @@ namespace QLNet
       {
          private Impl() { }
          public static readonly Impl Singleton = new();
-         public override string name() { return "South Africa"; }
+         public override string name() { return "Botswana"; }
          public override bool isBusinessDay(Date date)
          {
             var w = date.DayOfWeek;
@@ -67,8 +69,8 @@ namespace QLNet
             var em = easterMonday(y);
 
             if (isWeekend(w)
-                // New Year's Day (possibly moved to Monday or Tuesday)
-                || ((d == 1 || (d == 2 && w == DayOfWeek.Monday) || (d == 3 && w == DayOfWeek.Tuesday))
+                // New Year's Day and January 2nd (possibly moved to Monday or Tuesday)
+                || ((d == 1 || d == 2 || (d == 3 && (w == DayOfWeek.Monday || w == DayOfWeek.Tuesday)))
                     && m == Month.January)
                 // Good Friday
                 || (dd == em - 3)
@@ -84,17 +86,21 @@ namespace QLNet
                     && m == Month.July)
                 // Presidents' Day (third Monday of July)
                 || ((d >= 15 && d <= 21) && w == DayOfWeek.Monday && m == Month.July)
+                // Tuesday following Presidents' Day
+                || ((d >= 16 && d <= 22) && w == DayOfWeek.Tuesday && m == Month.July)
                 // Independence Day, September 30th (possibly moved to Monday)
                 || ((d == 30 && m == Month.September) ||
                     (d == 1 && w == DayOfWeek.Monday && m == Month.October))
                 // Botswana Day, October 1st (possibly moved to Monday or Tuesday)
-                || ((d == 1 || (d == 2 && w == DayOfWeek.Monday) || (d == 3 && w == DayOfWeek.Tuesday))
+                || ((d == 1 || (d == 2 && (w == DayOfWeek.Monday || w == DayOfWeek.Tuesday)))
                     && m == Month.October)
                 // Christmas
                 || (d == 25 && m == Month.December)
-                // Boxing Day (possibly moved to Monday)
-                || ((d == 26 || (d == 27 && w == DayOfWeek.Monday))
+                // Boxing Day (possibly moved to Monday or Tuesday)
+                || ((d == 26 || (d == 27 && (w == DayOfWeek.Monday || w == DayOfWeek.Tuesday)))
                     && m == Month.December)
+                // Public holiday in honour of former President Festus Mogae, May 15th (only 2026)
+                || (d == 15 && m == Month.May && y == 2026)
                )
                return false;
 

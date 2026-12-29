@@ -3198,5 +3198,199 @@ namespace TestSuite
          Assert.True(exchange.isBusinessDay(new Date(3, Month.January, 2024)));
       }
 
+      [Fact]
+      public void testTurkeyCalendar()
+      {
+         Calendar calendar = new Turkey();
+         Assert.Equal("Turkey", calendar.name());
+         Assert.True(calendar.isHoliday(new Date(1, Month.January, 2024)));
+         Assert.True(calendar.isHoliday(new Date(23, Month.April, 2024)));
+         Assert.True(calendar.isHoliday(new Date(1, Month.May, 2024)));
+         Assert.True(calendar.isHoliday(new Date(19, Month.May, 2024)));
+         Assert.True(calendar.isHoliday(new Date(15, Month.July, 2024)));
+         Assert.True(calendar.isHoliday(new Date(30, Month.August, 2024)));
+         Assert.True(calendar.isHoliday(new Date(29, Month.October, 2024)));
+         Assert.True(calendar.isBusinessDay(new Date(2, Month.January, 2024)));
+
+         Date[] historical =
+         {
+            new Date(1, Month.February, 2004), new Date(19, Month.January, 2005), new Date(10, Month.January, 2006),
+            new Date(2, Month.January, 2007), new Date(30, Month.September, 2008), new Date(20, Month.September, 2009),
+            new Date(9, Month.September, 2010), new Date(9, Month.November, 2011), new Date(18, Month.August, 2012),
+            new Date(7, Month.August, 2013), new Date(27, Month.July, 2014), new Date(17, Month.July, 2015),
+            new Date(5, Month.July, 2016), new Date(25, Month.June, 2017), new Date(15, Month.June, 2018),
+            new Date(4, Month.June, 2019), new Date(24, Month.May, 2020), new Date(13, Month.May, 2021),
+            new Date(2, Month.May, 2022), new Date(21, Month.April, 2023), new Date(10, Month.April, 2024),
+            new Date(31, Month.March, 2025), new Date(20, Month.March, 2026)
+         };
+         foreach (var date in historical)
+            Assert.True(calendar.isHoliday(date), date.ToString());
+      }
+
+      [Fact]
+      public void testBotswanaCalendar()
+      {
+         Calendar calendar = new Botswana();
+         Assert.True(calendar.isHoliday(new Date(1, Month.May, 2024)));
+         Assert.True(calendar.isBusinessDay(new Date(2, Month.May, 2024)));
+         Assert.True(calendar.isHoliday(new Date(2, Month.January, 2025)));
+         Assert.True(calendar.isBusinessDay(new Date(3, Month.January, 2025)));
+         Assert.True(calendar.isHoliday(new Date(3, Month.January, 2022))); // January 2nd on Sunday
+         Assert.True(calendar.isHoliday(new Date(3, Month.January, 2023))); // January 2nd on Monday
+         Assert.True(calendar.isHoliday(new Date(22, Month.July, 2025))); // Tuesday after Presidents' Day
+         Assert.True(calendar.isBusinessDay(new Date(23, Month.July, 2025)));
+         Assert.True(calendar.isHoliday(new Date(2, Month.October, 2018))); // October 1st on Monday
+         Assert.True(calendar.isHoliday(new Date(2, Month.October, 2023))); // October 1st on Sunday
+         Assert.True(calendar.isBusinessDay(new Date(3, Month.October, 2023)));
+         Assert.True(calendar.isHoliday(new Date(27, Month.December, 2021))); // Boxing Day on Sunday
+         Assert.True(calendar.isHoliday(new Date(27, Month.December, 2022))); // Boxing Day on Monday
+         Assert.True(calendar.isHoliday(new Date(15, Month.May, 2026))); // in honour of former President Mogae
+         Assert.True(calendar.isBusinessDay(new Date(15, Month.May, 2025)));
+      }
+
+      [Fact]
+      public void testSouthAfricaCalendar()
+      {
+         Calendar calendar = new SouthAfrica();
+         Assert.True(calendar.isHoliday(new Date(16, Month.December, 2024)));
+         Assert.True(calendar.isBusinessDay(new Date(17, Month.December, 2024)));
+      }
+
+      [Fact]
+      public void testTASECalendar()
+      {
+         Calendar c = new Israel(Israel.Market.TASE);
+
+         bool isTaseWeekend(Date d)
+         {
+            if (d >= new Date(5, Month.January, 2026))
+               return d.DayOfWeek == DayOfWeek.Saturday || d.DayOfWeek == DayOfWeek.Sunday;
+            return d.DayOfWeek == DayOfWeek.Friday || d.DayOfWeek == DayOfWeek.Saturday;
+         }
+
+         // weekdays changed in 2026, so weekends are filtered out explicitly
+         List<Date> expected2013 = new List<Date>
+         {
+            new Date(24, Month.February, 2013), new Date(25, Month.March, 2013), new Date(26, Month.March, 2013),
+            new Date(31, Month.March, 2013), new Date(1, Month.April, 2013), new Date(15, Month.April, 2013),
+            new Date(16, Month.April, 2013), new Date(14, Month.May, 2013), new Date(15, Month.May, 2013),
+            new Date(16, Month.July, 2013), new Date(4, Month.September, 2013), new Date(5, Month.September, 2013),
+            new Date(18, Month.September, 2013), new Date(19, Month.September, 2013), new Date(25, Month.September, 2013),
+            new Date(26, Month.September, 2013)
+         };
+         var holidays = c.holidayList(new Date(1, Month.January, 2013), new Date(31, Month.December, 2013), true)
+            .Where(d => !isTaseWeekend(d)).ToList();
+         Assert.Equal(expected2013, holidays);
+
+         List<Date> expected2025 = new List<Date>
+         {
+            new Date(13, Month.April, 2025), new Date(30, Month.April, 2025), new Date(1, Month.May, 2025),
+            new Date(2, Month.June, 2025), new Date(3, Month.August, 2025), new Date(23, Month.September, 2025),
+            new Date(24, Month.September, 2025), new Date(1, Month.October, 2025), new Date(2, Month.October, 2025),
+            new Date(6, Month.October, 2025), new Date(7, Month.October, 2025), new Date(13, Month.October, 2025),
+            new Date(14, Month.October, 2025)
+         };
+         holidays = c.holidayList(new Date(1, Month.January, 2025), new Date(31, Month.December, 2025), true)
+            .Where(d => !isTaseWeekend(d)).ToList();
+         Assert.Equal(expected2025, holidays);
+      }
+
+      [Fact]
+      public void testSHIRCalendar()
+      {
+         List<Date> expected = new List<Date>
+         {
+            new Date(5, Month.May, 2022), new Date(3, Month.June, 2022), new Date(26, Month.September, 2022),
+            new Date(27, Month.September, 2022), new Date(4, Month.October, 2022), new Date(5, Month.October, 2022),
+            new Date(10, Month.October, 2022), new Date(17, Month.October, 2022), new Date(1, Month.November, 2022),
+            new Date(26, Month.December, 2022), new Date(2, Month.January, 2023), new Date(7, Month.March, 2023),
+            new Date(8, Month.March, 2023), new Date(5, Month.April, 2023), new Date(6, Month.April, 2023),
+            new Date(7, Month.April, 2023), new Date(10, Month.April, 2023), new Date(12, Month.April, 2023),
+            new Date(26, Month.April, 2023), new Date(26, Month.May, 2023), new Date(29, Month.May, 2023),
+            new Date(27, Month.July, 2023), new Date(15, Month.September, 2023), new Date(25, Month.September, 2023),
+            new Date(25, Month.December, 2023), new Date(26, Month.December, 2023), new Date(1, Month.January, 2024),
+            new Date(27, Month.February, 2024), new Date(25, Month.March, 2024), new Date(29, Month.March, 2024),
+            new Date(22, Month.April, 2024), new Date(23, Month.April, 2024), new Date(29, Month.April, 2024),
+            new Date(14, Month.May, 2024), new Date(27, Month.May, 2024), new Date(12, Month.June, 2024),
+            new Date(13, Month.August, 2024), new Date(2, Month.October, 2024), new Date(3, Month.October, 2024),
+            new Date(4, Month.October, 2024), new Date(11, Month.October, 2024), new Date(17, Month.October, 2024),
+            new Date(24, Month.October, 2024), new Date(25, Month.December, 2024), new Date(26, Month.December, 2024),
+            new Date(1, Month.January, 2025), new Date(14, Month.March, 2025), new Date(18, Month.April, 2025),
+            new Date(1, Month.May, 2025), new Date(26, Month.May, 2025), new Date(2, Month.June, 2025),
+            new Date(22, Month.September, 2025), new Date(23, Month.September, 2025), new Date(24, Month.September, 2025),
+            new Date(1, Month.October, 2025), new Date(2, Month.October, 2025), new Date(7, Month.October, 2025),
+            new Date(14, Month.October, 2025), new Date(25, Month.December, 2025), new Date(26, Month.December, 2025)
+         };
+
+         Calendar c = new Israel(Israel.Market.SHIR);
+         Assert.Equal(expected, c.holidayList(new Date(5, Month.May, 2022), new Date(31, Month.December, 2025)));
+      }
+
+      [Fact]
+      public void testTelborCalendar()
+      {
+         List<Date> expected = new List<Date>
+         {
+            new Date(5, Month.May, 2022), new Date(30, Month.May, 2022), new Date(26, Month.September, 2022),
+            new Date(27, Month.September, 2022), new Date(5, Month.October, 2022), new Date(10, Month.October, 2022),
+            new Date(17, Month.October, 2022), new Date(26, Month.December, 2022), new Date(7, Month.March, 2023),
+            new Date(8, Month.March, 2023), new Date(5, Month.April, 2023), new Date(6, Month.April, 2023),
+            new Date(12, Month.April, 2023), new Date(26, Month.April, 2023), new Date(26, Month.May, 2023),
+            new Date(29, Month.May, 2023), new Date(27, Month.July, 2023), new Date(25, Month.September, 2023),
+            new Date(25, Month.December, 2023), new Date(26, Month.December, 2023), new Date(1, Month.January, 2024),
+            new Date(25, Month.March, 2024), new Date(22, Month.April, 2024), new Date(23, Month.April, 2024),
+            new Date(29, Month.April, 2024), new Date(14, Month.May, 2024), new Date(27, Month.May, 2024),
+            new Date(12, Month.June, 2024), new Date(13, Month.August, 2024), new Date(3, Month.October, 2024),
+            new Date(4, Month.October, 2024), new Date(17, Month.October, 2024), new Date(24, Month.October, 2024),
+            new Date(25, Month.December, 2024), new Date(26, Month.December, 2024), new Date(1, Month.January, 2025),
+            new Date(14, Month.March, 2025), new Date(1, Month.May, 2025), new Date(26, Month.May, 2025),
+            new Date(2, Month.June, 2025), new Date(23, Month.September, 2025), new Date(24, Month.September, 2025),
+            new Date(2, Month.October, 2025), new Date(7, Month.October, 2025), new Date(14, Month.October, 2025),
+            new Date(25, Month.December, 2025), new Date(26, Month.December, 2025)
+         };
+
+         Calendar c = new Israel(Israel.Market.Telbor);
+         Assert.Equal(expected, c.holidayList(new Date(5, Month.May, 2022), new Date(31, Month.December, 2025)));
+      }
+
+      [Fact]
+      public void testSaudiArabiaFoundingDayAndEidHolidays()
+      {
+         Calendar saudi = new SaudiArabia();
+
+         // Founding Day observed on Sunday 23 Feb 2025 (22 Feb is Saturday)
+         Assert.True(saudi.isHoliday(new Date(23, Month.February, 2025)));
+
+         // Founding Day on Sunday 22 Feb 2026
+         Assert.True(saudi.isHoliday(new Date(22, Month.February, 2026)));
+         Assert.True(saudi.isBusinessDay(new Date(19, Month.February, 2026)));
+
+         // Eid Al-Fitr 2015 (exchange: 18-21 Jul)
+         Assert.True(saudi.isHoliday(new Date(21, Month.July, 2015)));
+         Assert.True(saudi.isBusinessDay(new Date(16, Month.July, 2015)));
+         Assert.True(saudi.isBusinessDay(new Date(22, Month.July, 2015)));
+
+         // Eid Al-Adha 2015 (exchange: 22-27 Sep)
+         Assert.True(saudi.isHoliday(new Date(22, Month.September, 2015)));
+         Assert.True(saudi.isBusinessDay(new Date(21, Month.September, 2015)));
+         Assert.True(saudi.isBusinessDay(new Date(28, Month.September, 2015)));
+
+         // Eid Al-Adha 2025 (Saudi Exchange: 5-10 Jun, resume 11 Jun)
+         Assert.True(saudi.isHoliday(new Date(5, Month.June, 2025)));
+         Assert.True(saudi.isHoliday(new Date(10, Month.June, 2025)));
+         Assert.True(saudi.isBusinessDay(new Date(4, Month.June, 2025)));
+         Assert.True(saudi.isBusinessDay(new Date(11, Month.June, 2025)));
+
+         // Eid Al-Fitr 2026 (Saudi Exchange: 17-23 Mar, resume 24 Mar)
+         Assert.True(saudi.isHoliday(new Date(20, Month.March, 2026)));
+         Assert.True(saudi.isBusinessDay(new Date(16, Month.March, 2026)));
+         Assert.True(saudi.isBusinessDay(new Date(24, Month.March, 2026)));
+
+         // Eid Al-Adha 2026 (Saudi Exchange: 22-30 May, resume 31 May)
+         Assert.True(saudi.isHoliday(new Date(25, Month.May, 2026)));
+         Assert.True(saudi.isBusinessDay(new Date(21, Month.May, 2026)));
+         Assert.True(saudi.isBusinessDay(new Date(31, Month.May, 2026)));
+      }
+
    }
 }

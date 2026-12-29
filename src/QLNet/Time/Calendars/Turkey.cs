@@ -34,7 +34,9 @@ namespace QLNet
    /// Sundays
    /// New Year's Day, January 1st
    /// National Sovereignty and Children’s Day, April 23rd
+   /// Labour and Solidarity Day, May 1st
    /// Youth and Sports Day, May 19th
+   /// Democracy and National Unity Day, July 15th
    /// Victory Day, August 30th
    /// Republic Day, October 29th
    /// Local Holidays (Kurban, Ramadan - dates need further validation for &gt;= 2024) 
@@ -66,6 +68,8 @@ namespace QLNet
                 || (d == 1 && m == Month.January)
                 // 23 nisan / National Holiday
                 || (d == 23 && m == Month.April)
+                // 1 may/ National Holiday
+                || (d == 1 && m == Month.May)
                 // 19 may/ National Holiday
                 || (d == 19 && m == Month.May)
                 // 15 july / National Holiday (since 2017)
