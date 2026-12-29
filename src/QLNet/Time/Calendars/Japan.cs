@@ -67,6 +67,13 @@ namespace QLNet
          {
             return w == DayOfWeek.Saturday || w == DayOfWeek.Sunday;
          }
+         // integer division rounding towards minus infinity
+         private static int floorDiv(int a, int b)
+         {
+            var q = a / b;
+            return (a % b != 0 && a < 0) ? q - 1 : q;
+         }
+
          public override bool isBusinessDay(Date date)
          {
             var w = date.DayOfWeek;
@@ -81,9 +88,9 @@ namespace QLNet
             var moving_amount = (y - 2000) * diff_per_year;
             // leap years since 2000, negative before then; this needs floor
             // division, since integer division truncates towards zero
-            var number_of_leap_years = (int)System.Math.Floor((y - 2000) / 4.0)
-                                       - (int)System.Math.Floor((y - 2000) / 100.0)
-                                       + (int)System.Math.Floor((y - 2000) / 400.0);
+            var number_of_leap_years = floorDiv(y - 2000, 4)
+                                       - floorDiv(y - 2000, 100)
+                                       + floorDiv(y - 2000, 400);
             var ve = (int)(exact_vernal_equinox_time + moving_amount - number_of_leap_years); // vernal equinox day
             var ae = (int)(exact_autumnal_equinox_time + moving_amount - number_of_leap_years);   // autumnal equinox day
             // checks

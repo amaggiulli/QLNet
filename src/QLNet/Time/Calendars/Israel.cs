@@ -467,16 +467,18 @@ namespace QLNet
          new Date(27, Month.September, 2049),
          new Date(17, Month.September, 2050),
       });
-      private static bool isPurim(Date d) { return PurimDates.Contains(d.serialNumber()); }
-      private static bool isPassover1st(Date d) { return Passover1stDates.Contains(d.serialNumber()); }
-      private static bool isIndependenceDay(Date d) { return IndependenceDayDates.Contains(d.serialNumber()); }
-      private static bool isMemorialDay(Date d) { return isIndependenceDay(d + 1); }
-      private static bool isShavuot(Date d) { return ShavuotDates.Contains(d.serialNumber()); }
-      private static bool isFastDay(Date d) { return FastDayDates.Contains(d.serialNumber()); }
-      private static bool isNewYearsDay(Date d) { return NewYearsDayDates.Contains(d.serialNumber()); }
-      private static bool isYomKippur(Date d) { return isNewYearsDay(d - 9); }
-      private static bool isSukkot(Date d) { return isYomKippur(d - 5); }
-      private static bool isSimchatTorah(Date d) { return isSukkot(d - 7); }
+      private static bool isPurim(int s) { return PurimDates.Contains(s); }
+      private static bool isPassover1st(int s) { return Passover1stDates.Contains(s); }
+      private static bool isIndependenceDay(int s) { return IndependenceDayDates.Contains(s); }
+      private static bool isMemorialDay(int s) { return isIndependenceDay(s + 1); }
+      private static bool isShavuot(int s) { return ShavuotDates.Contains(s); }
+      private static bool isFastDay(int s) { return FastDayDates.Contains(s); }
+      private static bool isNewYearsDay(int s) { return NewYearsDayDates.Contains(s); }
+      private static bool isYomKippur(int s) { return isNewYearsDay(s - 9); }
+      private static bool isSukkot(int s) { return isYomKippur(s - 5); }
+      private static bool isSimchatTorah(int s) { return isSukkot(s - 7); }
+
+      private static readonly int SwitchToSaturdaySundayWeekend = new Date(5, Month.January, 2026).serialNumber();
 
       private class TelAvivImpl : CalendarImpl
       {
@@ -490,36 +492,36 @@ namespace QLNet
          }
          public override bool isBusinessDay(Date date)
          {
+            var s = date.serialNumber();
             var w = date.DayOfWeek;
             var y = date.Year;
-            var switchDate = new Date(5, Month.January, 2026);
 
             bool weekend;
-            if (date >= switchDate)
+            if (s >= SwitchToSaturdaySundayWeekend)
                weekend = w == DayOfWeek.Saturday || w == DayOfWeek.Sunday;
             else
                weekend = w == DayOfWeek.Friday || w == DayOfWeek.Saturday;
 
             if (weekend
-                || isPurim(date)
-                || (y <= 2020 && isPassover1st(date + 1)) // Eve of Passover, until 2020
-                || isPassover1st(date)
-                || isPassover1st(date - 5) // Eve of Passover VII, until 2020
-                || isPassover1st(date - 6) // Passover VII
-                || isMemorialDay(date)
-                || isIndependenceDay(date)
-                || (y <= 2020 && isShavuot(date + 1)) // Eve of Shavuot, until 2020
-                || isShavuot(date)
-                || isFastDay(date)
-                || (y <= 2019 && isNewYearsDay(date + 1)) // Eve of new year, until 2019
-                || isNewYearsDay(date)
-                || isNewYearsDay(date - 1) // 2nd day of new year
-                || isYomKippur(date + 1) // Eve of Yom Kippur
-                || isYomKippur(date)
-                || isSukkot(date + 1) // Eve of Sukkot
-                || isSukkot(date)
-                || isSimchatTorah(date + 1) // Eve of Simchat Torah
-                || isSimchatTorah(date))
+                || isPurim(s)
+                || (y <= 2020 && isPassover1st(s + 1)) // Eve of Passover, until 2020
+                || isPassover1st(s)
+                || isPassover1st(s - 5) // Eve of Passover VII, until 2020
+                || isPassover1st(s - 6) // Passover VII
+                || isMemorialDay(s)
+                || isIndependenceDay(s)
+                || (y <= 2020 && isShavuot(s + 1)) // Eve of Shavuot, until 2020
+                || isShavuot(s)
+                || isFastDay(s)
+                || (y <= 2019 && isNewYearsDay(s + 1)) // Eve of new year, until 2019
+                || isNewYearsDay(s)
+                || isNewYearsDay(s - 1) // 2nd day of new year
+                || isYomKippur(s + 1) // Eve of Yom Kippur
+                || isYomKippur(s)
+                || isSukkot(s + 1) // Eve of Sukkot
+                || isSukkot(s)
+                || isSimchatTorah(s + 1) // Eve of Simchat Torah
+                || isSimchatTorah(s))
                return false;
 
             return true;
@@ -538,6 +540,7 @@ namespace QLNet
          }
          public override bool isBusinessDay(Date date)
          {
+            var s = date.serialNumber();
             var w = date.DayOfWeek;
             var d = date.Day;
             var m = (Month)date.Month;
@@ -553,27 +556,27 @@ namespace QLNet
                 || (((d == 22 && m == Month.April) || (d == 27 && m == Month.May)) && y == 2019)
                 || ((((d == 10 || d == 13) && m == Month.April) || ((d == 8 || d == 25) && m == Month.May)) && y == 2020)
                 // Purim
-                || isPurim(date)
-                || isPurim(date - 1) // Shushan Purim
+                || isPurim(s)
+                || isPurim(s - 1) // Shushan Purim
                 // Passover I and Passover VII
-                || isPassover1st(date + 1) // Eve of Passover
-                || isPassover1st(date)
-                || isPassover1st(date - 6) // Passover VII
+                || isPassover1st(s + 1) // Eve of Passover
+                || isPassover1st(s)
+                || isPassover1st(s - 6) // Passover VII
                 // Israel Independence Day
-                || isIndependenceDay(date)
+                || isIndependenceDay(s)
                 // Feast of Shavuot (Pentecost)
-                || isShavuot(date)
+                || isShavuot(s)
                 // Fast of Ninth of Av
-                || isFastDay(date)
+                || isFastDay(s)
                 // Jewish New Year (Rosh Hashanah)
-                || isNewYearsDay(date)
-                || isNewYearsDay(date - 1) // 2nd day of new year
+                || isNewYearsDay(s)
+                || isNewYearsDay(s - 1) // 2nd day of new year
                 // Day of Atonement (Yom Kippur)
-                || isYomKippur(date)
+                || isYomKippur(s)
                 // First Day of Sukkot (Tabernacles)
-                || isSukkot(date)
+                || isSukkot(s)
                 // Rejoicing of the Law Festival (Simchat Torah)
-                || isSimchatTorah(date)
+                || isSimchatTorah(s)
                 // last Monday of May (Spring Bank Holiday)
                 || (d >= 25 && w == DayOfWeek.Monday && m == Month.May && y != 2002 && y != 2012)
                 // Christmas
@@ -594,6 +597,7 @@ namespace QLNet
          public override string name() { return "SHIR fixing calendar"; }
          public override bool isBusinessDay(Date date)
          {
+            var s = date.serialNumber();
             var w = date.DayOfWeek;
             var d = date.Day;
             var dd = date.DayOfYear;
@@ -601,21 +605,21 @@ namespace QLNet
             var y = date.Year;
 
             if (isWeekend(w)
-                || isPurim(date)
-                || isPurim(date - 1) // Purim (Jerusalem)
-                || isPassover1st(date + 1) // Eve of Passover
-                || isPassover1st(date)
-                || isPassover1st(date - 6) // Last day of Passover
-                || isIndependenceDay(date)
-                || isShavuot(date)
-                || isFastDay(date)
-                || isNewYearsDay(date + 1) // Eve of new year
-                || isNewYearsDay(date)
-                || isNewYearsDay(date - 1) // 2nd day of new year
-                || isYomKippur(date + 1) // Eve of Yom Kippur
-                || isYomKippur(date)
-                || isSukkot(date)
-                || isSimchatTorah(date)
+                || isPurim(s)
+                || isPurim(s - 1) // Purim (Jerusalem)
+                || isPassover1st(s + 1) // Eve of Passover
+                || isPassover1st(s)
+                || isPassover1st(s - 6) // Last day of Passover
+                || isIndependenceDay(s)
+                || isShavuot(s)
+                || isFastDay(s)
+                || isNewYearsDay(s + 1) // Eve of new year
+                || isNewYearsDay(s)
+                || isNewYearsDay(s - 1) // 2nd day of new year
+                || isYomKippur(s + 1) // Eve of Yom Kippur
+                || isYomKippur(s)
+                || isSukkot(s)
+                || isSimchatTorah(s)
                 // one-off closings
                 || (d == 27 && m == Month.February && y == 2024) // Municipal elections
                 // holidays abroad

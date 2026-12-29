@@ -94,282 +94,268 @@ namespace QLNet
                )
                return false;
 
-            if (y == 2004)
+            switch (y)
             {
-               if (// Lunar New Year
-                  ((d==22 || d==23 || d==24) && m == Month.January)
-                  // Ching Ming Festival
-                  || (d == 5 && m == Month.April)
-                  // Buddha's birthday
-                  || (d == 26 && m == Month.May)
-                  // Tuen Ng festival
-                  || (d == 22 && m == Month.June)
-                  // Mid-autumn festival
-                  || (d == 29 && m == Month.September)
-                  // Chung Yeung
-                  || (d == 22 && m == Month.October))
+               case 2004:
+                  if (// Lunar New Year
+                     ((d==22 || d==23 || d==24) && m == Month.January)
+                     // Ching Ming Festival
+                     || (d == 5 && m == Month.April)
+                     // Buddha's birthday
+                     || (d == 26 && m == Month.May)
+                     // Tuen Ng festival
+                     || (d == 22 && m == Month.June)
+                     // Mid-autumn festival
+                     || (d == 29 && m == Month.September)
+                     // Chung Yeung
+                     || (d == 22 && m == Month.October))
+                     return false;
+                  break;
+
+               case 2005:
+                  if (// Lunar New Year
+                     ((d==9 || d==10 || d==11) && m == Month.February)
+                     // Ching Ming Festival
+                     || (d == 5 && m == Month.April)
+                     // Buddha's birthday
+                     || (d == 16 && m == Month.May)
+                     // Tuen Ng festival
+                     || (d == 11 && m == Month.June)
+                     // Mid-autumn festival
+                     || (d == 19 && m == Month.September)
+                     // Chung Yeung festival
+                     || (d == 11 && m == Month.October))
                   return false;
-            }
+                  break;
 
-            if (y == 2005)
-            {
-               if (// Lunar New Year
-                  ((d==9 || d==10 || d==11) && m == Month.February)
-                  // Ching Ming Festival
-                  || (d == 5 && m == Month.April)
-                  // Buddha's birthday
-                  || (d == 16 && m == Month.May)
-                  // Tuen Ng festival
-                  || (d == 11 && m == Month.June)
-                  // Mid-autumn festival
-                  || (d == 19 && m == Month.September)
-                  // Chung Yeung festival
-                  || (d == 11 && m == Month.October))
-               return false;
-            }
-
-            if (y == 2006)
-            {
-               if (// Lunar New Year
-                  ((d >= 28 && d <= 31) && m == Month.January)
-                  // Ching Ming Festival
-                  || (d == 5 && m == Month.April)
-                  // Buddha's birthday
-                  || (d == 5 && m == Month.May)
-                  // Tuen Ng festival
-                  || (d == 31 && m == Month.May)
-                  // Mid-autumn festival
-                  || (d == 7 && m == Month.October)
-                  // Chung Yeung festival
-                  || (d == 30 && m == Month.October))
-               return false;
-            }
-
-            if (y == 2007)
-            {
-               if (// Lunar New Year
-                  ((d >= 17 && d <= 20) && m == Month.February)
-                  // Ching Ming Festival
-                  || (d == 5 && m == Month.April)
-                  // Buddha's birthday
-                  || (d == 24 && m == Month.May)
-                  // Tuen Ng festival
-                  || (d == 19 && m == Month.June)
-                  // Mid-autumn festival
-                  || (d == 26 && m == Month.September)
-                  // Chung Yeung festival
-                  || (d == 19 && m == Month.October))
-               return false;
-            }
-
-            if (y == 2008)
-            {
-               if (// Lunar New Year
-                  ((d >= 7 && d <= 9) && m == Month.February)
-                  // Ching Ming Festival
-                  || (d == 4 && m == Month.April)
-                  // Buddha's birthday
-                  || (d == 12 && m == Month.May)
-                  // Tuen Ng festival
-                  || (d == 9 && m == Month.June)
-                  // Mid-autumn festival
-                  || (d == 15 && m == Month.September)
-                  // Chung Yeung festival
-                  || (d == 7 && m == Month.October))
-               return false;
-            }
-
-            if (y == 2009)
-            {
-               if (// Lunar New Year
-                  ((d >= 26 && d <= 28) && m == Month.January)
-                  // Ching Ming Festival
-                  || (d == 4 && m == Month.April)
-                  // Buddha's birthday
-                  || (d == 2 && m == Month.May)
-                  // Tuen Ng festival
-                  || (d == 28 && m == Month.May)
-                  // Mid-autumn festival
-                  || (d == 3 && m == Month.October)
-                  // Chung Yeung festival
-                  || (d == 26 && m == Month.October))
-               return false;
-            }
-
-            if (y == 2010)
-            {
-               if (// Lunar New Year
-                  ((d == 15 || d == 16) && m == Month.February)
-                  // Ching Ming Festival
-                  || (d == 6 && m == Month.April)
-                  // Buddha's birthday
-                  || (d == 21 && m == Month.May)
-                  // Tuen Ng festival
-                  || (d == 16 && m == Month.June)
-                  // Mid-autumn festival
-                  || (d == 23 && m == Month.September))
-               return false;
-            }
-
-            if (y == 2011)
-            {
-               if (// Lunar New Year
-                  ((d == 3 || d == 4) && m == Month.February)
-                  // Ching Ming Festival
-                  || (d == 5 && m == Month.April)
-                  // Buddha's birthday
-                  || (d == 10 && m == Month.May)
-                  // Tuen Ng festival
-                  || (d == 6 && m == Month.June)
-                  // Mid-autumn festival
-                  || (d == 13 && m == Month.September)
-                  // Chung Yeung festival
-                  || (d == 5 && m == Month.October))
-               return false;
-            }
-
-            if (y == 2012)
-            {
-               if (// Lunar New Year
-                  (d >= 23 && d <= 25 && m == Month.January)
-                  // Ching Ming Festival
-                  || (d == 4 && m == Month.April)
-                  // Mid-autumn festival (moved, since the day following it is National Day)
-                  || (d == 2 && m == Month.October)
-                  // Chung Yeung festival
-                  || (d == 23 && m == Month.October))
-               return false;
-            }
-
-            if (y == 2013)
-            {
-               if (// Lunar New Year
-                  (d >= 11 && d <= 13 && m == Month.February)
-                  // Ching Ming Festival
-                  || (d == 4 && m == Month.April)
-                  // Buddha's birthday
-                  || (d == 17 && m == Month.May)
-                  // Tuen Ng festival
-                  || (d == 12 && m == Month.June)
-                  // Mid-autumn festival
-                  || (d == 20 && m == Month.September)
-                  // Chung Yeung festival
-                  || (d == 14 && m == Month.October))
-               return false;
-            }
-
-            if (y == 2014)
-            {
-               if (// Lunar New Year
-                  ((d == 31 && m == Month.January) || (d <= 3 && m == Month.February))
-                  // Buddha's birthday
-                  || (d == 6 && m == Month.May)
-                  // Tuen Ng festival
-                  || (d == 2 && m == Month.June)
-                  // Mid-autumn festival
-                  || (d == 9 && m == Month.September)
-                  // Chung Yeung festival
-                  || (d == 2 && m == Month.October))
-               return false;
-            }
-
-            if (y == 2015)
-            {
-               if (// Lunar New Year
-                  ((d == 19 && m == Month.February) || (d == 20 && m == Month.February))
-                  // The day following Easter Monday
-                  || (d == 7 && m == Month.April)
-                  // Buddha's birthday
-                  || (d == 25 && m == Month.May)
-                  // Tuen Ng festival
-                  || (d == 20 && m == Month.June)
-                  // The 70th anniversary day of the victory of the Chinese
-                  // people's war of resistance against Japanese aggression
-                  || (d == 3 && m == Month.September)
-                  // Mid-autumn festival
-                  || (d == 28 && m == Month.September)
-                  // Chung Yeung festival
-                  || (d == 21 && m == Month.October))
+               case 2006:
+                  if (// Lunar New Year
+                     ((d >= 28 && d <= 31) && m == Month.January)
+                     // Ching Ming Festival
+                     || (d == 5 && m == Month.April)
+                     // Buddha's birthday
+                     || (d == 5 && m == Month.May)
+                     // Tuen Ng festival
+                     || (d == 31 && m == Month.May)
+                     // Mid-autumn festival
+                     || (d == 7 && m == Month.October)
+                     // Chung Yeung festival
+                     || (d == 30 && m == Month.October))
                   return false;
-            }
+                  break;
 
-            if (y == 2016)
-            {
-               if (// Lunar New Year
-                  ((d >= 8 && d <= 10) && m == Month.February)
-                  // Ching Ming Festival
-                  || (d == 4 && m == Month.April)
-                  // Tuen Ng festival
-                  || (d == 9 && m == Month.June)
-                  // Mid-autumn festival
-                  || (d == 16 && m == Month.September)
-                  // Chung Yeung festival
-                  || (d == 10 && m == Month.October))
+               case 2007:
+                  if (// Lunar New Year
+                     ((d >= 17 && d <= 20) && m == Month.February)
+                     // Ching Ming Festival
+                     || (d == 5 && m == Month.April)
+                     // Buddha's birthday
+                     || (d == 24 && m == Month.May)
+                     // Tuen Ng festival
+                     || (d == 19 && m == Month.June)
+                     // Mid-autumn festival
+                     || (d == 26 && m == Month.September)
+                     // Chung Yeung festival
+                     || (d == 19 && m == Month.October))
                   return false;
-            }
+                  break;
 
-            if (y == 2017)
-            {
-               if (// Lunar New Year
-                  ((d == 30 || d == 31) && m == Month.January)
-                  // Ching Ming Festival
-                  || (d == 4 && m == Month.April)
-                  // Buddha's birthday
-                  || (d == 3 && m == Month.May)
-                  // Tuen Ng festival
-                  || (d == 30 && m == Month.May)
-                  // Mid-autumn festival
-                  || (d == 5 && m == Month.October))
+               case 2008:
+                  if (// Lunar New Year
+                     ((d >= 7 && d <= 9) && m == Month.February)
+                     // Ching Ming Festival
+                     || (d == 4 && m == Month.April)
+                     // Buddha's birthday
+                     || (d == 12 && m == Month.May)
+                     // Tuen Ng festival
+                     || (d == 9 && m == Month.June)
+                     // Mid-autumn festival
+                     || (d == 15 && m == Month.September)
+                     // Chung Yeung festival
+                     || (d == 7 && m == Month.October))
                   return false;
-            }
+                  break;
 
-            if (y == 2018)
-            {
-               if (// Lunar New Year
-                  ((d == 16 && m == Month.February) || (d == 19 && m == Month.February))
-                  // Ching Ming Festival
-                  || (d == 5 && m == Month.April)
-                  // Buddha's birthday
-                  || (d == 22 && m == Month.May)
-                  // Tuen Ng festival
-                  || (d == 18 && m == Month.June)
-                  // Mid-autumn festival
-                  || (d == 25 && m == Month.September)
-                  // Chung Yeung festival
-                  || (d == 17 && m == Month.October))
+               case 2009:
+                  if (// Lunar New Year
+                     ((d >= 26 && d <= 28) && m == Month.January)
+                     // Ching Ming Festival
+                     || (d == 4 && m == Month.April)
+                     // Buddha's birthday
+                     || (d == 2 && m == Month.May)
+                     // Tuen Ng festival
+                     || (d == 28 && m == Month.May)
+                     // Mid-autumn festival
+                     || (d == 3 && m == Month.October)
+                     // Chung Yeung festival
+                     || (d == 26 && m == Month.October))
                   return false;
-            }
+                  break;
 
-            if (y == 2019)
-            {
-               if (// Lunar New Year
-                  ((d >= 5 && d <= 7) && m == Month.February)
-                  // Ching Ming Festival
-                  || (d == 5 && m == Month.April)
-                  // Buddha's birthday
-                  || (d == 13 && m == Month.May)
-                  // Tuen Ng festival
-                  || (d == 7 && m == Month.June)
-                  // Chung Yeung festival
-                  || (d == 7 && m == Month.October))
+               case 2010:
+                  if (// Lunar New Year
+                     ((d == 15 || d == 16) && m == Month.February)
+                     // Ching Ming Festival
+                     || (d == 6 && m == Month.April)
+                     // Buddha's birthday
+                     || (d == 21 && m == Month.May)
+                     // Tuen Ng festival
+                     || (d == 16 && m == Month.June)
+                     // Mid-autumn festival
+                     || (d == 23 && m == Month.September))
                   return false;
-            }
+                  break;
 
-            if (y == 2020)
-            {
-               if (// Lunar New Year
-                  ((d == 27 || d == 28) && m == Month.January)
-                  // Ching Ming Festival
-                  || (d == 4 && m == Month.April)
-                  // Buddha's birthday
-                  || (d == 30 && m == Month.April)
-                  // Tuen Ng festival
-                  || (d == 25 && m == Month.June)
-                  // Mid-autumn festival
-                  || (d == 2 && m == Month.October)
-                  // Chung Yeung festival
-                  || (d == 26 && m == Month.October))
+               case 2011:
+                  if (// Lunar New Year
+                     ((d == 3 || d == 4) && m == Month.February)
+                     // Ching Ming Festival
+                     || (d == 5 && m == Month.April)
+                     // Buddha's birthday
+                     || (d == 10 && m == Month.May)
+                     // Tuen Ng festival
+                     || (d == 6 && m == Month.June)
+                     // Mid-autumn festival
+                     || (d == 13 && m == Month.September)
+                     // Chung Yeung festival
+                     || (d == 5 && m == Month.October))
                   return false;
+                  break;
+
+               case 2012:
+                  if (// Lunar New Year
+                     (d >= 23 && d <= 25 && m == Month.January)
+                     // Ching Ming Festival
+                     || (d == 4 && m == Month.April)
+                     // Mid-autumn festival (moved, since the day following it is National Day)
+                     || (d == 2 && m == Month.October)
+                     // Chung Yeung festival
+                     || (d == 23 && m == Month.October))
+                  return false;
+                  break;
+
+               case 2013:
+                  if (// Lunar New Year
+                     (d >= 11 && d <= 13 && m == Month.February)
+                     // Ching Ming Festival
+                     || (d == 4 && m == Month.April)
+                     // Buddha's birthday
+                     || (d == 17 && m == Month.May)
+                     // Tuen Ng festival
+                     || (d == 12 && m == Month.June)
+                     // Mid-autumn festival
+                     || (d == 20 && m == Month.September)
+                     // Chung Yeung festival
+                     || (d == 14 && m == Month.October))
+                  return false;
+                  break;
+
+               case 2014:
+                  if (// Lunar New Year
+                     ((d == 31 && m == Month.January) || (d <= 3 && m == Month.February))
+                     // Buddha's birthday
+                     || (d == 6 && m == Month.May)
+                     // Tuen Ng festival
+                     || (d == 2 && m == Month.June)
+                     // Mid-autumn festival
+                     || (d == 9 && m == Month.September)
+                     // Chung Yeung festival
+                     || (d == 2 && m == Month.October))
+                  return false;
+                  break;
+
+               case 2015:
+                  if (// Lunar New Year
+                     ((d == 19 && m == Month.February) || (d == 20 && m == Month.February))
+                     // The day following Easter Monday
+                     || (d == 7 && m == Month.April)
+                     // Buddha's birthday
+                     || (d == 25 && m == Month.May)
+                     // Tuen Ng festival
+                     || (d == 20 && m == Month.June)
+                     // The 70th anniversary day of the victory of the Chinese
+                     // people's war of resistance against Japanese aggression
+                     || (d == 3 && m == Month.September)
+                     // Mid-autumn festival
+                     || (d == 28 && m == Month.September)
+                     // Chung Yeung festival
+                     || (d == 21 && m == Month.October))
+                     return false;
+                  break;
+
+               case 2016:
+                  if (// Lunar New Year
+                     ((d >= 8 && d <= 10) && m == Month.February)
+                     // Ching Ming Festival
+                     || (d == 4 && m == Month.April)
+                     // Tuen Ng festival
+                     || (d == 9 && m == Month.June)
+                     // Mid-autumn festival
+                     || (d == 16 && m == Month.September)
+                     // Chung Yeung festival
+                     || (d == 10 && m == Month.October))
+                     return false;
+                  break;
+
+               case 2017:
+                  if (// Lunar New Year
+                     ((d == 30 || d == 31) && m == Month.January)
+                     // Ching Ming Festival
+                     || (d == 4 && m == Month.April)
+                     // Buddha's birthday
+                     || (d == 3 && m == Month.May)
+                     // Tuen Ng festival
+                     || (d == 30 && m == Month.May)
+                     // Mid-autumn festival
+                     || (d == 5 && m == Month.October))
+                     return false;
+                  break;
+
+               case 2018:
+                  if (// Lunar New Year
+                     ((d == 16 && m == Month.February) || (d == 19 && m == Month.February))
+                     // Ching Ming Festival
+                     || (d == 5 && m == Month.April)
+                     // Buddha's birthday
+                     || (d == 22 && m == Month.May)
+                     // Tuen Ng festival
+                     || (d == 18 && m == Month.June)
+                     // Mid-autumn festival
+                     || (d == 25 && m == Month.September)
+                     // Chung Yeung festival
+                     || (d == 17 && m == Month.October))
+                     return false;
+                  break;
+
+               case 2019:
+                  if (// Lunar New Year
+                     ((d >= 5 && d <= 7) && m == Month.February)
+                     // Ching Ming Festival
+                     || (d == 5 && m == Month.April)
+                     // Buddha's birthday
+                     || (d == 13 && m == Month.May)
+                     // Tuen Ng festival
+                     || (d == 7 && m == Month.June)
+                     // Chung Yeung festival
+                     || (d == 7 && m == Month.October))
+                     return false;
+                  break;
+
+               case 2020:
+                  if (// Lunar New Year
+                     ((d == 27 || d == 28) && m == Month.January)
+                     // Ching Ming Festival
+                     || (d == 4 && m == Month.April)
+                     // Buddha's birthday
+                     || (d == 30 && m == Month.April)
+                     // Tuen Ng festival
+                     || (d == 25 && m == Month.June)
+                     // Mid-autumn festival
+                     || (d == 2 && m == Month.October)
+                     // Chung Yeung festival
+                     || (d == 26 && m == Month.October))
+                     return false;
+                  break;
             }
 
             // data from https://www.hkex.com.hk/-/media/hkex-market/services/circulars-and-notices/participant-and-members-circulars/sehk/2020/ce_sehk_ct_038_2020.pdf
