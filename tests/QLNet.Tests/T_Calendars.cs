@@ -989,38 +989,21 @@ namespace TestSuite
          expectedHol.Add(new Date(1, Month.March, 2004));
          expectedHol.Add(new Date(5, Month.April, 2004));
          expectedHol.Add(new Date(15, Month.April, 2004)); // election day
-         //    expectedHol.Add(new Date(1, Month.May,2004)); // Saturday
          expectedHol.Add(new Date(5, Month.May, 2004));
          expectedHol.Add(new Date(26, Month.May, 2004));
-         //    expectedHol.Add(new Date(6, Month.June,2004)); // Sunday
-         //    expectedHol.Add(new Date(17, Month.July,2004)); // Saturday
-         //    expectedHol.Add(new Date(15, Month.August,2004)); // Sunday
          expectedHol.Add(new Date(27, Month.September, 2004));
          expectedHol.Add(new Date(28, Month.September, 2004));
          expectedHol.Add(new Date(29, Month.September, 2004));
-         //    expectedHol.Add(new Date(3, Month.October,2004)); // Sunday
-         //    expectedHol.Add(new Date(25,December,2004)); // Saturday
-
-         //    expectedHol.Add(new Date(1, Month.January,2005)); // Saturday
          expectedHol.Add(new Date(8, Month.February, 2005));
          expectedHol.Add(new Date(9, Month.February, 2005));
          expectedHol.Add(new Date(10, Month.February, 2005));
          expectedHol.Add(new Date(1, Month.March, 2005));
          expectedHol.Add(new Date(5, Month.April, 2005));
          expectedHol.Add(new Date(5, Month.May, 2005));
-         //    expectedHol.Add(new Date(15, Month.May,2005)); // Sunday
          expectedHol.Add(new Date(6, Month.June, 2005));
-         //    expectedHol.Add(new Date(17, Month.July,2005)); // Sunday
          expectedHol.Add(new Date(15, Month.August, 2005));
-         //    expectedHol.Add(new Date(17, Month.September,2005)); // Saturday
-         //    expectedHol.Add(new Date(18, Month.September,2005)); // Sunday
          expectedHol.Add(new Date(19, Month.September, 2005));
          expectedHol.Add(new Date(3, Month.October, 2005));
-         //    expectedHol.Add(new Date(25,December,2005)); // Sunday
-
-         //    expectedHol.Add(new Date(1, Month.January,2006)); // Sunday
-         //    expectedHol.Add(new Date(28, Month.January,2006)); // Saturday
-         //    expectedHol.Add(new Date(29, Month.January,2006)); // Sunday
          expectedHol.Add(new Date(30, Month.January, 2006));
          expectedHol.Add(new Date(1, Month.March, 2006));
          expectedHol.Add(new Date(1, Month.May, 2006));
@@ -1032,16 +1015,11 @@ namespace TestSuite
          expectedHol.Add(new Date(3, Month.October, 2006));
          expectedHol.Add(new Date(5, Month.October, 2006));
          expectedHol.Add(new Date(6, Month.October, 2006));
-         //    expectedHol.Add(new Date(7, Month.October,2006)); // Saturday
          expectedHol.Add(new Date(25, Month.December, 2006));
-
          expectedHol.Add(new Date(1, Month.January, 2007));
-         //    expectedHol.Add(new Date(17, Month.February,2007)); // Saturday
-         //    expectedHol.Add(new Date(18, Month.February,2007)); // Sunday
          expectedHol.Add(new Date(19, Month.February, 2007));
          expectedHol.Add(new Date(1, Month.March, 2007));
          expectedHol.Add(new Date(1, Month.May, 2007));
-         //    expectedHol.Add(new Date(5, Month.May,2007)); // Saturday
          expectedHol.Add(new Date(24, Month.May, 2007));
          expectedHol.Add(new Date(6, Month.June, 2007));
          expectedHol.Add(new Date(17, Month.July, 2007));
@@ -1052,9 +1030,637 @@ namespace TestSuite
          expectedHol.Add(new Date(3, Month.October, 2007));
          expectedHol.Add(new Date(19, Month.December, 2007)); // election
          expectedHol.Add(new Date(25, Month.December, 2007));
+         expectedHol.Add(new Date(1, Month.January, 2008));
+         expectedHol.Add(new Date(6, Month.February, 2008));
+         expectedHol.Add(new Date(7, Month.February, 2008));
+         expectedHol.Add(new Date(8, Month.February, 2008));
+         expectedHol.Add(new Date(9, Month.April, 2008));
+         expectedHol.Add(new Date(1, Month.May, 2008));
+         expectedHol.Add(new Date(5, Month.May, 2008));
+         expectedHol.Add(new Date(12, Month.May, 2008));
+         expectedHol.Add(new Date(6, Month.June, 2008));
+         expectedHol.Add(new Date(15, Month.August, 2008));
+         expectedHol.Add(new Date(15, Month.September, 2008));
+         expectedHol.Add(new Date(3, Month.October, 2008));
+         expectedHol.Add(new Date(25, Month.December, 2008));
+         expectedHol.Add(new Date(1, Month.January, 2009));
+         expectedHol.Add(new Date(26, Month.January, 2009));
+         expectedHol.Add(new Date(27, Month.January, 2009));
+         expectedHol.Add(new Date(1, Month.May, 2009));
+         expectedHol.Add(new Date(5, Month.May, 2009));
+         expectedHol.Add(new Date(2, Month.October, 2009));
+         expectedHol.Add(new Date(25, Month.December, 2009));
+         expectedHol.Add(new Date(1, Month.January, 2010));
+         expectedHol.Add(new Date(15, Month.February, 2010));
+         expectedHol.Add(new Date(1, Month.March, 2010));
+         expectedHol.Add(new Date(5, Month.May, 2010));
+         expectedHol.Add(new Date(21, Month.May, 2010));
+         expectedHol.Add(new Date(2, Month.June, 2010));
+         expectedHol.Add(new Date(21, Month.September, 2010));
+         expectedHol.Add(new Date(22, Month.September, 2010));
+         expectedHol.Add(new Date(23, Month.September, 2010));
+         expectedHol.Add(new Date(2, Month.February, 2011));
+         expectedHol.Add(new Date(3, Month.February, 2011));
+         expectedHol.Add(new Date(4, Month.February, 2011));
+         expectedHol.Add(new Date(1, Month.March, 2011));
+         expectedHol.Add(new Date(5, Month.May, 2011));
+         expectedHol.Add(new Date(10, Month.May, 2011));
+         expectedHol.Add(new Date(6, Month.June, 2011));
+         expectedHol.Add(new Date(15, Month.August, 2011));
+         expectedHol.Add(new Date(12, Month.September, 2011));
+         expectedHol.Add(new Date(13, Month.September, 2011));
+         expectedHol.Add(new Date(3, Month.October, 2011));
+         expectedHol.Add(new Date(23, Month.January, 2012));
+         expectedHol.Add(new Date(24, Month.January, 2012));
+         expectedHol.Add(new Date(1, Month.March, 2012));
+         expectedHol.Add(new Date(11, Month.April, 2012));
+         expectedHol.Add(new Date(1, Month.May, 2012));
+         expectedHol.Add(new Date(28, Month.May, 2012));
+         expectedHol.Add(new Date(6, Month.June, 2012));
+         expectedHol.Add(new Date(15, Month.August, 2012));
+         expectedHol.Add(new Date(1, Month.October, 2012));
+         expectedHol.Add(new Date(3, Month.October, 2012));
+         expectedHol.Add(new Date(19, Month.December, 2012));
+         expectedHol.Add(new Date(25, Month.December, 2012));
+         expectedHol.Add(new Date(1, Month.January, 2013));
+         expectedHol.Add(new Date(11, Month.February, 2013));
+         expectedHol.Add(new Date(1, Month.March, 2013));
+         expectedHol.Add(new Date(1, Month.May, 2013));
+         expectedHol.Add(new Date(17, Month.May, 2013));
+         expectedHol.Add(new Date(6, Month.June, 2013));
+         expectedHol.Add(new Date(15, Month.August, 2013));
+         expectedHol.Add(new Date(18, Month.September, 2013));
+         expectedHol.Add(new Date(19, Month.September, 2013));
+         expectedHol.Add(new Date(20, Month.September, 2013));
+         expectedHol.Add(new Date(3, Month.October, 2013));
+         expectedHol.Add(new Date(9, Month.October, 2013));
+         expectedHol.Add(new Date(25, Month.December, 2013));
+         expectedHol.Add(new Date(1, Month.January, 2014));
+         expectedHol.Add(new Date(30, Month.January, 2014));
+         expectedHol.Add(new Date(31, Month.January, 2014));
+         expectedHol.Add(new Date(1, Month.May, 2014));
+         expectedHol.Add(new Date(5, Month.May, 2014));
+         expectedHol.Add(new Date(6, Month.May, 2014));
+         expectedHol.Add(new Date(4, Month.June, 2014));
+         expectedHol.Add(new Date(6, Month.June, 2014));
+         expectedHol.Add(new Date(15, Month.August, 2014));
+         expectedHol.Add(new Date(8, Month.September, 2014));
+         expectedHol.Add(new Date(9, Month.September, 2014));
+         expectedHol.Add(new Date(10, Month.September, 2014));
+         expectedHol.Add(new Date(3, Month.October, 2014));
+         expectedHol.Add(new Date(9, Month.October, 2014));
+         expectedHol.Add(new Date(25, Month.December, 2014));
+         expectedHol.Add(new Date(1, Month.January, 2015));
+         expectedHol.Add(new Date(18, Month.February, 2015));
+         expectedHol.Add(new Date(19, Month.February, 2015));
+         expectedHol.Add(new Date(20, Month.February, 2015));
+         expectedHol.Add(new Date(1, Month.May, 2015));
+         expectedHol.Add(new Date(5, Month.May, 2015));
+         expectedHol.Add(new Date(25, Month.May, 2015));
+         expectedHol.Add(new Date(14, Month.August, 2015));
+         expectedHol.Add(new Date(28, Month.September, 2015));
+         expectedHol.Add(new Date(29, Month.September, 2015));
+         expectedHol.Add(new Date(9, Month.October, 2015));
+         expectedHol.Add(new Date(25, Month.December, 2015));
+         expectedHol.Add(new Date(1, Month.January, 2016));
+         expectedHol.Add(new Date(8, Month.February, 2016));
+         expectedHol.Add(new Date(9, Month.February, 2016));
+         expectedHol.Add(new Date(10, Month.February, 2016));
+         expectedHol.Add(new Date(1, Month.March, 2016));
+         expectedHol.Add(new Date(13, Month.April, 2016));
+         expectedHol.Add(new Date(5, Month.May, 2016));
+         expectedHol.Add(new Date(6, Month.May, 2016));
+         expectedHol.Add(new Date(6, Month.June, 2016));
+         expectedHol.Add(new Date(15, Month.August, 2016));
+         expectedHol.Add(new Date(14, Month.September, 2016));
+         expectedHol.Add(new Date(15, Month.September, 2016));
+         expectedHol.Add(new Date(16, Month.September, 2016));
+         expectedHol.Add(new Date(3, Month.October, 2016));
+         expectedHol.Add(new Date(27, Month.January, 2017));
+         expectedHol.Add(new Date(30, Month.January, 2017));
+         expectedHol.Add(new Date(1, Month.March, 2017));
+         expectedHol.Add(new Date(1, Month.May, 2017));
+         expectedHol.Add(new Date(3, Month.May, 2017));
+         expectedHol.Add(new Date(5, Month.May, 2017));
+         expectedHol.Add(new Date(9, Month.May, 2017));
+         expectedHol.Add(new Date(6, Month.June, 2017));
+         expectedHol.Add(new Date(15, Month.August, 2017));
+         expectedHol.Add(new Date(2, Month.October, 2017));
+         expectedHol.Add(new Date(3, Month.October, 2017));
+         expectedHol.Add(new Date(4, Month.October, 2017));
+         expectedHol.Add(new Date(5, Month.October, 2017));
+         expectedHol.Add(new Date(6, Month.October, 2017));
+         expectedHol.Add(new Date(9, Month.October, 2017));
+         expectedHol.Add(new Date(25, Month.December, 2017));
+         expectedHol.Add(new Date(1, Month.January, 2018));
+         expectedHol.Add(new Date(15, Month.February, 2018));
+         expectedHol.Add(new Date(16, Month.February, 2018));
+         expectedHol.Add(new Date(1, Month.March, 2018));
+         expectedHol.Add(new Date(1, Month.May, 2018));
+         expectedHol.Add(new Date(7, Month.May, 2018));
+         expectedHol.Add(new Date(22, Month.May, 2018));
+         expectedHol.Add(new Date(6, Month.June, 2018));
+         expectedHol.Add(new Date(13, Month.June, 2018));
+         expectedHol.Add(new Date(15, Month.August, 2018));
+         expectedHol.Add(new Date(24, Month.September, 2018));
+         expectedHol.Add(new Date(25, Month.September, 2018));
+         expectedHol.Add(new Date(26, Month.September, 2018));
+         expectedHol.Add(new Date(3, Month.October, 2018));
+         expectedHol.Add(new Date(9, Month.October, 2018));
+         expectedHol.Add(new Date(25, Month.December, 2018));
+         expectedHol.Add(new Date(1, Month.January, 2019));
+         expectedHol.Add(new Date(4, Month.February, 2019));
+         expectedHol.Add(new Date(5, Month.February, 2019));
+         expectedHol.Add(new Date(6, Month.February, 2019));
+         expectedHol.Add(new Date(1, Month.March, 2019));
+         expectedHol.Add(new Date(1, Month.May, 2019));
+         expectedHol.Add(new Date(6, Month.May, 2019));
+         expectedHol.Add(new Date(6, Month.June, 2019));
+         expectedHol.Add(new Date(15, Month.August, 2019));
+         expectedHol.Add(new Date(12, Month.September, 2019));
+         expectedHol.Add(new Date(13, Month.September, 2019));
+         expectedHol.Add(new Date(3, Month.October, 2019));
+         expectedHol.Add(new Date(9, Month.October, 2019));
+         expectedHol.Add(new Date(25, Month.December, 2019));
+         expectedHol.Add(new Date(1, Month.January, 2020));
+         expectedHol.Add(new Date(24, Month.January, 2020));
+         expectedHol.Add(new Date(27, Month.January, 2020));
+         expectedHol.Add(new Date(15, Month.April, 2020));
+         expectedHol.Add(new Date(30, Month.April, 2020));
+         expectedHol.Add(new Date(1, Month.May, 2020));
+         expectedHol.Add(new Date(5, Month.May, 2020));
+         expectedHol.Add(new Date(17, Month.August, 2020));
+         expectedHol.Add(new Date(30, Month.September, 2020));
+         expectedHol.Add(new Date(1, Month.October, 2020));
+         expectedHol.Add(new Date(2, Month.October, 2020));
+         expectedHol.Add(new Date(9, Month.October, 2020));
+         expectedHol.Add(new Date(25, Month.December, 2020));
+         expectedHol.Add(new Date(1, Month.January, 2021));
+         expectedHol.Add(new Date(11, Month.February, 2021));
+         expectedHol.Add(new Date(12, Month.February, 2021));
+         expectedHol.Add(new Date(1, Month.March, 2021));
+         expectedHol.Add(new Date(5, Month.May, 2021));
+         expectedHol.Add(new Date(19, Month.May, 2021));
+         expectedHol.Add(new Date(16, Month.August, 2021));
+         expectedHol.Add(new Date(20, Month.September, 2021));
+         expectedHol.Add(new Date(21, Month.September, 2021));
+         expectedHol.Add(new Date(22, Month.September, 2021));
+         expectedHol.Add(new Date(4, Month.October, 2021));
+         expectedHol.Add(new Date(11, Month.October, 2021));
+         expectedHol.Add(new Date(31, Month.January, 2022));
+         expectedHol.Add(new Date(1, Month.February, 2022));
+         expectedHol.Add(new Date(2, Month.February, 2022));
+         expectedHol.Add(new Date(1, Month.March, 2022));
+         expectedHol.Add(new Date(9, Month.March, 2022));
+         expectedHol.Add(new Date(5, Month.May, 2022));
+         expectedHol.Add(new Date(1, Month.June, 2022));
+         expectedHol.Add(new Date(6, Month.June, 2022));
+         expectedHol.Add(new Date(15, Month.August, 2022));
+         expectedHol.Add(new Date(9, Month.September, 2022));
+         expectedHol.Add(new Date(12, Month.September, 2022));
+         expectedHol.Add(new Date(3, Month.October, 2022));
+         expectedHol.Add(new Date(10, Month.October, 2022));
+         expectedHol.Add(new Date(23, Month.January, 2023));
+         expectedHol.Add(new Date(24, Month.January, 2023));
+         expectedHol.Add(new Date(1, Month.March, 2023));
+         expectedHol.Add(new Date(1, Month.May, 2023));
+         expectedHol.Add(new Date(5, Month.May, 2023));
+         expectedHol.Add(new Date(29, Month.May, 2023));
+         expectedHol.Add(new Date(6, Month.June, 2023));
+         expectedHol.Add(new Date(15, Month.August, 2023));
+         expectedHol.Add(new Date(28, Month.September, 2023));
+         expectedHol.Add(new Date(29, Month.September, 2023));
+         expectedHol.Add(new Date(2, Month.October, 2023));
+         expectedHol.Add(new Date(3, Month.October, 2023));
+         expectedHol.Add(new Date(9, Month.October, 2023));
+         expectedHol.Add(new Date(25, Month.December, 2023));
+         expectedHol.Add(new Date(1, Month.January, 2024));
+         expectedHol.Add(new Date(9, Month.February, 2024));
+         expectedHol.Add(new Date(12, Month.February, 2024));
+         expectedHol.Add(new Date(1, Month.March, 2024));
+         expectedHol.Add(new Date(10, Month.April, 2024));
+         expectedHol.Add(new Date(1, Month.May, 2024));
+         expectedHol.Add(new Date(6, Month.May, 2024));
+         expectedHol.Add(new Date(15, Month.May, 2024));
+         expectedHol.Add(new Date(6, Month.June, 2024));
+         expectedHol.Add(new Date(15, Month.August, 2024));
+         expectedHol.Add(new Date(16, Month.September, 2024));
+         expectedHol.Add(new Date(17, Month.September, 2024));
+         expectedHol.Add(new Date(18, Month.September, 2024));
+         expectedHol.Add(new Date(1, Month.October, 2024));
+         expectedHol.Add(new Date(3, Month.October, 2024));
+         expectedHol.Add(new Date(9, Month.October, 2024));
+         expectedHol.Add(new Date(25, Month.December, 2024));
+         expectedHol.Add(new Date(1, Month.January, 2025));
+         expectedHol.Add(new Date(27, Month.January, 2025));
+         expectedHol.Add(new Date(28, Month.January, 2025));
+         expectedHol.Add(new Date(29, Month.January, 2025));
+         expectedHol.Add(new Date(30, Month.January, 2025));
+         expectedHol.Add(new Date(3, Month.March, 2025));
+         expectedHol.Add(new Date(1, Month.May, 2025));
+         expectedHol.Add(new Date(5, Month.May, 2025));
+         expectedHol.Add(new Date(6, Month.May, 2025));
+         expectedHol.Add(new Date(3, Month.June, 2025));
+         expectedHol.Add(new Date(6, Month.June, 2025));
+         expectedHol.Add(new Date(15, Month.August, 2025));
+         expectedHol.Add(new Date(3, Month.October, 2025));
+         expectedHol.Add(new Date(6, Month.October, 2025));
+         expectedHol.Add(new Date(7, Month.October, 2025));
+         expectedHol.Add(new Date(8, Month.October, 2025));
+         expectedHol.Add(new Date(9, Month.October, 2025));
+         expectedHol.Add(new Date(25, Month.December, 2025));
+         expectedHol.Add(new Date(1, Month.January, 2026));
+         expectedHol.Add(new Date(16, Month.February, 2026));
+         expectedHol.Add(new Date(17, Month.February, 2026));
+         expectedHol.Add(new Date(18, Month.February, 2026));
+         expectedHol.Add(new Date(2, Month.March, 2026));
+         expectedHol.Add(new Date(1, Month.May, 2026));
+         expectedHol.Add(new Date(5, Month.May, 2026));
+         expectedHol.Add(new Date(25, Month.May, 2026));
+         expectedHol.Add(new Date(3, Month.June, 2026)); // local election
+         expectedHol.Add(new Date(17, Month.July, 2026)); // Constitution Day
+         expectedHol.Add(new Date(17, Month.August, 2026));
+         expectedHol.Add(new Date(24, Month.September, 2026));
+         expectedHol.Add(new Date(25, Month.September, 2026));
+         expectedHol.Add(new Date(5, Month.October, 2026));
+         expectedHol.Add(new Date(9, Month.October, 2026));
+         expectedHol.Add(new Date(25, Month.December, 2026));
+         expectedHol.Add(new Date(1, Month.January, 2027));
+         expectedHol.Add(new Date(8, Month.February, 2027));
+         expectedHol.Add(new Date(9, Month.February, 2027));
+         expectedHol.Add(new Date(1, Month.March, 2027));
+         expectedHol.Add(new Date(3, Month.May, 2027)); // Labour Day substitute
+         expectedHol.Add(new Date(5, Month.May, 2027));
+         expectedHol.Add(new Date(13, Month.May, 2027));
+         expectedHol.Add(new Date(19, Month.July, 2027)); // Constitution Day substitute
+         expectedHol.Add(new Date(16, Month.August, 2027));
+         expectedHol.Add(new Date(14, Month.September, 2027));
+         expectedHol.Add(new Date(15, Month.September, 2027));
+         expectedHol.Add(new Date(16, Month.September, 2027));
+         expectedHol.Add(new Date(4, Month.October, 2027));
+         expectedHol.Add(new Date(11, Month.October, 2027));
+         expectedHol.Add(new Date(27, Month.December, 2027));
+         expectedHol.Add(new Date(26, Month.January, 2028));
+         expectedHol.Add(new Date(27, Month.January, 2028));
+         expectedHol.Add(new Date(28, Month.January, 2028));
+         expectedHol.Add(new Date(1, Month.March, 2028));
+         expectedHol.Add(new Date(12, Month.April, 2028));
+         expectedHol.Add(new Date(1, Month.May, 2028));
+         expectedHol.Add(new Date(2, Month.May, 2028));
+         expectedHol.Add(new Date(5, Month.May, 2028));
+         expectedHol.Add(new Date(6, Month.June, 2028));
+         expectedHol.Add(new Date(17, Month.July, 2028));
+         expectedHol.Add(new Date(15, Month.August, 2028));
+         expectedHol.Add(new Date(2, Month.October, 2028));
+         expectedHol.Add(new Date(3, Month.October, 2028));
+         expectedHol.Add(new Date(4, Month.October, 2028));
+         expectedHol.Add(new Date(5, Month.October, 2028));
+         expectedHol.Add(new Date(9, Month.October, 2028));
+         expectedHol.Add(new Date(25, Month.December, 2028));
+         expectedHol.Add(new Date(1, Month.January, 2029));
+         expectedHol.Add(new Date(12, Month.February, 2029));
+         expectedHol.Add(new Date(13, Month.February, 2029));
+         expectedHol.Add(new Date(14, Month.February, 2029));
+         expectedHol.Add(new Date(1, Month.March, 2029));
+         expectedHol.Add(new Date(1, Month.May, 2029));
+         expectedHol.Add(new Date(7, Month.May, 2029));
+         expectedHol.Add(new Date(21, Month.May, 2029));
+         expectedHol.Add(new Date(6, Month.June, 2029));
+         expectedHol.Add(new Date(17, Month.July, 2029));
+         expectedHol.Add(new Date(15, Month.August, 2029));
+         expectedHol.Add(new Date(21, Month.September, 2029));
+         expectedHol.Add(new Date(24, Month.September, 2029));
+         expectedHol.Add(new Date(3, Month.October, 2029));
+         expectedHol.Add(new Date(9, Month.October, 2029));
+         expectedHol.Add(new Date(25, Month.December, 2029));
+         expectedHol.Add(new Date(1, Month.January, 2030));
+         expectedHol.Add(new Date(4, Month.February, 2030));
+         expectedHol.Add(new Date(5, Month.February, 2030));
+         expectedHol.Add(new Date(1, Month.March, 2030));
+         expectedHol.Add(new Date(1, Month.May, 2030));
+         expectedHol.Add(new Date(6, Month.May, 2030));
+         expectedHol.Add(new Date(9, Month.May, 2030));
+         expectedHol.Add(new Date(6, Month.June, 2030));
+         expectedHol.Add(new Date(17, Month.July, 2030));
+         expectedHol.Add(new Date(15, Month.August, 2030));
+         expectedHol.Add(new Date(11, Month.September, 2030));
+         expectedHol.Add(new Date(12, Month.September, 2030));
+         expectedHol.Add(new Date(13, Month.September, 2030));
+         expectedHol.Add(new Date(3, Month.October, 2030));
+         expectedHol.Add(new Date(9, Month.October, 2030));
+         expectedHol.Add(new Date(25, Month.December, 2030));
+         expectedHol.Add(new Date(1, Month.January, 2031));
+         expectedHol.Add(new Date(22, Month.January, 2031));
+         expectedHol.Add(new Date(23, Month.January, 2031));
+         expectedHol.Add(new Date(24, Month.January, 2031));
+         expectedHol.Add(new Date(3, Month.March, 2031));
+         expectedHol.Add(new Date(1, Month.May, 2031));
+         expectedHol.Add(new Date(5, Month.May, 2031));
+         expectedHol.Add(new Date(28, Month.May, 2031));
+         expectedHol.Add(new Date(6, Month.June, 2031));
+         expectedHol.Add(new Date(17, Month.July, 2031));
+         expectedHol.Add(new Date(15, Month.August, 2031));
+         expectedHol.Add(new Date(30, Month.September, 2031));
+         expectedHol.Add(new Date(1, Month.October, 2031));
+         expectedHol.Add(new Date(2, Month.October, 2031));
+         expectedHol.Add(new Date(3, Month.October, 2031));
+         expectedHol.Add(new Date(9, Month.October, 2031));
+         expectedHol.Add(new Date(25, Month.December, 2031));
+         expectedHol.Add(new Date(1, Month.January, 2032));
+         expectedHol.Add(new Date(10, Month.February, 2032));
+         expectedHol.Add(new Date(11, Month.February, 2032));
+         expectedHol.Add(new Date(12, Month.February, 2032));
+         expectedHol.Add(new Date(1, Month.March, 2032));
+         expectedHol.Add(new Date(3, Month.May, 2032));
+         expectedHol.Add(new Date(5, Month.May, 2032));
+         expectedHol.Add(new Date(17, Month.May, 2032));
+         expectedHol.Add(new Date(19, Month.July, 2032));
+         expectedHol.Add(new Date(16, Month.August, 2032));
+         expectedHol.Add(new Date(20, Month.September, 2032));
+         expectedHol.Add(new Date(21, Month.September, 2032));
+         expectedHol.Add(new Date(4, Month.October, 2032));
+         expectedHol.Add(new Date(11, Month.October, 2032));
+         expectedHol.Add(new Date(27, Month.December, 2032));
+         expectedHol.Add(new Date(31, Month.January, 2033));
+         expectedHol.Add(new Date(1, Month.February, 2033));
+         expectedHol.Add(new Date(2, Month.February, 2033));
+         expectedHol.Add(new Date(1, Month.March, 2033));
+         expectedHol.Add(new Date(2, Month.May, 2033));
+         expectedHol.Add(new Date(5, Month.May, 2033));
+         expectedHol.Add(new Date(6, Month.May, 2033));
+         expectedHol.Add(new Date(6, Month.June, 2033));
+         expectedHol.Add(new Date(18, Month.July, 2033));
+         expectedHol.Add(new Date(15, Month.August, 2033));
+         expectedHol.Add(new Date(7, Month.September, 2033));
+         expectedHol.Add(new Date(8, Month.September, 2033));
+         expectedHol.Add(new Date(9, Month.September, 2033));
+         expectedHol.Add(new Date(3, Month.October, 2033));
+         expectedHol.Add(new Date(10, Month.October, 2033));
+         expectedHol.Add(new Date(26, Month.December, 2033));
+         expectedHol.Add(new Date(20, Month.February, 2034));
+         expectedHol.Add(new Date(21, Month.February, 2034));
+         expectedHol.Add(new Date(1, Month.March, 2034));
+         expectedHol.Add(new Date(1, Month.May, 2034));
+         expectedHol.Add(new Date(5, Month.May, 2034));
+         expectedHol.Add(new Date(25, Month.May, 2034));
+         expectedHol.Add(new Date(6, Month.June, 2034));
+         expectedHol.Add(new Date(17, Month.July, 2034));
+         expectedHol.Add(new Date(15, Month.August, 2034));
+         expectedHol.Add(new Date(26, Month.September, 2034));
+         expectedHol.Add(new Date(27, Month.September, 2034));
+         expectedHol.Add(new Date(28, Month.September, 2034));
+         expectedHol.Add(new Date(3, Month.October, 2034));
+         expectedHol.Add(new Date(9, Month.October, 2034));
+         expectedHol.Add(new Date(25, Month.December, 2034));
+         expectedHol.Add(new Date(1, Month.January, 2035));
+         expectedHol.Add(new Date(7, Month.February, 2035));
+         expectedHol.Add(new Date(8, Month.February, 2035));
+         expectedHol.Add(new Date(9, Month.February, 2035));
+         expectedHol.Add(new Date(1, Month.March, 2035));
+         expectedHol.Add(new Date(1, Month.May, 2035));
+         expectedHol.Add(new Date(7, Month.May, 2035));
+         expectedHol.Add(new Date(15, Month.May, 2035));
+         expectedHol.Add(new Date(6, Month.June, 2035));
+         expectedHol.Add(new Date(17, Month.July, 2035));
+         expectedHol.Add(new Date(15, Month.August, 2035));
+         expectedHol.Add(new Date(17, Month.September, 2035));
+         expectedHol.Add(new Date(18, Month.September, 2035));
+         expectedHol.Add(new Date(3, Month.October, 2035));
+         expectedHol.Add(new Date(9, Month.October, 2035));
+         expectedHol.Add(new Date(25, Month.December, 2035));
+         expectedHol.Add(new Date(1, Month.January, 2036));
+         expectedHol.Add(new Date(28, Month.January, 2036));
+         expectedHol.Add(new Date(29, Month.January, 2036));
+         expectedHol.Add(new Date(30, Month.January, 2036));
+         expectedHol.Add(new Date(3, Month.March, 2036));
+         expectedHol.Add(new Date(1, Month.May, 2036));
+         expectedHol.Add(new Date(5, Month.May, 2036));
+         expectedHol.Add(new Date(6, Month.May, 2036));
+         expectedHol.Add(new Date(6, Month.June, 2036));
+         expectedHol.Add(new Date(17, Month.July, 2036));
+         expectedHol.Add(new Date(15, Month.August, 2036));
+         expectedHol.Add(new Date(3, Month.October, 2036));
+         expectedHol.Add(new Date(6, Month.October, 2036));
+         expectedHol.Add(new Date(7, Month.October, 2036));
+         expectedHol.Add(new Date(9, Month.October, 2036));
+         expectedHol.Add(new Date(25, Month.December, 2036));
+         expectedHol.Add(new Date(1, Month.January, 2037));
+         expectedHol.Add(new Date(16, Month.February, 2037));
+         expectedHol.Add(new Date(17, Month.February, 2037));
+         expectedHol.Add(new Date(2, Month.March, 2037));
+         expectedHol.Add(new Date(1, Month.May, 2037));
+         expectedHol.Add(new Date(5, Month.May, 2037));
+         expectedHol.Add(new Date(22, Month.May, 2037));
+         expectedHol.Add(new Date(17, Month.July, 2037));
+         expectedHol.Add(new Date(17, Month.August, 2037));
+         expectedHol.Add(new Date(23, Month.September, 2037));
+         expectedHol.Add(new Date(24, Month.September, 2037));
+         expectedHol.Add(new Date(25, Month.September, 2037));
+         expectedHol.Add(new Date(5, Month.October, 2037));
+         expectedHol.Add(new Date(9, Month.October, 2037));
+         expectedHol.Add(new Date(25, Month.December, 2037));
+         expectedHol.Add(new Date(1, Month.January, 2038));
+         expectedHol.Add(new Date(3, Month.February, 2038));
+         expectedHol.Add(new Date(4, Month.February, 2038));
+         expectedHol.Add(new Date(5, Month.February, 2038));
+         expectedHol.Add(new Date(1, Month.March, 2038));
+         expectedHol.Add(new Date(3, Month.May, 2038));
+         expectedHol.Add(new Date(5, Month.May, 2038));
+         expectedHol.Add(new Date(11, Month.May, 2038));
+         expectedHol.Add(new Date(19, Month.July, 2038));
+         expectedHol.Add(new Date(16, Month.August, 2038));
+         expectedHol.Add(new Date(13, Month.September, 2038));
+         expectedHol.Add(new Date(14, Month.September, 2038));
+         expectedHol.Add(new Date(15, Month.September, 2038));
+         expectedHol.Add(new Date(4, Month.October, 2038));
+         expectedHol.Add(new Date(11, Month.October, 2038));
+         expectedHol.Add(new Date(27, Month.December, 2038));
+         expectedHol.Add(new Date(24, Month.January, 2039));
+         expectedHol.Add(new Date(25, Month.January, 2039));
+         expectedHol.Add(new Date(26, Month.January, 2039));
+         expectedHol.Add(new Date(1, Month.March, 2039));
+         expectedHol.Add(new Date(2, Month.May, 2039));
+         expectedHol.Add(new Date(3, Month.May, 2039));
+         expectedHol.Add(new Date(5, Month.May, 2039));
+         expectedHol.Add(new Date(6, Month.June, 2039));
+         expectedHol.Add(new Date(18, Month.July, 2039));
+         expectedHol.Add(new Date(15, Month.August, 2039));
+         expectedHol.Add(new Date(3, Month.October, 2039));
+         expectedHol.Add(new Date(4, Month.October, 2039));
+         expectedHol.Add(new Date(5, Month.October, 2039));
+         expectedHol.Add(new Date(10, Month.October, 2039));
+         expectedHol.Add(new Date(26, Month.December, 2039));
+         expectedHol.Add(new Date(13, Month.February, 2040));
+         expectedHol.Add(new Date(14, Month.February, 2040));
+         expectedHol.Add(new Date(1, Month.March, 2040));
+         expectedHol.Add(new Date(1, Month.May, 2040));
+         expectedHol.Add(new Date(7, Month.May, 2040));
+         expectedHol.Add(new Date(18, Month.May, 2040));
+         expectedHol.Add(new Date(6, Month.June, 2040));
+         expectedHol.Add(new Date(17, Month.July, 2040));
+         expectedHol.Add(new Date(15, Month.August, 2040));
+         expectedHol.Add(new Date(20, Month.September, 2040));
+         expectedHol.Add(new Date(21, Month.September, 2040));
+         expectedHol.Add(new Date(3, Month.October, 2040));
+         expectedHol.Add(new Date(9, Month.October, 2040));
+         expectedHol.Add(new Date(25, Month.December, 2040));
+         expectedHol.Add(new Date(1, Month.January, 2041));
+         expectedHol.Add(new Date(31, Month.January, 2041));
+         expectedHol.Add(new Date(1, Month.February, 2041));
+         expectedHol.Add(new Date(1, Month.March, 2041));
+         expectedHol.Add(new Date(1, Month.May, 2041));
+         expectedHol.Add(new Date(6, Month.May, 2041));
+         expectedHol.Add(new Date(7, Month.May, 2041));
+         expectedHol.Add(new Date(6, Month.June, 2041));
+         expectedHol.Add(new Date(17, Month.July, 2041));
+         expectedHol.Add(new Date(15, Month.August, 2041));
+         expectedHol.Add(new Date(9, Month.September, 2041));
+         expectedHol.Add(new Date(10, Month.September, 2041));
+         expectedHol.Add(new Date(11, Month.September, 2041));
+         expectedHol.Add(new Date(3, Month.October, 2041));
+         expectedHol.Add(new Date(9, Month.October, 2041));
+         expectedHol.Add(new Date(25, Month.December, 2041));
+         expectedHol.Add(new Date(1, Month.January, 2042));
+         expectedHol.Add(new Date(21, Month.January, 2042));
+         expectedHol.Add(new Date(22, Month.January, 2042));
+         expectedHol.Add(new Date(23, Month.January, 2042));
+         expectedHol.Add(new Date(3, Month.March, 2042));
+         expectedHol.Add(new Date(1, Month.May, 2042));
+         expectedHol.Add(new Date(5, Month.May, 2042));
+         expectedHol.Add(new Date(26, Month.May, 2042));
+         expectedHol.Add(new Date(6, Month.June, 2042));
+         expectedHol.Add(new Date(17, Month.July, 2042));
+         expectedHol.Add(new Date(15, Month.August, 2042));
+         expectedHol.Add(new Date(29, Month.September, 2042));
+         expectedHol.Add(new Date(30, Month.September, 2042));
+         expectedHol.Add(new Date(3, Month.October, 2042));
+         expectedHol.Add(new Date(9, Month.October, 2042));
+         expectedHol.Add(new Date(25, Month.December, 2042));
+         expectedHol.Add(new Date(1, Month.January, 2043));
+         expectedHol.Add(new Date(9, Month.February, 2043));
+         expectedHol.Add(new Date(10, Month.February, 2043));
+         expectedHol.Add(new Date(11, Month.February, 2043));
+         expectedHol.Add(new Date(2, Month.March, 2043));
+         expectedHol.Add(new Date(1, Month.May, 2043));
+         expectedHol.Add(new Date(5, Month.May, 2043));
+         expectedHol.Add(new Date(18, Month.May, 2043));
+         expectedHol.Add(new Date(17, Month.July, 2043));
+         expectedHol.Add(new Date(17, Month.August, 2043));
+         expectedHol.Add(new Date(16, Month.September, 2043));
+         expectedHol.Add(new Date(17, Month.September, 2043));
+         expectedHol.Add(new Date(18, Month.September, 2043));
+         expectedHol.Add(new Date(5, Month.October, 2043));
+         expectedHol.Add(new Date(9, Month.October, 2043));
+         expectedHol.Add(new Date(25, Month.December, 2043));
+         expectedHol.Add(new Date(1, Month.January, 2044));
+         expectedHol.Add(new Date(29, Month.January, 2044));
+         expectedHol.Add(new Date(1, Month.February, 2044));
+         expectedHol.Add(new Date(1, Month.March, 2044));
+         expectedHol.Add(new Date(2, Month.May, 2044));
+         expectedHol.Add(new Date(5, Month.May, 2044));
+         expectedHol.Add(new Date(6, Month.May, 2044));
+         expectedHol.Add(new Date(6, Month.June, 2044));
+         expectedHol.Add(new Date(18, Month.July, 2044));
+         expectedHol.Add(new Date(15, Month.August, 2044));
+         expectedHol.Add(new Date(3, Month.October, 2044));
+         expectedHol.Add(new Date(4, Month.October, 2044));
+         expectedHol.Add(new Date(5, Month.October, 2044));
+         expectedHol.Add(new Date(6, Month.October, 2044));
+         expectedHol.Add(new Date(10, Month.October, 2044));
+         expectedHol.Add(new Date(26, Month.December, 2044));
+         expectedHol.Add(new Date(16, Month.February, 2045));
+         expectedHol.Add(new Date(17, Month.February, 2045));
+         expectedHol.Add(new Date(1, Month.March, 2045));
+         expectedHol.Add(new Date(1, Month.May, 2045));
+         expectedHol.Add(new Date(5, Month.May, 2045));
+         expectedHol.Add(new Date(24, Month.May, 2045));
+         expectedHol.Add(new Date(6, Month.June, 2045));
+         expectedHol.Add(new Date(17, Month.July, 2045));
+         expectedHol.Add(new Date(15, Month.August, 2045));
+         expectedHol.Add(new Date(25, Month.September, 2045));
+         expectedHol.Add(new Date(26, Month.September, 2045));
+         expectedHol.Add(new Date(27, Month.September, 2045));
+         expectedHol.Add(new Date(3, Month.October, 2045));
+         expectedHol.Add(new Date(9, Month.October, 2045));
+         expectedHol.Add(new Date(25, Month.December, 2045));
+         expectedHol.Add(new Date(1, Month.January, 2046));
+         expectedHol.Add(new Date(5, Month.February, 2046));
+         expectedHol.Add(new Date(6, Month.February, 2046));
+         expectedHol.Add(new Date(7, Month.February, 2046));
+         expectedHol.Add(new Date(1, Month.March, 2046));
+         expectedHol.Add(new Date(1, Month.May, 2046));
+         expectedHol.Add(new Date(7, Month.May, 2046));
+         expectedHol.Add(new Date(14, Month.May, 2046));
+         expectedHol.Add(new Date(6, Month.June, 2046));
+         expectedHol.Add(new Date(17, Month.July, 2046));
+         expectedHol.Add(new Date(15, Month.August, 2046));
+         expectedHol.Add(new Date(14, Month.September, 2046));
+         expectedHol.Add(new Date(17, Month.September, 2046));
+         expectedHol.Add(new Date(3, Month.October, 2046));
+         expectedHol.Add(new Date(9, Month.October, 2046));
+         expectedHol.Add(new Date(25, Month.December, 2046));
+         expectedHol.Add(new Date(1, Month.January, 2047));
+         expectedHol.Add(new Date(25, Month.January, 2047));
+         expectedHol.Add(new Date(28, Month.January, 2047));
+         expectedHol.Add(new Date(1, Month.March, 2047));
+         expectedHol.Add(new Date(1, Month.May, 2047));
+         expectedHol.Add(new Date(2, Month.May, 2047));
+         expectedHol.Add(new Date(6, Month.May, 2047));
+         expectedHol.Add(new Date(6, Month.June, 2047));
+         expectedHol.Add(new Date(17, Month.July, 2047));
+         expectedHol.Add(new Date(15, Month.August, 2047));
+         expectedHol.Add(new Date(3, Month.October, 2047));
+         expectedHol.Add(new Date(4, Month.October, 2047));
+         expectedHol.Add(new Date(7, Month.October, 2047));
+         expectedHol.Add(new Date(9, Month.October, 2047));
+         expectedHol.Add(new Date(25, Month.December, 2047));
+         expectedHol.Add(new Date(1, Month.January, 2048));
+         expectedHol.Add(new Date(13, Month.February, 2048));
+         expectedHol.Add(new Date(14, Month.February, 2048));
+         expectedHol.Add(new Date(2, Month.March, 2048));
+         expectedHol.Add(new Date(1, Month.May, 2048));
+         expectedHol.Add(new Date(5, Month.May, 2048));
+         expectedHol.Add(new Date(20, Month.May, 2048));
+         expectedHol.Add(new Date(17, Month.July, 2048));
+         expectedHol.Add(new Date(17, Month.August, 2048));
+         expectedHol.Add(new Date(21, Month.September, 2048));
+         expectedHol.Add(new Date(22, Month.September, 2048));
+         expectedHol.Add(new Date(23, Month.September, 2048));
+         expectedHol.Add(new Date(5, Month.October, 2048));
+         expectedHol.Add(new Date(9, Month.October, 2048));
+         expectedHol.Add(new Date(25, Month.December, 2048));
+         expectedHol.Add(new Date(1, Month.January, 2049));
+         expectedHol.Add(new Date(1, Month.February, 2049));
+         expectedHol.Add(new Date(2, Month.February, 2049));
+         expectedHol.Add(new Date(3, Month.February, 2049));
+         expectedHol.Add(new Date(1, Month.March, 2049));
+         expectedHol.Add(new Date(3, Month.May, 2049));
+         expectedHol.Add(new Date(5, Month.May, 2049));
+         expectedHol.Add(new Date(10, Month.May, 2049));
+         expectedHol.Add(new Date(19, Month.July, 2049));
+         expectedHol.Add(new Date(16, Month.August, 2049));
+         expectedHol.Add(new Date(10, Month.September, 2049));
+         expectedHol.Add(new Date(13, Month.September, 2049));
+         expectedHol.Add(new Date(4, Month.October, 2049));
+         expectedHol.Add(new Date(11, Month.October, 2049));
+         expectedHol.Add(new Date(27, Month.December, 2049));
+         expectedHol.Add(new Date(24, Month.January, 2050));
+         expectedHol.Add(new Date(25, Month.January, 2050));
+         expectedHol.Add(new Date(1, Month.March, 2050));
+         expectedHol.Add(new Date(2, Month.May, 2050));
+         expectedHol.Add(new Date(5, Month.May, 2050));
+         expectedHol.Add(new Date(30, Month.May, 2050));
+         expectedHol.Add(new Date(6, Month.June, 2050));
+         expectedHol.Add(new Date(18, Month.July, 2050));
+         expectedHol.Add(new Date(15, Month.August, 2050));
+         expectedHol.Add(new Date(29, Month.September, 2050));
+         expectedHol.Add(new Date(30, Month.September, 2050));
+         expectedHol.Add(new Date(3, Month.October, 2050));
+         expectedHol.Add(new Date(10, Month.October, 2050));
+         expectedHol.Add(new Date(26, Month.December, 2050));
 
          Calendar c = new SouthKorea(SouthKorea.Market.Settlement);
-         List<Date> hol = c.holidayList(new Date(1, Month.January, 2004), new Date(31, Month.December, 2007));
+         List<Date> hol = c.holidayList(new Date(1, Month.January, 2004), new Date(31, Month.December, 2050));
          for (int i = 0; i < Math.Min(hol.Count, expectedHol.Count); i++)
          {
             if (hol[i] != expectedHol[i])
@@ -1078,41 +1684,24 @@ namespace TestSuite
          expectedHol.Add(new Date(23, Month.January, 2004));
          expectedHol.Add(new Date(1, Month.March, 2004));
          expectedHol.Add(new Date(5, Month.April, 2004));
-         expectedHol.Add(new Date(15, Month.April, 2004)); //election day
-         //    expectedHol.Add(new Date(1, Month.May,2004)); // Saturday
+         expectedHol.Add(new Date(15, Month.April, 2004)); // election day
          expectedHol.Add(new Date(5, Month.May, 2004));
          expectedHol.Add(new Date(26, Month.May, 2004));
-         //    expectedHol.Add(new Date(6, Month.June,2004)); // Sunday
-         //    expectedHol.Add(new Date(17, Month.July,2004)); // Saturday
-         //    expectedHol.Add(new Date(15, Month.August,2004)); // Sunday
          expectedHol.Add(new Date(27, Month.September, 2004));
          expectedHol.Add(new Date(28, Month.September, 2004));
          expectedHol.Add(new Date(29, Month.September, 2004));
-         //    expectedHol.Add(new Date(3, Month.October,2004)); // Sunday
-         //    expectedHol.Add(new Date(25,December,2004)); // Saturday
          expectedHol.Add(new Date(31, Month.December, 2004));
-
-         //    expectedHol.Add(new Date(1, Month.January,2005)); // Saturday
          expectedHol.Add(new Date(8, Month.February, 2005));
          expectedHol.Add(new Date(9, Month.February, 2005));
          expectedHol.Add(new Date(10, Month.February, 2005));
          expectedHol.Add(new Date(1, Month.March, 2005));
          expectedHol.Add(new Date(5, Month.April, 2005));
          expectedHol.Add(new Date(5, Month.May, 2005));
-         //    expectedHol.Add(new Date(15, Month.May,2005)); // Sunday
          expectedHol.Add(new Date(6, Month.June, 2005));
-         //    expectedHol.Add(new Date(17, Month.July,2005)); // Sunday
          expectedHol.Add(new Date(15, Month.August, 2005));
-         //    expectedHol.Add(new Date(17, Month.September,2005)); // Saturday
-         //    expectedHol.Add(new Date(18, Month.September,2005)); // Sunday
          expectedHol.Add(new Date(19, Month.September, 2005));
          expectedHol.Add(new Date(3, Month.October, 2005));
-         //    expectedHol.Add(new Date(25,December,2005)); // Sunday
          expectedHol.Add(new Date(30, Month.December, 2005));
-
-         //    expectedHol.Add(new Date(1, Month.January,2006)); // Sunday
-         //    expectedHol.Add(new Date(28, Month.January,2006)); // Saturday
-         //    expectedHol.Add(new Date(29, Month.January,2006)); // Sunday
          expectedHol.Add(new Date(30, Month.January, 2006));
          expectedHol.Add(new Date(1, Month.March, 2006));
          expectedHol.Add(new Date(1, Month.May, 2006));
@@ -1124,17 +1713,12 @@ namespace TestSuite
          expectedHol.Add(new Date(3, Month.October, 2006));
          expectedHol.Add(new Date(5, Month.October, 2006));
          expectedHol.Add(new Date(6, Month.October, 2006));
-         //    expectedHol.Add(new Date(7, Month.October,2006)); // Saturday
          expectedHol.Add(new Date(25, Month.December, 2006));
          expectedHol.Add(new Date(29, Month.December, 2006));
-
          expectedHol.Add(new Date(1, Month.January, 2007));
-         //    expectedHol.Add(new Date(17, Month.February,2007)); // Saturday
-         //    expectedHol.Add(new Date(18, Month.February,2007)); // Sunday
          expectedHol.Add(new Date(19, Month.February, 2007));
          expectedHol.Add(new Date(1, Month.March, 2007));
          expectedHol.Add(new Date(1, Month.May, 2007));
-         //    expectedHol.Add(new Date(5, Month.May,2007)); // Saturday
          expectedHol.Add(new Date(24, Month.May, 2007));
          expectedHol.Add(new Date(6, Month.June, 2007));
          expectedHol.Add(new Date(17, Month.July, 2007));
@@ -1146,9 +1730,680 @@ namespace TestSuite
          expectedHol.Add(new Date(19, Month.December, 2007)); // election
          expectedHol.Add(new Date(25, Month.December, 2007));
          expectedHol.Add(new Date(31, Month.December, 2007));
+         expectedHol.Add(new Date(1, Month.January, 2008));
+         expectedHol.Add(new Date(6, Month.February, 2008));
+         expectedHol.Add(new Date(7, Month.February, 2008));
+         expectedHol.Add(new Date(8, Month.February, 2008));
+         expectedHol.Add(new Date(9, Month.April, 2008));
+         expectedHol.Add(new Date(1, Month.May, 2008));
+         expectedHol.Add(new Date(5, Month.May, 2008));
+         expectedHol.Add(new Date(12, Month.May, 2008));
+         expectedHol.Add(new Date(6, Month.June, 2008));
+         expectedHol.Add(new Date(15, Month.August, 2008));
+         expectedHol.Add(new Date(15, Month.September, 2008));
+         expectedHol.Add(new Date(3, Month.October, 2008));
+         expectedHol.Add(new Date(25, Month.December, 2008));
+         expectedHol.Add(new Date(31, Month.December, 2008));
+         expectedHol.Add(new Date(1, Month.January, 2009));
+         expectedHol.Add(new Date(26, Month.January, 2009));
+         expectedHol.Add(new Date(27, Month.January, 2009));
+         expectedHol.Add(new Date(1, Month.May, 2009));
+         expectedHol.Add(new Date(5, Month.May, 2009));
+         expectedHol.Add(new Date(2, Month.October, 2009));
+         expectedHol.Add(new Date(25, Month.December, 2009));
+         expectedHol.Add(new Date(31, Month.December, 2009));
+         expectedHol.Add(new Date(1, Month.January, 2010));
+         expectedHol.Add(new Date(15, Month.February, 2010));
+         expectedHol.Add(new Date(1, Month.March, 2010));
+         expectedHol.Add(new Date(5, Month.May, 2010));
+         expectedHol.Add(new Date(21, Month.May, 2010));
+         expectedHol.Add(new Date(2, Month.June, 2010));
+         expectedHol.Add(new Date(21, Month.September, 2010));
+         expectedHol.Add(new Date(22, Month.September, 2010));
+         expectedHol.Add(new Date(23, Month.September, 2010));
+         expectedHol.Add(new Date(31, Month.December, 2010));
+         expectedHol.Add(new Date(2, Month.February, 2011));
+         expectedHol.Add(new Date(3, Month.February, 2011));
+         expectedHol.Add(new Date(4, Month.February, 2011));
+         expectedHol.Add(new Date(1, Month.March, 2011));
+         expectedHol.Add(new Date(5, Month.May, 2011));
+         expectedHol.Add(new Date(10, Month.May, 2011));
+         expectedHol.Add(new Date(6, Month.June, 2011));
+         expectedHol.Add(new Date(15, Month.August, 2011));
+         expectedHol.Add(new Date(12, Month.September, 2011));
+         expectedHol.Add(new Date(13, Month.September, 2011));
+         expectedHol.Add(new Date(3, Month.October, 2011));
+         expectedHol.Add(new Date(30, Month.December, 2011));
+         expectedHol.Add(new Date(23, Month.January, 2012));
+         expectedHol.Add(new Date(24, Month.January, 2012));
+         expectedHol.Add(new Date(1, Month.March, 2012));
+         expectedHol.Add(new Date(11, Month.April, 2012));
+         expectedHol.Add(new Date(1, Month.May, 2012));
+         expectedHol.Add(new Date(28, Month.May, 2012));
+         expectedHol.Add(new Date(6, Month.June, 2012));
+         expectedHol.Add(new Date(15, Month.August, 2012));
+         expectedHol.Add(new Date(1, Month.October, 2012));
+         expectedHol.Add(new Date(3, Month.October, 2012));
+         expectedHol.Add(new Date(19, Month.December, 2012));
+         expectedHol.Add(new Date(25, Month.December, 2012));
+         expectedHol.Add(new Date(31, Month.December, 2012));
+         expectedHol.Add(new Date(1, Month.January, 2013));
+         expectedHol.Add(new Date(11, Month.February, 2013));
+         expectedHol.Add(new Date(1, Month.March, 2013));
+         expectedHol.Add(new Date(1, Month.May, 2013));
+         expectedHol.Add(new Date(17, Month.May, 2013));
+         expectedHol.Add(new Date(6, Month.June, 2013));
+         expectedHol.Add(new Date(15, Month.August, 2013));
+         expectedHol.Add(new Date(18, Month.September, 2013));
+         expectedHol.Add(new Date(19, Month.September, 2013));
+         expectedHol.Add(new Date(20, Month.September, 2013));
+         expectedHol.Add(new Date(3, Month.October, 2013));
+         expectedHol.Add(new Date(9, Month.October, 2013));
+         expectedHol.Add(new Date(25, Month.December, 2013));
+         expectedHol.Add(new Date(31, Month.December, 2013));
+         expectedHol.Add(new Date(1, Month.January, 2014));
+         expectedHol.Add(new Date(30, Month.January, 2014));
+         expectedHol.Add(new Date(31, Month.January, 2014));
+         expectedHol.Add(new Date(1, Month.May, 2014));
+         expectedHol.Add(new Date(5, Month.May, 2014));
+         expectedHol.Add(new Date(6, Month.May, 2014));
+         expectedHol.Add(new Date(4, Month.June, 2014));
+         expectedHol.Add(new Date(6, Month.June, 2014));
+         expectedHol.Add(new Date(15, Month.August, 2014));
+         expectedHol.Add(new Date(8, Month.September, 2014));
+         expectedHol.Add(new Date(9, Month.September, 2014));
+         expectedHol.Add(new Date(10, Month.September, 2014));
+         expectedHol.Add(new Date(3, Month.October, 2014));
+         expectedHol.Add(new Date(9, Month.October, 2014));
+         expectedHol.Add(new Date(25, Month.December, 2014));
+         expectedHol.Add(new Date(31, Month.December, 2014));
+         expectedHol.Add(new Date(1, Month.January, 2015));
+         expectedHol.Add(new Date(18, Month.February, 2015));
+         expectedHol.Add(new Date(19, Month.February, 2015));
+         expectedHol.Add(new Date(20, Month.February, 2015));
+         expectedHol.Add(new Date(1, Month.May, 2015));
+         expectedHol.Add(new Date(5, Month.May, 2015));
+         expectedHol.Add(new Date(25, Month.May, 2015));
+         expectedHol.Add(new Date(14, Month.August, 2015));
+         expectedHol.Add(new Date(28, Month.September, 2015));
+         expectedHol.Add(new Date(29, Month.September, 2015));
+         expectedHol.Add(new Date(9, Month.October, 2015));
+         expectedHol.Add(new Date(25, Month.December, 2015));
+         expectedHol.Add(new Date(31, Month.December, 2015));
+         expectedHol.Add(new Date(1, Month.January, 2016));
+         expectedHol.Add(new Date(8, Month.February, 2016));
+         expectedHol.Add(new Date(9, Month.February, 2016));
+         expectedHol.Add(new Date(10, Month.February, 2016));
+         expectedHol.Add(new Date(1, Month.March, 2016));
+         expectedHol.Add(new Date(13, Month.April, 2016));
+         expectedHol.Add(new Date(5, Month.May, 2016));
+         expectedHol.Add(new Date(6, Month.May, 2016));
+         expectedHol.Add(new Date(6, Month.June, 2016));
+         expectedHol.Add(new Date(15, Month.August, 2016));
+         expectedHol.Add(new Date(14, Month.September, 2016));
+         expectedHol.Add(new Date(15, Month.September, 2016));
+         expectedHol.Add(new Date(16, Month.September, 2016));
+         expectedHol.Add(new Date(3, Month.October, 2016));
+         expectedHol.Add(new Date(30, Month.December, 2016));
+         expectedHol.Add(new Date(27, Month.January, 2017));
+         expectedHol.Add(new Date(30, Month.January, 2017));
+         expectedHol.Add(new Date(1, Month.March, 2017));
+         expectedHol.Add(new Date(1, Month.May, 2017));
+         expectedHol.Add(new Date(3, Month.May, 2017));
+         expectedHol.Add(new Date(5, Month.May, 2017));
+         expectedHol.Add(new Date(9, Month.May, 2017));
+         expectedHol.Add(new Date(6, Month.June, 2017));
+         expectedHol.Add(new Date(15, Month.August, 2017));
+         expectedHol.Add(new Date(2, Month.October, 2017));
+         expectedHol.Add(new Date(3, Month.October, 2017));
+         expectedHol.Add(new Date(4, Month.October, 2017));
+         expectedHol.Add(new Date(5, Month.October, 2017));
+         expectedHol.Add(new Date(6, Month.October, 2017));
+         expectedHol.Add(new Date(9, Month.October, 2017));
+         expectedHol.Add(new Date(25, Month.December, 2017));
+         expectedHol.Add(new Date(29, Month.December, 2017));
+         expectedHol.Add(new Date(1, Month.January, 2018));
+         expectedHol.Add(new Date(15, Month.February, 2018));
+         expectedHol.Add(new Date(16, Month.February, 2018));
+         expectedHol.Add(new Date(1, Month.March, 2018));
+         expectedHol.Add(new Date(1, Month.May, 2018));
+         expectedHol.Add(new Date(7, Month.May, 2018));
+         expectedHol.Add(new Date(22, Month.May, 2018));
+         expectedHol.Add(new Date(6, Month.June, 2018));
+         expectedHol.Add(new Date(13, Month.June, 2018));
+         expectedHol.Add(new Date(15, Month.August, 2018));
+         expectedHol.Add(new Date(24, Month.September, 2018));
+         expectedHol.Add(new Date(25, Month.September, 2018));
+         expectedHol.Add(new Date(26, Month.September, 2018));
+         expectedHol.Add(new Date(3, Month.October, 2018));
+         expectedHol.Add(new Date(9, Month.October, 2018));
+         expectedHol.Add(new Date(25, Month.December, 2018));
+         expectedHol.Add(new Date(31, Month.December, 2018));
+         expectedHol.Add(new Date(1, Month.January, 2019));
+         expectedHol.Add(new Date(4, Month.February, 2019));
+         expectedHol.Add(new Date(5, Month.February, 2019));
+         expectedHol.Add(new Date(6, Month.February, 2019));
+         expectedHol.Add(new Date(1, Month.March, 2019));
+         expectedHol.Add(new Date(1, Month.May, 2019));
+         expectedHol.Add(new Date(6, Month.May, 2019));
+         expectedHol.Add(new Date(6, Month.June, 2019));
+         expectedHol.Add(new Date(15, Month.August, 2019));
+         expectedHol.Add(new Date(12, Month.September, 2019));
+         expectedHol.Add(new Date(13, Month.September, 2019));
+         expectedHol.Add(new Date(3, Month.October, 2019));
+         expectedHol.Add(new Date(9, Month.October, 2019));
+         expectedHol.Add(new Date(25, Month.December, 2019));
+         expectedHol.Add(new Date(31, Month.December, 2019));
+         expectedHol.Add(new Date(1, Month.January, 2020));
+         expectedHol.Add(new Date(24, Month.January, 2020));
+         expectedHol.Add(new Date(27, Month.January, 2020));
+         expectedHol.Add(new Date(15, Month.April, 2020));
+         expectedHol.Add(new Date(30, Month.April, 2020));
+         expectedHol.Add(new Date(1, Month.May, 2020));
+         expectedHol.Add(new Date(5, Month.May, 2020));
+         expectedHol.Add(new Date(17, Month.August, 2020));
+         expectedHol.Add(new Date(30, Month.September, 2020));
+         expectedHol.Add(new Date(1, Month.October, 2020));
+         expectedHol.Add(new Date(2, Month.October, 2020));
+         expectedHol.Add(new Date(9, Month.October, 2020));
+         expectedHol.Add(new Date(25, Month.December, 2020));
+         expectedHol.Add(new Date(31, Month.December, 2020));
+         expectedHol.Add(new Date(1, Month.January, 2021));
+         expectedHol.Add(new Date(11, Month.February, 2021));
+         expectedHol.Add(new Date(12, Month.February, 2021));
+         expectedHol.Add(new Date(1, Month.March, 2021));
+         expectedHol.Add(new Date(5, Month.May, 2021));
+         expectedHol.Add(new Date(19, Month.May, 2021));
+         expectedHol.Add(new Date(16, Month.August, 2021));
+         expectedHol.Add(new Date(20, Month.September, 2021));
+         expectedHol.Add(new Date(21, Month.September, 2021));
+         expectedHol.Add(new Date(22, Month.September, 2021));
+         expectedHol.Add(new Date(4, Month.October, 2021));
+         expectedHol.Add(new Date(11, Month.October, 2021));
+         expectedHol.Add(new Date(31, Month.December, 2021));
+         expectedHol.Add(new Date(31, Month.January, 2022));
+         expectedHol.Add(new Date(1, Month.February, 2022));
+         expectedHol.Add(new Date(2, Month.February, 2022));
+         expectedHol.Add(new Date(1, Month.March, 2022));
+         expectedHol.Add(new Date(9, Month.March, 2022));
+         expectedHol.Add(new Date(5, Month.May, 2022));
+         expectedHol.Add(new Date(1, Month.June, 2022));
+         expectedHol.Add(new Date(6, Month.June, 2022));
+         expectedHol.Add(new Date(15, Month.August, 2022));
+         expectedHol.Add(new Date(9, Month.September, 2022));
+         expectedHol.Add(new Date(12, Month.September, 2022));
+         expectedHol.Add(new Date(3, Month.October, 2022));
+         expectedHol.Add(new Date(10, Month.October, 2022));
+         expectedHol.Add(new Date(30, Month.December, 2022));
+         expectedHol.Add(new Date(23, Month.January, 2023));
+         expectedHol.Add(new Date(24, Month.January, 2023));
+         expectedHol.Add(new Date(1, Month.March, 2023));
+         expectedHol.Add(new Date(1, Month.May, 2023));
+         expectedHol.Add(new Date(5, Month.May, 2023));
+         expectedHol.Add(new Date(29, Month.May, 2023));
+         expectedHol.Add(new Date(6, Month.June, 2023));
+         expectedHol.Add(new Date(15, Month.August, 2023));
+         expectedHol.Add(new Date(28, Month.September, 2023));
+         expectedHol.Add(new Date(29, Month.September, 2023));
+         expectedHol.Add(new Date(2, Month.October, 2023));
+         expectedHol.Add(new Date(3, Month.October, 2023));
+         expectedHol.Add(new Date(9, Month.October, 2023));
+         expectedHol.Add(new Date(25, Month.December, 2023));
+         expectedHol.Add(new Date(29, Month.December, 2023));
+         expectedHol.Add(new Date(1, Month.January, 2024));
+         expectedHol.Add(new Date(9, Month.February, 2024));
+         expectedHol.Add(new Date(12, Month.February, 2024));
+         expectedHol.Add(new Date(1, Month.March, 2024));
+         expectedHol.Add(new Date(10, Month.April, 2024));
+         expectedHol.Add(new Date(1, Month.May, 2024));
+         expectedHol.Add(new Date(6, Month.May, 2024));
+         expectedHol.Add(new Date(15, Month.May, 2024));
+         expectedHol.Add(new Date(6, Month.June, 2024));
+         expectedHol.Add(new Date(15, Month.August, 2024));
+         expectedHol.Add(new Date(16, Month.September, 2024));
+         expectedHol.Add(new Date(17, Month.September, 2024));
+         expectedHol.Add(new Date(18, Month.September, 2024));
+         expectedHol.Add(new Date(1, Month.October, 2024));
+         expectedHol.Add(new Date(3, Month.October, 2024));
+         expectedHol.Add(new Date(9, Month.October, 2024));
+         expectedHol.Add(new Date(25, Month.December, 2024));
+         expectedHol.Add(new Date(31, Month.December, 2024));
+         expectedHol.Add(new Date(1, Month.January, 2025));
+         expectedHol.Add(new Date(27, Month.January, 2025));
+         expectedHol.Add(new Date(28, Month.January, 2025));
+         expectedHol.Add(new Date(29, Month.January, 2025));
+         expectedHol.Add(new Date(30, Month.January, 2025));
+         expectedHol.Add(new Date(3, Month.March, 2025));
+         expectedHol.Add(new Date(1, Month.May, 2025));
+         expectedHol.Add(new Date(5, Month.May, 2025));
+         expectedHol.Add(new Date(6, Month.May, 2025));
+         expectedHol.Add(new Date(3, Month.June, 2025));
+         expectedHol.Add(new Date(6, Month.June, 2025));
+         expectedHol.Add(new Date(15, Month.August, 2025));
+         expectedHol.Add(new Date(3, Month.October, 2025));
+         expectedHol.Add(new Date(6, Month.October, 2025));
+         expectedHol.Add(new Date(7, Month.October, 2025));
+         expectedHol.Add(new Date(8, Month.October, 2025));
+         expectedHol.Add(new Date(9, Month.October, 2025));
+         expectedHol.Add(new Date(25, Month.December, 2025));
+         expectedHol.Add(new Date(31, Month.December, 2025));
+         expectedHol.Add(new Date(1, Month.January, 2026));
+         expectedHol.Add(new Date(16, Month.February, 2026));
+         expectedHol.Add(new Date(17, Month.February, 2026));
+         expectedHol.Add(new Date(18, Month.February, 2026));
+         expectedHol.Add(new Date(2, Month.March, 2026));
+         expectedHol.Add(new Date(1, Month.May, 2026));
+         expectedHol.Add(new Date(5, Month.May, 2026));
+         expectedHol.Add(new Date(25, Month.May, 2026));
+         expectedHol.Add(new Date(3, Month.June, 2026)); // local election
+         expectedHol.Add(new Date(17, Month.July, 2026)); // Constitution Day
+         expectedHol.Add(new Date(17, Month.August, 2026));
+         expectedHol.Add(new Date(24, Month.September, 2026));
+         expectedHol.Add(new Date(25, Month.September, 2026));
+         expectedHol.Add(new Date(5, Month.October, 2026));
+         expectedHol.Add(new Date(9, Month.October, 2026));
+         expectedHol.Add(new Date(25, Month.December, 2026));
+         expectedHol.Add(new Date(31, Month.December, 2026));
+         expectedHol.Add(new Date(1, Month.January, 2027));
+         expectedHol.Add(new Date(8, Month.February, 2027));
+         expectedHol.Add(new Date(9, Month.February, 2027));
+         expectedHol.Add(new Date(1, Month.March, 2027));
+         expectedHol.Add(new Date(3, Month.May, 2027)); // Labour Day substitute
+         expectedHol.Add(new Date(5, Month.May, 2027));
+         expectedHol.Add(new Date(13, Month.May, 2027));
+         expectedHol.Add(new Date(19, Month.July, 2027)); // Constitution Day substitute
+         expectedHol.Add(new Date(16, Month.August, 2027));
+         expectedHol.Add(new Date(14, Month.September, 2027));
+         expectedHol.Add(new Date(15, Month.September, 2027));
+         expectedHol.Add(new Date(16, Month.September, 2027));
+         expectedHol.Add(new Date(4, Month.October, 2027));
+         expectedHol.Add(new Date(11, Month.October, 2027));
+         expectedHol.Add(new Date(27, Month.December, 2027));
+         expectedHol.Add(new Date(31, Month.December, 2027));
+         expectedHol.Add(new Date(26, Month.January, 2028));
+         expectedHol.Add(new Date(27, Month.January, 2028));
+         expectedHol.Add(new Date(28, Month.January, 2028));
+         expectedHol.Add(new Date(1, Month.March, 2028));
+         expectedHol.Add(new Date(12, Month.April, 2028));
+         expectedHol.Add(new Date(1, Month.May, 2028));
+         expectedHol.Add(new Date(2, Month.May, 2028));
+         expectedHol.Add(new Date(5, Month.May, 2028));
+         expectedHol.Add(new Date(6, Month.June, 2028));
+         expectedHol.Add(new Date(17, Month.July, 2028));
+         expectedHol.Add(new Date(15, Month.August, 2028));
+         expectedHol.Add(new Date(2, Month.October, 2028));
+         expectedHol.Add(new Date(3, Month.October, 2028));
+         expectedHol.Add(new Date(4, Month.October, 2028));
+         expectedHol.Add(new Date(5, Month.October, 2028));
+         expectedHol.Add(new Date(9, Month.October, 2028));
+         expectedHol.Add(new Date(25, Month.December, 2028));
+         expectedHol.Add(new Date(29, Month.December, 2028));
+         expectedHol.Add(new Date(1, Month.January, 2029));
+         expectedHol.Add(new Date(12, Month.February, 2029));
+         expectedHol.Add(new Date(13, Month.February, 2029));
+         expectedHol.Add(new Date(14, Month.February, 2029));
+         expectedHol.Add(new Date(1, Month.March, 2029));
+         expectedHol.Add(new Date(1, Month.May, 2029));
+         expectedHol.Add(new Date(7, Month.May, 2029));
+         expectedHol.Add(new Date(21, Month.May, 2029));
+         expectedHol.Add(new Date(6, Month.June, 2029));
+         expectedHol.Add(new Date(17, Month.July, 2029));
+         expectedHol.Add(new Date(15, Month.August, 2029));
+         expectedHol.Add(new Date(21, Month.September, 2029));
+         expectedHol.Add(new Date(24, Month.September, 2029));
+         expectedHol.Add(new Date(3, Month.October, 2029));
+         expectedHol.Add(new Date(9, Month.October, 2029));
+         expectedHol.Add(new Date(25, Month.December, 2029));
+         expectedHol.Add(new Date(31, Month.December, 2029));
+         expectedHol.Add(new Date(1, Month.January, 2030));
+         expectedHol.Add(new Date(4, Month.February, 2030));
+         expectedHol.Add(new Date(5, Month.February, 2030));
+         expectedHol.Add(new Date(1, Month.March, 2030));
+         expectedHol.Add(new Date(1, Month.May, 2030));
+         expectedHol.Add(new Date(6, Month.May, 2030));
+         expectedHol.Add(new Date(9, Month.May, 2030));
+         expectedHol.Add(new Date(6, Month.June, 2030));
+         expectedHol.Add(new Date(17, Month.July, 2030));
+         expectedHol.Add(new Date(15, Month.August, 2030));
+         expectedHol.Add(new Date(11, Month.September, 2030));
+         expectedHol.Add(new Date(12, Month.September, 2030));
+         expectedHol.Add(new Date(13, Month.September, 2030));
+         expectedHol.Add(new Date(3, Month.October, 2030));
+         expectedHol.Add(new Date(9, Month.October, 2030));
+         expectedHol.Add(new Date(25, Month.December, 2030));
+         expectedHol.Add(new Date(31, Month.December, 2030));
+         expectedHol.Add(new Date(1, Month.January, 2031));
+         expectedHol.Add(new Date(22, Month.January, 2031));
+         expectedHol.Add(new Date(23, Month.January, 2031));
+         expectedHol.Add(new Date(24, Month.January, 2031));
+         expectedHol.Add(new Date(3, Month.March, 2031));
+         expectedHol.Add(new Date(1, Month.May, 2031));
+         expectedHol.Add(new Date(5, Month.May, 2031));
+         expectedHol.Add(new Date(28, Month.May, 2031));
+         expectedHol.Add(new Date(6, Month.June, 2031));
+         expectedHol.Add(new Date(17, Month.July, 2031));
+         expectedHol.Add(new Date(15, Month.August, 2031));
+         expectedHol.Add(new Date(30, Month.September, 2031));
+         expectedHol.Add(new Date(1, Month.October, 2031));
+         expectedHol.Add(new Date(2, Month.October, 2031));
+         expectedHol.Add(new Date(3, Month.October, 2031));
+         expectedHol.Add(new Date(9, Month.October, 2031));
+         expectedHol.Add(new Date(25, Month.December, 2031));
+         expectedHol.Add(new Date(31, Month.December, 2031));
+         expectedHol.Add(new Date(1, Month.January, 2032));
+         expectedHol.Add(new Date(10, Month.February, 2032));
+         expectedHol.Add(new Date(11, Month.February, 2032));
+         expectedHol.Add(new Date(12, Month.February, 2032));
+         expectedHol.Add(new Date(1, Month.March, 2032));
+         expectedHol.Add(new Date(3, Month.May, 2032));
+         expectedHol.Add(new Date(5, Month.May, 2032));
+         expectedHol.Add(new Date(17, Month.May, 2032));
+         expectedHol.Add(new Date(19, Month.July, 2032));
+         expectedHol.Add(new Date(16, Month.August, 2032));
+         expectedHol.Add(new Date(20, Month.September, 2032));
+         expectedHol.Add(new Date(21, Month.September, 2032));
+         expectedHol.Add(new Date(4, Month.October, 2032));
+         expectedHol.Add(new Date(11, Month.October, 2032));
+         expectedHol.Add(new Date(27, Month.December, 2032));
+         expectedHol.Add(new Date(31, Month.December, 2032));
+         expectedHol.Add(new Date(31, Month.January, 2033));
+         expectedHol.Add(new Date(1, Month.February, 2033));
+         expectedHol.Add(new Date(2, Month.February, 2033));
+         expectedHol.Add(new Date(1, Month.March, 2033));
+         expectedHol.Add(new Date(2, Month.May, 2033));
+         expectedHol.Add(new Date(5, Month.May, 2033));
+         expectedHol.Add(new Date(6, Month.May, 2033));
+         expectedHol.Add(new Date(6, Month.June, 2033));
+         expectedHol.Add(new Date(18, Month.July, 2033));
+         expectedHol.Add(new Date(15, Month.August, 2033));
+         expectedHol.Add(new Date(7, Month.September, 2033));
+         expectedHol.Add(new Date(8, Month.September, 2033));
+         expectedHol.Add(new Date(9, Month.September, 2033));
+         expectedHol.Add(new Date(3, Month.October, 2033));
+         expectedHol.Add(new Date(10, Month.October, 2033));
+         expectedHol.Add(new Date(26, Month.December, 2033));
+         expectedHol.Add(new Date(30, Month.December, 2033));
+         expectedHol.Add(new Date(20, Month.February, 2034));
+         expectedHol.Add(new Date(21, Month.February, 2034));
+         expectedHol.Add(new Date(1, Month.March, 2034));
+         expectedHol.Add(new Date(1, Month.May, 2034));
+         expectedHol.Add(new Date(5, Month.May, 2034));
+         expectedHol.Add(new Date(25, Month.May, 2034));
+         expectedHol.Add(new Date(6, Month.June, 2034));
+         expectedHol.Add(new Date(17, Month.July, 2034));
+         expectedHol.Add(new Date(15, Month.August, 2034));
+         expectedHol.Add(new Date(26, Month.September, 2034));
+         expectedHol.Add(new Date(27, Month.September, 2034));
+         expectedHol.Add(new Date(28, Month.September, 2034));
+         expectedHol.Add(new Date(3, Month.October, 2034));
+         expectedHol.Add(new Date(9, Month.October, 2034));
+         expectedHol.Add(new Date(25, Month.December, 2034));
+         expectedHol.Add(new Date(29, Month.December, 2034));
+         expectedHol.Add(new Date(1, Month.January, 2035));
+         expectedHol.Add(new Date(7, Month.February, 2035));
+         expectedHol.Add(new Date(8, Month.February, 2035));
+         expectedHol.Add(new Date(9, Month.February, 2035));
+         expectedHol.Add(new Date(1, Month.March, 2035));
+         expectedHol.Add(new Date(1, Month.May, 2035));
+         expectedHol.Add(new Date(7, Month.May, 2035));
+         expectedHol.Add(new Date(15, Month.May, 2035));
+         expectedHol.Add(new Date(6, Month.June, 2035));
+         expectedHol.Add(new Date(17, Month.July, 2035));
+         expectedHol.Add(new Date(15, Month.August, 2035));
+         expectedHol.Add(new Date(17, Month.September, 2035));
+         expectedHol.Add(new Date(18, Month.September, 2035));
+         expectedHol.Add(new Date(3, Month.October, 2035));
+         expectedHol.Add(new Date(9, Month.October, 2035));
+         expectedHol.Add(new Date(25, Month.December, 2035));
+         expectedHol.Add(new Date(31, Month.December, 2035));
+         expectedHol.Add(new Date(1, Month.January, 2036));
+         expectedHol.Add(new Date(28, Month.January, 2036));
+         expectedHol.Add(new Date(29, Month.January, 2036));
+         expectedHol.Add(new Date(30, Month.January, 2036));
+         expectedHol.Add(new Date(3, Month.March, 2036));
+         expectedHol.Add(new Date(1, Month.May, 2036));
+         expectedHol.Add(new Date(5, Month.May, 2036));
+         expectedHol.Add(new Date(6, Month.May, 2036));
+         expectedHol.Add(new Date(6, Month.June, 2036));
+         expectedHol.Add(new Date(17, Month.July, 2036));
+         expectedHol.Add(new Date(15, Month.August, 2036));
+         expectedHol.Add(new Date(3, Month.October, 2036));
+         expectedHol.Add(new Date(6, Month.October, 2036));
+         expectedHol.Add(new Date(7, Month.October, 2036));
+         expectedHol.Add(new Date(9, Month.October, 2036));
+         expectedHol.Add(new Date(25, Month.December, 2036));
+         expectedHol.Add(new Date(31, Month.December, 2036));
+         expectedHol.Add(new Date(1, Month.January, 2037));
+         expectedHol.Add(new Date(16, Month.February, 2037));
+         expectedHol.Add(new Date(17, Month.February, 2037));
+         expectedHol.Add(new Date(2, Month.March, 2037));
+         expectedHol.Add(new Date(1, Month.May, 2037));
+         expectedHol.Add(new Date(5, Month.May, 2037));
+         expectedHol.Add(new Date(22, Month.May, 2037));
+         expectedHol.Add(new Date(17, Month.July, 2037));
+         expectedHol.Add(new Date(17, Month.August, 2037));
+         expectedHol.Add(new Date(23, Month.September, 2037));
+         expectedHol.Add(new Date(24, Month.September, 2037));
+         expectedHol.Add(new Date(25, Month.September, 2037));
+         expectedHol.Add(new Date(5, Month.October, 2037));
+         expectedHol.Add(new Date(9, Month.October, 2037));
+         expectedHol.Add(new Date(25, Month.December, 2037));
+         expectedHol.Add(new Date(31, Month.December, 2037));
+         expectedHol.Add(new Date(1, Month.January, 2038));
+         expectedHol.Add(new Date(3, Month.February, 2038));
+         expectedHol.Add(new Date(4, Month.February, 2038));
+         expectedHol.Add(new Date(5, Month.February, 2038));
+         expectedHol.Add(new Date(1, Month.March, 2038));
+         expectedHol.Add(new Date(3, Month.May, 2038));
+         expectedHol.Add(new Date(5, Month.May, 2038));
+         expectedHol.Add(new Date(11, Month.May, 2038));
+         expectedHol.Add(new Date(19, Month.July, 2038));
+         expectedHol.Add(new Date(16, Month.August, 2038));
+         expectedHol.Add(new Date(13, Month.September, 2038));
+         expectedHol.Add(new Date(14, Month.September, 2038));
+         expectedHol.Add(new Date(15, Month.September, 2038));
+         expectedHol.Add(new Date(4, Month.October, 2038));
+         expectedHol.Add(new Date(11, Month.October, 2038));
+         expectedHol.Add(new Date(27, Month.December, 2038));
+         expectedHol.Add(new Date(31, Month.December, 2038));
+         expectedHol.Add(new Date(24, Month.January, 2039));
+         expectedHol.Add(new Date(25, Month.January, 2039));
+         expectedHol.Add(new Date(26, Month.January, 2039));
+         expectedHol.Add(new Date(1, Month.March, 2039));
+         expectedHol.Add(new Date(2, Month.May, 2039));
+         expectedHol.Add(new Date(3, Month.May, 2039));
+         expectedHol.Add(new Date(5, Month.May, 2039));
+         expectedHol.Add(new Date(6, Month.June, 2039));
+         expectedHol.Add(new Date(18, Month.July, 2039));
+         expectedHol.Add(new Date(15, Month.August, 2039));
+         expectedHol.Add(new Date(3, Month.October, 2039));
+         expectedHol.Add(new Date(4, Month.October, 2039));
+         expectedHol.Add(new Date(5, Month.October, 2039));
+         expectedHol.Add(new Date(10, Month.October, 2039));
+         expectedHol.Add(new Date(26, Month.December, 2039));
+         expectedHol.Add(new Date(30, Month.December, 2039));
+         expectedHol.Add(new Date(13, Month.February, 2040));
+         expectedHol.Add(new Date(14, Month.February, 2040));
+         expectedHol.Add(new Date(1, Month.March, 2040));
+         expectedHol.Add(new Date(1, Month.May, 2040));
+         expectedHol.Add(new Date(7, Month.May, 2040));
+         expectedHol.Add(new Date(18, Month.May, 2040));
+         expectedHol.Add(new Date(6, Month.June, 2040));
+         expectedHol.Add(new Date(17, Month.July, 2040));
+         expectedHol.Add(new Date(15, Month.August, 2040));
+         expectedHol.Add(new Date(20, Month.September, 2040));
+         expectedHol.Add(new Date(21, Month.September, 2040));
+         expectedHol.Add(new Date(3, Month.October, 2040));
+         expectedHol.Add(new Date(9, Month.October, 2040));
+         expectedHol.Add(new Date(25, Month.December, 2040));
+         expectedHol.Add(new Date(31, Month.December, 2040));
+         expectedHol.Add(new Date(1, Month.January, 2041));
+         expectedHol.Add(new Date(31, Month.January, 2041));
+         expectedHol.Add(new Date(1, Month.February, 2041));
+         expectedHol.Add(new Date(1, Month.March, 2041));
+         expectedHol.Add(new Date(1, Month.May, 2041));
+         expectedHol.Add(new Date(6, Month.May, 2041));
+         expectedHol.Add(new Date(7, Month.May, 2041));
+         expectedHol.Add(new Date(6, Month.June, 2041));
+         expectedHol.Add(new Date(17, Month.July, 2041));
+         expectedHol.Add(new Date(15, Month.August, 2041));
+         expectedHol.Add(new Date(9, Month.September, 2041));
+         expectedHol.Add(new Date(10, Month.September, 2041));
+         expectedHol.Add(new Date(11, Month.September, 2041));
+         expectedHol.Add(new Date(3, Month.October, 2041));
+         expectedHol.Add(new Date(9, Month.October, 2041));
+         expectedHol.Add(new Date(25, Month.December, 2041));
+         expectedHol.Add(new Date(31, Month.December, 2041));
+         expectedHol.Add(new Date(1, Month.January, 2042));
+         expectedHol.Add(new Date(21, Month.January, 2042));
+         expectedHol.Add(new Date(22, Month.January, 2042));
+         expectedHol.Add(new Date(23, Month.January, 2042));
+         expectedHol.Add(new Date(3, Month.March, 2042));
+         expectedHol.Add(new Date(1, Month.May, 2042));
+         expectedHol.Add(new Date(5, Month.May, 2042));
+         expectedHol.Add(new Date(26, Month.May, 2042));
+         expectedHol.Add(new Date(6, Month.June, 2042));
+         expectedHol.Add(new Date(17, Month.July, 2042));
+         expectedHol.Add(new Date(15, Month.August, 2042));
+         expectedHol.Add(new Date(29, Month.September, 2042));
+         expectedHol.Add(new Date(30, Month.September, 2042));
+         expectedHol.Add(new Date(3, Month.October, 2042));
+         expectedHol.Add(new Date(9, Month.October, 2042));
+         expectedHol.Add(new Date(25, Month.December, 2042));
+         expectedHol.Add(new Date(31, Month.December, 2042));
+         expectedHol.Add(new Date(1, Month.January, 2043));
+         expectedHol.Add(new Date(9, Month.February, 2043));
+         expectedHol.Add(new Date(10, Month.February, 2043));
+         expectedHol.Add(new Date(11, Month.February, 2043));
+         expectedHol.Add(new Date(2, Month.March, 2043));
+         expectedHol.Add(new Date(1, Month.May, 2043));
+         expectedHol.Add(new Date(5, Month.May, 2043));
+         expectedHol.Add(new Date(18, Month.May, 2043));
+         expectedHol.Add(new Date(17, Month.July, 2043));
+         expectedHol.Add(new Date(17, Month.August, 2043));
+         expectedHol.Add(new Date(16, Month.September, 2043));
+         expectedHol.Add(new Date(17, Month.September, 2043));
+         expectedHol.Add(new Date(18, Month.September, 2043));
+         expectedHol.Add(new Date(5, Month.October, 2043));
+         expectedHol.Add(new Date(9, Month.October, 2043));
+         expectedHol.Add(new Date(25, Month.December, 2043));
+         expectedHol.Add(new Date(31, Month.December, 2043));
+         expectedHol.Add(new Date(1, Month.January, 2044));
+         expectedHol.Add(new Date(29, Month.January, 2044));
+         expectedHol.Add(new Date(1, Month.February, 2044));
+         expectedHol.Add(new Date(1, Month.March, 2044));
+         expectedHol.Add(new Date(2, Month.May, 2044));
+         expectedHol.Add(new Date(5, Month.May, 2044));
+         expectedHol.Add(new Date(6, Month.May, 2044));
+         expectedHol.Add(new Date(6, Month.June, 2044));
+         expectedHol.Add(new Date(18, Month.July, 2044));
+         expectedHol.Add(new Date(15, Month.August, 2044));
+         expectedHol.Add(new Date(3, Month.October, 2044));
+         expectedHol.Add(new Date(4, Month.October, 2044));
+         expectedHol.Add(new Date(5, Month.October, 2044));
+         expectedHol.Add(new Date(6, Month.October, 2044));
+         expectedHol.Add(new Date(10, Month.October, 2044));
+         expectedHol.Add(new Date(26, Month.December, 2044));
+         expectedHol.Add(new Date(30, Month.December, 2044));
+         expectedHol.Add(new Date(16, Month.February, 2045));
+         expectedHol.Add(new Date(17, Month.February, 2045));
+         expectedHol.Add(new Date(1, Month.March, 2045));
+         expectedHol.Add(new Date(1, Month.May, 2045));
+         expectedHol.Add(new Date(5, Month.May, 2045));
+         expectedHol.Add(new Date(24, Month.May, 2045));
+         expectedHol.Add(new Date(6, Month.June, 2045));
+         expectedHol.Add(new Date(17, Month.July, 2045));
+         expectedHol.Add(new Date(15, Month.August, 2045));
+         expectedHol.Add(new Date(25, Month.September, 2045));
+         expectedHol.Add(new Date(26, Month.September, 2045));
+         expectedHol.Add(new Date(27, Month.September, 2045));
+         expectedHol.Add(new Date(3, Month.October, 2045));
+         expectedHol.Add(new Date(9, Month.October, 2045));
+         expectedHol.Add(new Date(25, Month.December, 2045));
+         expectedHol.Add(new Date(29, Month.December, 2045));
+         expectedHol.Add(new Date(1, Month.January, 2046));
+         expectedHol.Add(new Date(5, Month.February, 2046));
+         expectedHol.Add(new Date(6, Month.February, 2046));
+         expectedHol.Add(new Date(7, Month.February, 2046));
+         expectedHol.Add(new Date(1, Month.March, 2046));
+         expectedHol.Add(new Date(1, Month.May, 2046));
+         expectedHol.Add(new Date(7, Month.May, 2046));
+         expectedHol.Add(new Date(14, Month.May, 2046));
+         expectedHol.Add(new Date(6, Month.June, 2046));
+         expectedHol.Add(new Date(17, Month.July, 2046));
+         expectedHol.Add(new Date(15, Month.August, 2046));
+         expectedHol.Add(new Date(14, Month.September, 2046));
+         expectedHol.Add(new Date(17, Month.September, 2046));
+         expectedHol.Add(new Date(3, Month.October, 2046));
+         expectedHol.Add(new Date(9, Month.October, 2046));
+         expectedHol.Add(new Date(25, Month.December, 2046));
+         expectedHol.Add(new Date(31, Month.December, 2046));
+         expectedHol.Add(new Date(1, Month.January, 2047));
+         expectedHol.Add(new Date(25, Month.January, 2047));
+         expectedHol.Add(new Date(28, Month.January, 2047));
+         expectedHol.Add(new Date(1, Month.March, 2047));
+         expectedHol.Add(new Date(1, Month.May, 2047));
+         expectedHol.Add(new Date(2, Month.May, 2047));
+         expectedHol.Add(new Date(6, Month.May, 2047));
+         expectedHol.Add(new Date(6, Month.June, 2047));
+         expectedHol.Add(new Date(17, Month.July, 2047));
+         expectedHol.Add(new Date(15, Month.August, 2047));
+         expectedHol.Add(new Date(3, Month.October, 2047));
+         expectedHol.Add(new Date(4, Month.October, 2047));
+         expectedHol.Add(new Date(7, Month.October, 2047));
+         expectedHol.Add(new Date(9, Month.October, 2047));
+         expectedHol.Add(new Date(25, Month.December, 2047));
+         expectedHol.Add(new Date(31, Month.December, 2047));
+         expectedHol.Add(new Date(1, Month.January, 2048));
+         expectedHol.Add(new Date(13, Month.February, 2048));
+         expectedHol.Add(new Date(14, Month.February, 2048));
+         expectedHol.Add(new Date(2, Month.March, 2048));
+         expectedHol.Add(new Date(1, Month.May, 2048));
+         expectedHol.Add(new Date(5, Month.May, 2048));
+         expectedHol.Add(new Date(20, Month.May, 2048));
+         expectedHol.Add(new Date(17, Month.July, 2048));
+         expectedHol.Add(new Date(17, Month.August, 2048));
+         expectedHol.Add(new Date(21, Month.September, 2048));
+         expectedHol.Add(new Date(22, Month.September, 2048));
+         expectedHol.Add(new Date(23, Month.September, 2048));
+         expectedHol.Add(new Date(5, Month.October, 2048));
+         expectedHol.Add(new Date(9, Month.October, 2048));
+         expectedHol.Add(new Date(25, Month.December, 2048));
+         expectedHol.Add(new Date(31, Month.December, 2048));
+         expectedHol.Add(new Date(1, Month.January, 2049));
+         expectedHol.Add(new Date(1, Month.February, 2049));
+         expectedHol.Add(new Date(2, Month.February, 2049));
+         expectedHol.Add(new Date(3, Month.February, 2049));
+         expectedHol.Add(new Date(1, Month.March, 2049));
+         expectedHol.Add(new Date(3, Month.May, 2049));
+         expectedHol.Add(new Date(5, Month.May, 2049));
+         expectedHol.Add(new Date(10, Month.May, 2049));
+         expectedHol.Add(new Date(19, Month.July, 2049));
+         expectedHol.Add(new Date(16, Month.August, 2049));
+         expectedHol.Add(new Date(10, Month.September, 2049));
+         expectedHol.Add(new Date(13, Month.September, 2049));
+         expectedHol.Add(new Date(4, Month.October, 2049));
+         expectedHol.Add(new Date(11, Month.October, 2049));
+         expectedHol.Add(new Date(27, Month.December, 2049));
+         expectedHol.Add(new Date(31, Month.December, 2049));
+         expectedHol.Add(new Date(24, Month.January, 2050));
+         expectedHol.Add(new Date(25, Month.January, 2050));
+         expectedHol.Add(new Date(1, Month.March, 2050));
+         expectedHol.Add(new Date(2, Month.May, 2050));
+         expectedHol.Add(new Date(5, Month.May, 2050));
+         expectedHol.Add(new Date(30, Month.May, 2050));
+         expectedHol.Add(new Date(6, Month.June, 2050));
+         expectedHol.Add(new Date(18, Month.July, 2050));
+         expectedHol.Add(new Date(15, Month.August, 2050));
+         expectedHol.Add(new Date(29, Month.September, 2050));
+         expectedHol.Add(new Date(30, Month.September, 2050));
+         expectedHol.Add(new Date(3, Month.October, 2050));
+         expectedHol.Add(new Date(10, Month.October, 2050));
+         expectedHol.Add(new Date(26, Month.December, 2050));
+         expectedHol.Add(new Date(30, Month.December, 2050));
 
          Calendar c = new SouthKorea(SouthKorea.Market.KRX);
-         List<Date> hol = c.holidayList(new Date(1, Month.January, 2004), new Date(31, Month.December, 2007));
+         List<Date> hol = c.holidayList(new Date(1, Month.January, 2004), new Date(31, Month.December, 2050));
 
          for (int i = 0; i < Math.Min(hol.Count, expectedHol.Count); i++)
          {
@@ -1168,108 +2423,107 @@ namespace TestSuite
          // Testing China Shanghai Stock Exchange holiday list
 
          List<Date> expectedHol = new List<Date>();
-
          // China Shanghai Securities Exchange holiday list in the year 2014
-         expectedHol.Add(new Date(1, Month.Jan, 2014));
-         expectedHol.Add(new Date(31, Month.Jan, 2014));
-         expectedHol.Add(new Date(3, Month.Feb, 2014));
-         expectedHol.Add(new Date(4, Month.Feb, 2014));
-         expectedHol.Add(new Date(5, Month.Feb, 2014));
-         expectedHol.Add(new Date(6, Month.Feb, 2014));
-         expectedHol.Add(new Date(7, Month.Apr, 2014));
+         expectedHol.Add(new Date(1, Month.January, 2014));
+         expectedHol.Add(new Date(31, Month.January, 2014));
+         expectedHol.Add(new Date(3, Month.February, 2014));
+         expectedHol.Add(new Date(4, Month.February, 2014));
+         expectedHol.Add(new Date(5, Month.February, 2014));
+         expectedHol.Add(new Date(6, Month.February, 2014));
+         expectedHol.Add(new Date(7, Month.April, 2014));
          expectedHol.Add(new Date(1, Month.May, 2014));
          expectedHol.Add(new Date(2, Month.May, 2014));
-         expectedHol.Add(new Date(2, Month.Jun, 2014));
-         expectedHol.Add(new Date(8, Month.Sep, 2014));
-         expectedHol.Add(new Date(1, Month.Oct, 2014));
-         expectedHol.Add(new Date(2, Month.Oct, 2014));
-         expectedHol.Add(new Date(3, Month.Oct, 2014));
-         expectedHol.Add(new Date(6, Month.Oct, 2014));
-         expectedHol.Add(new Date(7, Month.Oct, 2014));
+         expectedHol.Add(new Date(2, Month.June, 2014));
+         expectedHol.Add(new Date(8, Month.September, 2014));
+         expectedHol.Add(new Date(1, Month.October, 2014));
+         expectedHol.Add(new Date(2, Month.October, 2014));
+         expectedHol.Add(new Date(3, Month.October, 2014));
+         expectedHol.Add(new Date(6, Month.October, 2014));
+         expectedHol.Add(new Date(7, Month.October, 2014));
 
          // China Shanghai Securities Exchange holiday list in the year 2015
-         expectedHol.Add(new Date(1, Month.Jan, 2015));
-         expectedHol.Add(new Date(2, Month.Jan, 2015));
-         expectedHol.Add(new Date(18, Month.Feb, 2015));
-         expectedHol.Add(new Date(19, Month.Feb, 2015));
-         expectedHol.Add(new Date(20, Month.Feb, 2015));
-         expectedHol.Add(new Date(23, Month.Feb, 2015));
-         expectedHol.Add(new Date(24, Month.Feb, 2015));
-         expectedHol.Add(new Date(6, Month.Apr, 2015));
+         expectedHol.Add(new Date(1, Month.January, 2015));
+         expectedHol.Add(new Date(2, Month.January, 2015));
+         expectedHol.Add(new Date(18, Month.February, 2015));
+         expectedHol.Add(new Date(19, Month.February, 2015));
+         expectedHol.Add(new Date(20, Month.February, 2015));
+         expectedHol.Add(new Date(23, Month.February, 2015));
+         expectedHol.Add(new Date(24, Month.February, 2015));
+         expectedHol.Add(new Date(6, Month.April, 2015));
          expectedHol.Add(new Date(1, Month.May, 2015));
-         expectedHol.Add(new Date(22, Month.Jun, 2015));
-         expectedHol.Add(new Date(3, Month.Sep, 2015));
-         expectedHol.Add(new Date(4, Month.Sep, 2015));
-         expectedHol.Add(new Date(1, Month.Oct, 2015));
-         expectedHol.Add(new Date(2, Month.Oct, 2015));
-         expectedHol.Add(new Date(5, Month.Oct, 2015));
-         expectedHol.Add(new Date(6, Month.Oct, 2015));
-         expectedHol.Add(new Date(7, Month.Oct, 2015));
+         expectedHol.Add(new Date(22, Month.June, 2015));
+         expectedHol.Add(new Date(3, Month.September, 2015));
+         expectedHol.Add(new Date(4, Month.September, 2015));
+         expectedHol.Add(new Date(1, Month.October, 2015));
+         expectedHol.Add(new Date(2, Month.October, 2015));
+         expectedHol.Add(new Date(5, Month.October, 2015));
+         expectedHol.Add(new Date(6, Month.October, 2015));
+         expectedHol.Add(new Date(7, Month.October, 2015));
 
          // China Shanghai Securities Exchange holiday list in the year 2016
-         expectedHol.Add(new Date(1, Month.Jan, 2016));
-         expectedHol.Add(new Date(8, Month.Feb, 2016));
-         expectedHol.Add(new Date(9, Month.Feb, 2016));
-         expectedHol.Add(new Date(10, Month.Feb, 2016));
-         expectedHol.Add(new Date(11, Month.Feb, 2016));
-         expectedHol.Add(new Date(12, Month.Feb, 2016));
-         expectedHol.Add(new Date(4, Month.Apr, 2016));
+         expectedHol.Add(new Date(1, Month.January, 2016));
+         expectedHol.Add(new Date(8, Month.February, 2016));
+         expectedHol.Add(new Date(9, Month.February, 2016));
+         expectedHol.Add(new Date(10, Month.February, 2016));
+         expectedHol.Add(new Date(11, Month.February, 2016));
+         expectedHol.Add(new Date(12, Month.February, 2016));
+         expectedHol.Add(new Date(4, Month.April, 2016));
          expectedHol.Add(new Date(2, Month.May, 2016));
-         expectedHol.Add(new Date(9, Month.Jun, 2016));
-         expectedHol.Add(new Date(10, Month.Jun, 2016));
-         expectedHol.Add(new Date(15, Month.Sep, 2016));
-         expectedHol.Add(new Date(16, Month.Sep, 2016));
-         expectedHol.Add(new Date(3, Month.Oct, 2016));
-         expectedHol.Add(new Date(4, Month.Oct, 2016));
-         expectedHol.Add(new Date(5, Month.Oct, 2016));
-         expectedHol.Add(new Date(6, Month.Oct, 2016));
-         expectedHol.Add(new Date(7, Month.Oct, 2016));
+         expectedHol.Add(new Date(9, Month.June, 2016));
+         expectedHol.Add(new Date(10, Month.June, 2016));
+         expectedHol.Add(new Date(15, Month.September, 2016));
+         expectedHol.Add(new Date(16, Month.September, 2016));
+         expectedHol.Add(new Date(3, Month.October, 2016));
+         expectedHol.Add(new Date(4, Month.October, 2016));
+         expectedHol.Add(new Date(5, Month.October, 2016));
+         expectedHol.Add(new Date(6, Month.October, 2016));
+         expectedHol.Add(new Date(7, Month.October, 2016));
 
          // China Shanghai Securities Exchange holiday list in the year 2017
-         expectedHol.Add(new Date(2, Month.Jan, 2017));
-         expectedHol.Add(new Date(27, Month.Jan, 2017));
-         expectedHol.Add(new Date(30, Month.Jan, 2017));
-         expectedHol.Add(new Date(31, Month.Jan, 2017));
-         expectedHol.Add(new Date(1, Month.Feb, 2017));
-         expectedHol.Add(new Date(2, Month.Feb, 2017));
+         expectedHol.Add(new Date(2, Month.January, 2017));
+         expectedHol.Add(new Date(27, Month.January, 2017));
+         expectedHol.Add(new Date(30, Month.January, 2017));
+         expectedHol.Add(new Date(31, Month.January, 2017));
+         expectedHol.Add(new Date(1, Month.February, 2017));
+         expectedHol.Add(new Date(2, Month.February, 2017));
          expectedHol.Add(new Date(3, Month.April, 2017));
          expectedHol.Add(new Date(4, Month.April, 2017));
          expectedHol.Add(new Date(1, Month.May, 2017));
          expectedHol.Add(new Date(29, Month.May, 2017));
          expectedHol.Add(new Date(30, Month.May, 2017));
-         expectedHol.Add(new Date(2, Month.Oct, 2017));
-         expectedHol.Add(new Date(3, Month.Oct, 2017));
-         expectedHol.Add(new Date(4, Month.Oct, 2017));
-         expectedHol.Add(new Date(5, Month.Oct, 2017));
-         expectedHol.Add(new Date(6, Month.Oct, 2017));
+         expectedHol.Add(new Date(2, Month.October, 2017));
+         expectedHol.Add(new Date(3, Month.October, 2017));
+         expectedHol.Add(new Date(4, Month.October, 2017));
+         expectedHol.Add(new Date(5, Month.October, 2017));
+         expectedHol.Add(new Date(6, Month.October, 2017));
 
          // China Shanghai Securities Exchange holiday list in the year 2018
-         expectedHol.Add(new Date(1, Month.Jan, 2018));
-         expectedHol.Add(new Date(15, Month.Feb, 2018));
-         expectedHol.Add(new Date(16, Month.Feb, 2018));
-         expectedHol.Add(new Date(19, Month.Feb, 2018));
-         expectedHol.Add(new Date(20, Month.Feb, 2018));
-         expectedHol.Add(new Date(21, Month.Feb, 2018));
+         expectedHol.Add(new Date(1, Month.January, 2018));
+         expectedHol.Add(new Date(15, Month.February, 2018));
+         expectedHol.Add(new Date(16, Month.February, 2018));
+         expectedHol.Add(new Date(19, Month.February, 2018));
+         expectedHol.Add(new Date(20, Month.February, 2018));
+         expectedHol.Add(new Date(21, Month.February, 2018));
          expectedHol.Add(new Date(5, Month.April, 2018));
          expectedHol.Add(new Date(6, Month.April, 2018));
          expectedHol.Add(new Date(30, Month.April, 2018));
          expectedHol.Add(new Date(1, Month.May, 2018));
          expectedHol.Add(new Date(18, Month.June, 2018));
          expectedHol.Add(new Date(24, Month.September, 2018));
-         expectedHol.Add(new Date(1, Month.Oct, 2018));
-         expectedHol.Add(new Date(2, Month.Oct, 2018));
-         expectedHol.Add(new Date(3, Month.Oct, 2018));
-         expectedHol.Add(new Date(4, Month.Oct, 2018));
-         expectedHol.Add(new Date(5, Month.Oct, 2018));
+         expectedHol.Add(new Date(1, Month.October, 2018));
+         expectedHol.Add(new Date(2, Month.October, 2018));
+         expectedHol.Add(new Date(3, Month.October, 2018));
+         expectedHol.Add(new Date(4, Month.October, 2018));
+         expectedHol.Add(new Date(5, Month.October, 2018));
          expectedHol.Add(new Date(31, Month.December, 2018));
 
          // China Shanghai Securities Exchange holiday list in the year 2019
-         expectedHol.Add(new Date(1, Month.Jan, 2019));
-         expectedHol.Add(new Date(4, Month.Feb, 2019));
-         expectedHol.Add(new Date(5, Month.Feb, 2019));
-         expectedHol.Add(new Date(6, Month.Feb, 2019));
-         expectedHol.Add(new Date(7, Month.Feb, 2019));
-         expectedHol.Add(new Date(8, Month.Feb, 2019));
+         expectedHol.Add(new Date(1, Month.January, 2019));
+         expectedHol.Add(new Date(4, Month.February, 2019));
+         expectedHol.Add(new Date(5, Month.February, 2019));
+         expectedHol.Add(new Date(6, Month.February, 2019));
+         expectedHol.Add(new Date(7, Month.February, 2019));
+         expectedHol.Add(new Date(8, Month.February, 2019));
          expectedHol.Add(new Date(5, Month.April, 2019));
          expectedHol.Add(new Date(1, Month.May, 2019));
          expectedHol.Add(new Date(2, Month.May, 2019));
@@ -1283,13 +2537,13 @@ namespace TestSuite
          expectedHol.Add(new Date(7, Month.October, 2019));
 
          // China Shanghai Securities Exchange holiday list in the year 2020
-         expectedHol.Add(new Date(1, Month.Jan, 2020));
-         expectedHol.Add(new Date(24, Month.Jan, 2020));
-         expectedHol.Add(new Date(27, Month.Jan, 2020));
-         expectedHol.Add(new Date(28, Month.Jan, 2020));
-         expectedHol.Add(new Date(29, Month.Jan, 2020));
-         expectedHol.Add(new Date(30, Month.Jan, 2020));
-         expectedHol.Add(new Date(31, Month.Jan, 2020));
+         expectedHol.Add(new Date(1, Month.January, 2020));
+         expectedHol.Add(new Date(24, Month.January, 2020));
+         expectedHol.Add(new Date(27, Month.January, 2020));
+         expectedHol.Add(new Date(28, Month.January, 2020));
+         expectedHol.Add(new Date(29, Month.January, 2020));
+         expectedHol.Add(new Date(30, Month.January, 2020));
+         expectedHol.Add(new Date(31, Month.January, 2020));
          expectedHol.Add(new Date(6, Month.April, 2020));
          expectedHol.Add(new Date(1, Month.May, 2020));
          expectedHol.Add(new Date(4, Month.May, 2020));
@@ -1304,12 +2558,12 @@ namespace TestSuite
          expectedHol.Add(new Date(8, Month.October, 2020));
 
          // China Shanghai Securities Exchange holiday list in the year 2021
-         expectedHol.Add(new Date(1, Month.Jan, 2021));
-         expectedHol.Add(new Date(11, Month.Feb, 2021));
-         expectedHol.Add(new Date(12, Month.Feb, 2021));
-         expectedHol.Add(new Date(15, Month.Feb, 2021));
-         expectedHol.Add(new Date(16, Month.Feb, 2021));
-         expectedHol.Add(new Date(17, Month.Feb, 2021));
+         expectedHol.Add(new Date(1, Month.January, 2021));
+         expectedHol.Add(new Date(11, Month.February, 2021));
+         expectedHol.Add(new Date(12, Month.February, 2021));
+         expectedHol.Add(new Date(15, Month.February, 2021));
+         expectedHol.Add(new Date(16, Month.February, 2021));
+         expectedHol.Add(new Date(17, Month.February, 2021));
          expectedHol.Add(new Date(5, Month.April, 2021));
          expectedHol.Add(new Date(3, Month.May, 2021));
          expectedHol.Add(new Date(4, Month.May, 2021));
@@ -1324,12 +2578,12 @@ namespace TestSuite
          expectedHol.Add(new Date(7, Month.October, 2021));
 
          // China Shanghai Securities Exchange holiday list in the year 2022
-         expectedHol.Add(new Date(3, Month.Jan, 2022));
-         expectedHol.Add(new Date(31, Month.Jan, 2022));
-         expectedHol.Add(new Date(1, Month.Feb, 2022));
-         expectedHol.Add(new Date(2, Month.Feb, 2022));
-         expectedHol.Add(new Date(3, Month.Feb, 2022));
-         expectedHol.Add(new Date(4, Month.Feb, 2022));
+         expectedHol.Add(new Date(3, Month.January, 2022));
+         expectedHol.Add(new Date(31, Month.January, 2022));
+         expectedHol.Add(new Date(1, Month.February, 2022));
+         expectedHol.Add(new Date(2, Month.February, 2022));
+         expectedHol.Add(new Date(3, Month.February, 2022));
+         expectedHol.Add(new Date(4, Month.February, 2022));
          expectedHol.Add(new Date(4, Month.April, 2022));
          expectedHol.Add(new Date(5, Month.April, 2022));
          expectedHol.Add(new Date(2, Month.May, 2022));
@@ -1344,12 +2598,12 @@ namespace TestSuite
          expectedHol.Add(new Date(7, Month.October, 2022));
 
          // China Shanghai Securities Exchange holiday list in the year 2023
-         expectedHol.Add(new Date(2, Month.Jan, 2023));
-         expectedHol.Add(new Date(23, Month.Jan, 2023));
-         expectedHol.Add(new Date(24, Month.Jan, 2023));
-         expectedHol.Add(new Date(25, Month.Jan, 2023));
-         expectedHol.Add(new Date(26, Month.Jan, 2023));
-         expectedHol.Add(new Date(27, Month.Jan, 2023));
+         expectedHol.Add(new Date(2, Month.January, 2023));
+         expectedHol.Add(new Date(23, Month.January, 2023));
+         expectedHol.Add(new Date(24, Month.January, 2023));
+         expectedHol.Add(new Date(25, Month.January, 2023));
+         expectedHol.Add(new Date(26, Month.January, 2023));
+         expectedHol.Add(new Date(27, Month.January, 2023));
          expectedHol.Add(new Date(5, Month.April, 2023));
          expectedHol.Add(new Date(1, Month.May, 2023));
          expectedHol.Add(new Date(2, Month.May, 2023));
@@ -1363,9 +2617,91 @@ namespace TestSuite
          expectedHol.Add(new Date(5, Month.October, 2023));
          expectedHol.Add(new Date(6, Month.October, 2023));
 
+         // China Shanghai Securities Exchange holiday list in the year 2024
+         expectedHol.Add(new Date(1, Month.January, 2024));
+         expectedHol.Add(new Date(9, Month.February, 2024));
+         expectedHol.Add(new Date(12, Month.February, 2024));
+         expectedHol.Add(new Date(13, Month.February, 2024));
+         expectedHol.Add(new Date(14, Month.February, 2024));
+         expectedHol.Add(new Date(15, Month.February, 2024));
+         expectedHol.Add(new Date(16, Month.February, 2024));
+         expectedHol.Add(new Date(4, Month.April, 2024));
+         expectedHol.Add(new Date(5, Month.April, 2024));
+         expectedHol.Add(new Date(1, Month.May, 2024));
+         expectedHol.Add(new Date(2, Month.May, 2024));
+         expectedHol.Add(new Date(3, Month.May, 2024));
+         expectedHol.Add(new Date(10, Month.June, 2024));
+         expectedHol.Add(new Date(16, Month.September, 2024));
+         expectedHol.Add(new Date(17, Month.September, 2024));
+         expectedHol.Add(new Date(1, Month.October, 2024));
+         expectedHol.Add(new Date(2, Month.October, 2024));
+         expectedHol.Add(new Date(3, Month.October, 2024));
+         expectedHol.Add(new Date(4, Month.October, 2024));
+         expectedHol.Add(new Date(7, Month.October, 2024));
+
+         // China Shanghai Securities Exchange holiday list in the year 2025
+         expectedHol.Add(new Date(1, Month.January, 2025));
+         expectedHol.Add(new Date(28, Month.January, 2025));
+         expectedHol.Add(new Date(29, Month.January, 2025));
+         expectedHol.Add(new Date(30, Month.January, 2025));
+         expectedHol.Add(new Date(31, Month.January, 2025));
+         expectedHol.Add(new Date(3, Month.February, 2025));
+         expectedHol.Add(new Date(4, Month.February, 2025));
+         expectedHol.Add(new Date(4, Month.April, 2025));
+         expectedHol.Add(new Date(1, Month.May, 2025));
+         expectedHol.Add(new Date(2, Month.May, 2025));
+         expectedHol.Add(new Date(5, Month.May, 2025));
+         expectedHol.Add(new Date(2, Month.June, 2025));
+         expectedHol.Add(new Date(1, Month.October, 2025));
+         expectedHol.Add(new Date(2, Month.October, 2025));
+         expectedHol.Add(new Date(3, Month.October, 2025));
+         expectedHol.Add(new Date(6, Month.October, 2025));
+         expectedHol.Add(new Date(7, Month.October, 2025));
+         expectedHol.Add(new Date(8, Month.October, 2025));
+
+         // China Shanghai Securities Exchange holiday list in the year 2026
+         expectedHol.Add(new Date(1, Month.January, 2026));
+         expectedHol.Add(new Date(2, Month.January, 2026));
+         expectedHol.Add(new Date(16, Month.February, 2026));
+         expectedHol.Add(new Date(17, Month.February, 2026));
+         expectedHol.Add(new Date(18, Month.February, 2026));
+         expectedHol.Add(new Date(19, Month.February, 2026));
+         expectedHol.Add(new Date(20, Month.February, 2026));
+         expectedHol.Add(new Date(23, Month.February, 2026));
+         expectedHol.Add(new Date(6, Month.April, 2026));
+         expectedHol.Add(new Date(1, Month.May, 2026));
+         expectedHol.Add(new Date(4, Month.May, 2026));
+         expectedHol.Add(new Date(5, Month.May, 2026));
+         expectedHol.Add(new Date(19, Month.June, 2026));
+         expectedHol.Add(new Date(25, Month.September, 2026));
+         expectedHol.Add(new Date(1, Month.October, 2026));
+         expectedHol.Add(new Date(2, Month.October, 2026));
+         expectedHol.Add(new Date(5, Month.October, 2026));
+         expectedHol.Add(new Date(6, Month.October, 2026));
+         expectedHol.Add(new Date(7, Month.October, 2026));
+
+         // China Shanghai Securities Exchange holiday list in the year 2027
+         expectedHol.Add(new Date(1, Month.January, 2027));
+         expectedHol.Add(new Date(5, Month.February, 2027));
+         expectedHol.Add(new Date(8, Month.February, 2027));
+         expectedHol.Add(new Date(9, Month.February, 2027));
+         expectedHol.Add(new Date(10, Month.February, 2027));
+         expectedHol.Add(new Date(11, Month.February, 2027));
+         expectedHol.Add(new Date(12, Month.February, 2027));
+         expectedHol.Add(new Date(5, Month.April, 2027));
+         expectedHol.Add(new Date(3, Month.May, 2027));
+         expectedHol.Add(new Date(4, Month.May, 2027));
+         expectedHol.Add(new Date(5, Month.May, 2027));
+         expectedHol.Add(new Date(9, Month.June, 2027));
+         expectedHol.Add(new Date(15, Month.September, 2027));
+         expectedHol.Add(new Date(1, Month.October, 2027));
+         expectedHol.Add(new Date(4, Month.October, 2027));
+         expectedHol.Add(new Date(5, Month.October, 2027));
+         expectedHol.Add(new Date(6, Month.October, 2027));
+         expectedHol.Add(new Date(7, Month.October, 2027));
 
          Calendar c = new China(China.Market.SSE);
-         List<Date> hol = c.holidayList(new Date(1, Month.January, 2014),  new Date(31, Month.December, 2023));
+         List<Date> hol = c.holidayList(new Date(1, Month.January, 2014),  new Date(31, Month.December, 2027));
 
          for (int i = 0; i < Math.Min(hol.Count, expectedHol.Count); i++)
          {
@@ -1384,48 +2720,47 @@ namespace TestSuite
       {
          // Testing China Inter Bank working weekends list
          List<Date> expectedWorkingWeekEnds = new List<Date>();
-
          // China Inter Bank working weekends list in the year 2014
-         expectedWorkingWeekEnds.Add(new Date(26, Month. Jan, 2014));
-         expectedWorkingWeekEnds.Add(new Date(8, Month.Feb, 2014));
+         expectedWorkingWeekEnds.Add(new Date(26, Month.January, 2014));
+         expectedWorkingWeekEnds.Add(new Date(8, Month.February, 2014));
          expectedWorkingWeekEnds.Add(new Date(4, Month.May, 2014));
-         expectedWorkingWeekEnds.Add(new Date(28, Month. Sep, 2014));
-         expectedWorkingWeekEnds.Add(new Date(11, Month. Oct, 2014));
+         expectedWorkingWeekEnds.Add(new Date(28, Month.September, 2014));
+         expectedWorkingWeekEnds.Add(new Date(11, Month.October, 2014));
 
          // China Inter Bank working weekends list in the year 2015
-         expectedWorkingWeekEnds.Add(new Date(4, Month.Jan, 2015));
-         expectedWorkingWeekEnds.Add(new Date(15, Month. Feb, 2015));
-         expectedWorkingWeekEnds.Add(new Date(28, Month. Feb, 2015));
-         expectedWorkingWeekEnds.Add(new Date(6, Month.Sep, 2015));
-         expectedWorkingWeekEnds.Add(new Date(10, Month. Oct, 2015));
+         expectedWorkingWeekEnds.Add(new Date(4, Month.January, 2015));
+         expectedWorkingWeekEnds.Add(new Date(15, Month.February, 2015));
+         expectedWorkingWeekEnds.Add(new Date(28, Month.February, 2015));
+         expectedWorkingWeekEnds.Add(new Date(6, Month.September, 2015));
+         expectedWorkingWeekEnds.Add(new Date(10, Month.October, 2015));
 
          // China Inter Bank working weekends list in the year 2016
-         expectedWorkingWeekEnds.Add(new Date(6, Month.Feb, 2016));
-         expectedWorkingWeekEnds.Add(new Date(14, Month. Feb, 2016));
-         expectedWorkingWeekEnds.Add(new Date(12, Month. Jun, 2016));
-         expectedWorkingWeekEnds.Add(new Date(18, Month. Sep, 2016));
-         expectedWorkingWeekEnds.Add(new Date(8, Month.Oct, 2016));
-         expectedWorkingWeekEnds.Add(new Date(9, Month.Oct, 2016));
+         expectedWorkingWeekEnds.Add(new Date(6, Month.February, 2016));
+         expectedWorkingWeekEnds.Add(new Date(14, Month.February, 2016));
+         expectedWorkingWeekEnds.Add(new Date(12, Month.June, 2016));
+         expectedWorkingWeekEnds.Add(new Date(18, Month.September, 2016));
+         expectedWorkingWeekEnds.Add(new Date(8, Month.October, 2016));
+         expectedWorkingWeekEnds.Add(new Date(9, Month.October, 2016));
 
          // China Inter Bank working weekends list in the year 2017
-         expectedWorkingWeekEnds.Add(new Date(22, Month.Jan, 2017));
-         expectedWorkingWeekEnds.Add(new Date(4, Month.Feb, 2017));
+         expectedWorkingWeekEnds.Add(new Date(22, Month.January, 2017));
+         expectedWorkingWeekEnds.Add(new Date(4, Month.February, 2017));
          expectedWorkingWeekEnds.Add(new Date(1, Month.April, 2017));
          expectedWorkingWeekEnds.Add(new Date(27, Month.May, 2017));
-         expectedWorkingWeekEnds.Add(new Date(30, Month.Sep, 2017));
+         expectedWorkingWeekEnds.Add(new Date(30, Month.September, 2017));
 
          // China Inter Bank working weekends list in the year 2018
-         expectedWorkingWeekEnds.Add(new Date(11, Month.Feb, 2018));
-         expectedWorkingWeekEnds.Add(new Date(24, Month.Feb, 2018));
+         expectedWorkingWeekEnds.Add(new Date(11, Month.February, 2018));
+         expectedWorkingWeekEnds.Add(new Date(24, Month.February, 2018));
          expectedWorkingWeekEnds.Add(new Date(8, Month.April, 2018));
          expectedWorkingWeekEnds.Add(new Date(28, Month.April, 2018));
-         expectedWorkingWeekEnds.Add(new Date(29, Month.Sep, 2018));
-         expectedWorkingWeekEnds.Add(new Date(30, Month.Sep, 2018));
+         expectedWorkingWeekEnds.Add(new Date(29, Month.September, 2018));
+         expectedWorkingWeekEnds.Add(new Date(30, Month.September, 2018));
          expectedWorkingWeekEnds.Add(new Date(29, Month.December, 2018));
 
          // China Inter Bank working weekends list in the year 2019
-         expectedWorkingWeekEnds.Add(new Date(2, Month.Feb, 2019));
-         expectedWorkingWeekEnds.Add(new Date(3, Month.Feb, 2019));
+         expectedWorkingWeekEnds.Add(new Date(2, Month.February, 2019));
+         expectedWorkingWeekEnds.Add(new Date(3, Month.February, 2019));
          expectedWorkingWeekEnds.Add(new Date(28, Month.April, 2019));
          expectedWorkingWeekEnds.Add(new Date(5, Month.May, 2019));
          expectedWorkingWeekEnds.Add(new Date(29, Month.September, 2019));
@@ -1440,8 +2775,8 @@ namespace TestSuite
          expectedWorkingWeekEnds.Add(new Date(10, Month.October, 2020));
 
          // China Inter Bank working weekends list in the year 2021
-         expectedWorkingWeekEnds.Add(new Date(7, Month.Feb, 2021));
-         expectedWorkingWeekEnds.Add(new Date(20, Month.Feb, 2021));
+         expectedWorkingWeekEnds.Add(new Date(7, Month.February, 2021));
+         expectedWorkingWeekEnds.Add(new Date(20, Month.February, 2021));
          expectedWorkingWeekEnds.Add(new Date(25, Month.April, 2021));
          expectedWorkingWeekEnds.Add(new Date(8, Month.May, 2021));
          expectedWorkingWeekEnds.Add(new Date(18, Month.September, 2021));
@@ -1449,8 +2784,8 @@ namespace TestSuite
          expectedWorkingWeekEnds.Add(new Date(9, Month.October, 2021));
 
          // China Inter Bank working weekends list in the year 2022
-         expectedWorkingWeekEnds.Add(new Date(29, Month.Jan, 2022));
-         expectedWorkingWeekEnds.Add(new Date(30, Month.Jan, 2022));
+         expectedWorkingWeekEnds.Add(new Date(29, Month.January, 2022));
+         expectedWorkingWeekEnds.Add(new Date(30, Month.January, 2022));
          expectedWorkingWeekEnds.Add(new Date(2, Month.April, 2022));
          expectedWorkingWeekEnds.Add(new Date(24, Month.April, 2022));
          expectedWorkingWeekEnds.Add(new Date(7, Month.May, 2022));
@@ -1458,17 +2793,49 @@ namespace TestSuite
          expectedWorkingWeekEnds.Add(new Date(9, Month.October, 2022));
 
          // China Inter Bank working weekends list in the year 2023
-         expectedWorkingWeekEnds.Add(new Date(28, Month.Jan, 2023));
-         expectedWorkingWeekEnds.Add(new Date(29, Month.Jan, 2023));
+         expectedWorkingWeekEnds.Add(new Date(28, Month.January, 2023));
+         expectedWorkingWeekEnds.Add(new Date(29, Month.January, 2023));
          expectedWorkingWeekEnds.Add(new Date(23, Month.April, 2023));
          expectedWorkingWeekEnds.Add(new Date(6, Month.May, 2023));
          expectedWorkingWeekEnds.Add(new Date(25, Month.June, 2023));
          expectedWorkingWeekEnds.Add(new Date(7, Month.October, 2023));
          expectedWorkingWeekEnds.Add(new Date(8, Month.October, 2023));
 
+         // China Inter Bank working weekends list in the year 2024
+         expectedWorkingWeekEnds.Add(new Date(4, Month.February, 2024));
+         expectedWorkingWeekEnds.Add(new Date(18, Month.February, 2024));
+         expectedWorkingWeekEnds.Add(new Date(7, Month.April, 2024));
+         expectedWorkingWeekEnds.Add(new Date(28, Month.April, 2024));
+         expectedWorkingWeekEnds.Add(new Date(11, Month.May, 2024));
+         expectedWorkingWeekEnds.Add(new Date(14, Month.September, 2024));
+         expectedWorkingWeekEnds.Add(new Date(29, Month.September, 2024));
+         expectedWorkingWeekEnds.Add(new Date(12, Month.October, 2024));
+
+         // China Inter Bank working weekends list in the year 2025
+         expectedWorkingWeekEnds.Add(new Date(26, Month.January, 2025));
+         expectedWorkingWeekEnds.Add(new Date(8, Month.February, 2025));
+         expectedWorkingWeekEnds.Add(new Date(27, Month.April, 2025));
+         expectedWorkingWeekEnds.Add(new Date(28, Month.September, 2025));
+         expectedWorkingWeekEnds.Add(new Date(11, Month.October, 2025));
+
+         // China Inter Bank working weekends list in the year 2026
+         expectedWorkingWeekEnds.Add(new Date(4, Month.January, 2026));
+         expectedWorkingWeekEnds.Add(new Date(14, Month.February, 2026));
+         expectedWorkingWeekEnds.Add(new Date(28, Month.February, 2026));
+         expectedWorkingWeekEnds.Add(new Date(9, Month.May, 2026));
+         expectedWorkingWeekEnds.Add(new Date(20, Month.September, 2026));
+         expectedWorkingWeekEnds.Add(new Date(10, Month.October, 2026));
+
+         // China Inter Bank working weekends list in the year 2027
+         expectedWorkingWeekEnds.Add(new Date(31, Month.January, 2027));
+         expectedWorkingWeekEnds.Add(new Date(14, Month.February, 2027));
+         expectedWorkingWeekEnds.Add(new Date(8, Month.May, 2027));
+         expectedWorkingWeekEnds.Add(new Date(26, Month.September, 2027));
+         expectedWorkingWeekEnds.Add(new Date(9, Month.October, 2027));
+
          Calendar c = new China(China.Market.IB);
          Date start = new Date(1, Month.Jan, 2014);
-         Date end = new Date(31, Month.Dec, 2023);
+         Date end = new Date(31, Month.Dec, 2027);
 
          int k = 0;
 
@@ -3392,5 +4759,244 @@ namespace TestSuite
          Assert.True(saudi.isBusinessDay(new Date(31, Month.May, 2026)));
       }
 
+
+      [Fact]
+      public void testJapanEquinoxes()
+      {
+         // Testing Japanese equinox holidays across a non-leap century
+         Calendar calendar = new Japan();
+
+         var holidays = new List<Date>
+         {
+            new Date(20, Month.March, 2099),
+            new Date(23, Month.September, 2099),
+            new Date(20, Month.March, 2100),
+            new Date(23, Month.September, 2100),
+            new Date(21, Month.March, 2101),
+            new Date(23, Month.September, 2101),
+            new Date(20, Month.March, 2104),
+            new Date(23, Month.September, 2104),
+            new Date(20, Month.March, 2199),
+            new Date(23, Month.September, 2199),
+         };
+         foreach (var date in holidays)
+            QAssert.IsTrue(calendar.isHoliday(date), date + " should be a holiday");
+
+         var businessDays = new List<Date>
+         {
+            new Date(18, Month.March, 2100),
+            new Date(19, Month.March, 2100),
+            new Date(21, Month.September, 2100),
+            new Date(22, Month.September, 2100),
+            new Date(22, Month.March, 2101),
+            new Date(18, Month.March, 2104),
+            new Date(19, Month.March, 2104),
+            new Date(22, Month.September, 2104),
+         };
+         foreach (var date in businessDays)
+            QAssert.IsTrue(calendar.isBusinessDay(date), date + " should be a business day");
+      }
+
+      [Fact]
+      public void testJapanEquinoxesBefore2000()
+      {
+         // Testing Japanese equinox holidays before 2000
+         // Cabinet Office list of national holidays since 1955:
+         // https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html
+         // Mondays after a Sunday equinox, before substitute holidays began in April 1973
+         Calendar calendar = new Japan();
+
+         var holidays = new List<Date>
+         {
+            new Date(24, Month.September, 1973),  // first Monday substitute
+            new Date(21, Month.March, 1975),
+            new Date(24, Month.September, 1975),
+            new Date(22, Month.March, 1982),  // Monday substitute
+            new Date(23, Month.September, 1982),
+            new Date(21, Month.March, 1990),
+            new Date(24, Month.September, 1990),  // Monday substitute
+            new Date(20, Month.March, 1997),
+            new Date(23, Month.September, 1997),
+            new Date(22, Month.March, 1999),  // Monday substitute
+            new Date(23, Month.September, 1999),
+         };
+         foreach (var date in holidays)
+            QAssert.IsTrue(calendar.isHoliday(date), date + " should be a holiday");
+
+         var businessDays = new List<Date>
+         {
+            new Date(24, Month.September, 1962),
+            new Date(22, Month.March, 1965),
+            new Date(25, Month.September, 1967),
+            new Date(22, Month.March, 1971),
+            new Date(20, Month.March, 1975),
+            new Date(23, Month.September, 1975),
+            new Date(22, Month.September, 1982),
+            new Date(20, Month.March, 1990),
+            new Date(19, Month.March, 1997),
+            new Date(22, Month.September, 1997),
+            new Date(20, Month.March, 1998),
+            new Date(22, Month.September, 1998),
+            new Date(22, Month.September, 1999),
+         };
+         foreach (var date in businessDays)
+            QAssert.IsTrue(calendar.isBusinessDay(date), date + " should be a business day");
+      }
+
+      [Fact]
+      public void testJapanGoldenWeek()
+      {
+         // Testing historical Japanese Golden Week holidays
+         // Holiday-law amendments effective April 12, 1973, December 27, 1985,
+         // and January 1, 2007:
+         // https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/07119730412010.htm
+         // https://www.shugiin.go.jp/Internet/itdb_housei.nsf/html/houritsu/10319851227103.htm
+         // https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/16220050520043.htm
+         Calendar calendar = new Japan();
+
+         var holidays = new List<Date>
+         {
+            new Date(4, Month.May, 1981),  // Monday substitute for Constitution Memorial Day
+            new Date(4, Month.May, 1986),  // Sunday before the first weekday holiday under the 1985 amendment
+            new Date(4, Month.May, 1987),  // Monday substitute, before the first additional weekday holiday
+            new Date(4, Month.May, 1988),  // First additional weekday holiday under the 1985 amendment
+            new Date(4, Month.May, 2006),  // Holiday between Constitution Memorial Day and Children's Day
+            new Date(4, Month.May, 2007),  // Greenery Day
+            new Date(6, Month.May, 1974),  // Monday substitute for Children's Day under the 1973 amendment
+            new Date(6, Month.May, 1985),  // Monday substitute before the 2007 amendment
+            new Date(6, Month.May, 2002),  // Monday substitute before the 2007 amendment
+            new Date(6, Month.May, 2008),  // Tuesday substitute for Greenery Day
+            new Date(6, Month.May, 2009),  // Wednesday substitute for Constitution Memorial Day
+            new Date(6, Month.May, 2013),  // Monday substitute after the 2007 amendment
+         };
+         foreach (var date in holidays)
+            QAssert.IsTrue(calendar.isHoliday(date), date + " should be a holiday");
+
+         var businessDays = new List<Date>
+         {
+            new Date(4, Month.May, 1970),  // Monday before substitute holidays were introduced
+            new Date(4, Month.May, 1982),  // Tuesday before the 1985 amendment
+            new Date(4, Month.May, 1983),  // Wednesday before the 1985 amendment
+            new Date(4, Month.May, 1984),  // Friday before the 1985 amendment
+            new Date(6, Month.May, 1968),  // Monday before substitute holidays were introduced
+            new Date(6, Month.May, 1986),  // Tuesday before the 2007 amendment
+            new Date(6, Month.May, 1987),  // Wednesday before the 2007 amendment
+            new Date(6, Month.May, 1997),  // Tuesday before the 2007 amendment
+            new Date(6, Month.May, 1998),  // Wednesday before the 2007 amendment
+            new Date(6, Month.May, 2003),  // Tuesday before the 2007 amendment
+            new Date(6, Month.May, 2010),  // Thursday after the 2007 amendment
+         };
+         foreach (var date in businessDays)
+            QAssert.IsTrue(calendar.isBusinessDay(date), date + " should be a business day");
+      }
+
+      [Fact]
+      public void testTaiwanCalendar()
+      {
+         // Testing Taiwan calendar
+         Calendar calendar = new Taiwan();
+         QAssert.IsTrue(calendar.isHoliday(new Date(1, Month.January, 2024)));
+         QAssert.IsTrue(calendar.isHoliday(new Date(28, Month.February, 2024)));
+         QAssert.IsTrue(calendar.isHoliday(new Date(1, Month.May, 2024)));
+         QAssert.IsTrue(calendar.isHoliday(new Date(10, Month.October, 2024)));
+         QAssert.IsTrue(calendar.isHoliday(new Date(9, Month.February, 2024))); // Lunar New Year
+         QAssert.IsTrue(calendar.isHoliday(new Date(9, Month.February, 2002)));
+         QAssert.IsTrue(calendar.isHoliday(new Date(29, Month.September, 2025))); // Teachers' Day (adjusted)
+         QAssert.IsTrue(calendar.isHoliday(new Date(24, Month.October, 2025))); // Retrocession Day (adjusted)
+         QAssert.IsTrue(calendar.isHoliday(new Date(25, Month.December, 2025))); // Constitution Day
+         QAssert.IsTrue(calendar.isHoliday(new Date(28, Month.September, 2026)));
+         QAssert.IsTrue(calendar.isHoliday(new Date(26, Month.October, 2026)));
+         QAssert.IsTrue(calendar.isHoliday(new Date(25, Month.December, 2026)));
+         QAssert.IsTrue(calendar.isHoliday(new Date(24, Month.December, 2027))); // Constitution Day (adjusted)
+         QAssert.IsTrue(calendar.isHoliday(new Date(1, Month.March, 2027))); // Peace Memorial Day (adjusted)
+         QAssert.IsTrue(calendar.isHoliday(new Date(30, Month.April, 2027))); // Labor Day (adjusted)
+         QAssert.IsTrue(calendar.isHoliday(new Date(11, Month.October, 2027))); // Double Tenth (adjusted)
+         QAssert.IsTrue(calendar.isHoliday(new Date(31, Month.December, 2027))); // New Year's Day (adjusted)
+         QAssert.IsTrue(calendar.isBusinessDay(new Date(2, Month.January, 2024)));
+         QAssert.IsTrue(calendar.isBusinessDay(new Date(25, Month.December, 2024)));
+         QAssert.IsTrue(calendar.isBusinessDay(new Date(24, Month.December, 2021)));
+         QAssert.IsTrue(calendar.isBusinessDay(new Date(27, Month.February, 2009))); // no adjustment before 2015
+         QAssert.IsTrue(calendar.isBusinessDay(new Date(1, Month.March, 2032))); // February 28th is a Saturday
+
+         var adjusted = new List<Date>
+         {
+            new Date(27, Month.February, 2015),
+            new Date(9, Month.October, 2015),
+            new Date(29, Month.February, 2016),
+            new Date(2, Month.May, 2016),
+            new Date(2, Month.January, 2017),
+            new Date(9, Month.October, 2020),
+            new Date(1, Month.March, 2021),
+            new Date(30, Month.April, 2021),
+            new Date(11, Month.October, 2021),
+            new Date(31, Month.December, 2021),
+            new Date(2, Month.May, 2022),
+            new Date(2, Month.January, 2023),
+            new Date(27, Month.February, 2026),
+            new Date(9, Month.October, 2026),
+         };
+         foreach (var date in adjusted)
+            QAssert.IsTrue(calendar.isHoliday(date), date.ToString());
+
+         var historical = new List<Date>
+         {
+            new Date(4, Month.June, 2003),
+            new Date(21, Month.January, 2004),
+            new Date(9, Month.February, 2005),
+            new Date(5, Month.April, 2006),
+            new Date(19, Month.February, 2007),
+            new Date(7, Month.February, 2008),
+            new Date(26, Month.January, 2009),
+            new Date(13, Month.January, 2010),
+            new Date(2, Month.February, 2011),
+            new Date(23, Month.January, 2012),
+            new Date(11, Month.February, 2013),
+            new Date(31, Month.January, 2014),
+            new Date(18, Month.February, 2015),
+            new Date(8, Month.February, 2016),
+            new Date(27, Month.January, 2017),
+            new Date(16, Month.February, 2018),
+            new Date(5, Month.February, 2019),
+            new Date(27, Month.January, 2020),
+            new Date(12, Month.February, 2021),
+            new Date(1, Month.February, 2022),
+            new Date(23, Month.January, 2023),
+            new Date(27, Month.January, 2025),
+            new Date(16, Month.February, 2026),
+         };
+         foreach (var date in historical)
+            QAssert.IsTrue(calendar.isHoliday(date), date.ToString());
+
+         // all the weekday holidays of 2027
+         var holidays2027 = new List<Date>
+         {
+            new Date(1, Month.January, 2027),
+            new Date(2, Month.February, 2027),
+            new Date(3, Month.February, 2027),
+            new Date(4, Month.February, 2027),
+            new Date(5, Month.February, 2027),
+            new Date(8, Month.February, 2027),
+            new Date(9, Month.February, 2027),
+            new Date(10, Month.February, 2027),
+            new Date(1, Month.March, 2027),
+            new Date(5, Month.April, 2027),
+            new Date(6, Month.April, 2027),
+            new Date(30, Month.April, 2027),
+            new Date(9, Month.June, 2027),
+            new Date(15, Month.September, 2027),
+            new Date(28, Month.September, 2027),
+            new Date(11, Month.October, 2027),
+            new Date(25, Month.October, 2027),
+            new Date(24, Month.December, 2027),
+            new Date(31, Month.December, 2027),
+         };
+         for (var d = new Date(1, Month.January, 2027); d <= new Date(31, Month.December, 2027); ++d)
+         {
+            if (d.DayOfWeek == DayOfWeek.Saturday || d.DayOfWeek == DayOfWeek.Sunday)
+               continue;
+            var expected = holidays2027.Contains(d);
+            QAssert.IsTrue(calendar.isHoliday(d) == expected, d.ToString());
+         }
+      }
    }
 }

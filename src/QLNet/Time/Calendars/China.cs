@@ -122,6 +122,7 @@ namespace QLNet
                 || (y == 2021 && d == 1 && m == Month.January)
                 || (y == 2022 && d == 3 && m == Month.January)
                 || (y == 2023 && d == 2 && m == Month.January)
+                || (y == 2026 && (d == 1 || d == 2) && m == Month.January)
                 // Chinese New Year
                 || (y == 2004 && d >= 19 && d <= 28 && m == Month.January)
                 || (y == 2005 && d >= 7 && d <= 15 && m == Month.February)
@@ -146,6 +147,10 @@ namespace QLNet
                 || (y == 2021 && (d == 11 || d == 12 || d == 15 || d == 16 || d == 17) && m == Month.February)
                 || (y == 2022 && ((d == 31 && m == Month.January) || (d <= 4 && m == Month.February)))
                 || (y == 2023 && d >= 23 && d <= 27 && m == Month.January)
+                || (y == 2024 && (d == 9 || (d >= 12 && d <= 16)) && m == Month.February)
+                || (y == 2025 && ((d >= 28 && d <= 31 && m == Month.January) || (d >= 3 && d <= 4 && m == Month.February)))
+                || (y == 2026 && ((d >= 16 && d <= 20) || d == 23) && m == Month.February)
+                || (y == 2027 && (d == 5 || (d >= 8 && d <= 12)) && m == Month.February)
                 // Ching Ming Festival
                 || (y <= 2008 && d == 4 && m == Month.April)
                 || (y == 2009 && d == 6 && m == Month.April)
@@ -163,6 +168,10 @@ namespace QLNet
                 || (y == 2021 && d == 5 && m == Month.April)
                 || (y == 2022 && d >= 4 && d <= 5 && m == Month.April)
                 || (y == 2023 && d == 5 && m == Month.April)
+                || (y == 2024 && d >= 4 && d <= 5 && m == Month.April)
+                || (y == 2025 && d == 4 && m == Month.April)
+                || (y == 2026 && d == 6 && m == Month.April)
+                || (y == 2027 && d == 5 && m == Month.April)
                 // Labor Day
                 || (y <= 2007 && d >= 1 && d <= 7 && m == Month.May)
                 || (y == 2008 && d >= 1 && d <= 2 && m == Month.May)
@@ -183,6 +192,10 @@ namespace QLNet
                 || (y == 2021 && (d == 3 || d == 4 || d == 5) && m == Month.May)
                 || (y == 2022 && d >= 2 && d <= 4 && m == Month.May)
                 || (y == 2023 && d >= 1 && d <= 3 && m == Month.May)
+                || (y == 2024 && d >= 1 && d <= 3 && m == Month.May)
+                || (y == 2025 && (d == 1 || d == 2 || d == 5) && m == Month.May)
+                || (y == 2026 && (d == 1 || d == 4 || d == 5) && m == Month.May)
+                || (y == 2027 && d >= 3 && d <= 5 && m == Month.May)
                 // Tuen Ng Festival
                 || (y <= 2008 && d == 9 && m == Month.June)
                 || (y == 2009 && (d == 28 || d == 29) && m == Month.May)
@@ -200,6 +213,10 @@ namespace QLNet
                 || (y == 2021 && d == 14 && m == Month.June)
                 || (y == 2022 && d == 3 && m == Month.June)
                 || (y == 2023 && d >= 22 && d <= 23 && m == Month.June)
+                || (y == 2024 && d == 10 && m == Month.June)
+                || (y == 2025 && d == 2 && m == Month.June)
+                || (y == 2026 && d == 19 && m == Month.June)
+                || (y == 2027 && d == 9 && m == Month.June)
                 // Mid-Autumn Festival
                 || (y <= 2008 && d == 15 && m == Month.September)
                 || (y == 2010 && d >= 22 && d <= 24 && m == Month.September)
@@ -214,6 +231,9 @@ namespace QLNet
                 || (y == 2021 && (d == 20 || d == 21) && m == Month.September)
                 || (y == 2022 && d == 12 && m == Month.September)
                 || (y == 2023 && d == 29 && m == Month.September)
+                || (y == 2024 && d >= 16 && d <= 17 && m == Month.September)
+                || (y == 2026 && d == 25 && m == Month.September)
+                || (y == 2027 && d == 15 && m == Month.September)
                 // National Day
                 || (y <= 2007 && d >= 1 && d <= 7 && m == Month.October)
                 || (y == 2008 && ((d >= 29 && m == Month.September) ||
@@ -234,6 +254,10 @@ namespace QLNet
                 || (y == 2021 && (d == 1 || d == 4 || d == 5 || d == 6 || d == 7) && m == Month.October)
                 || (y == 2022 && d >= 3 && d <= 7 && m == Month.October)
                 || (y == 2023 && d >= 2 && d <= 6 && m == Month.October)
+                || (y == 2024 && ((d >= 1 && d <= 4) || d == 7) && m == Month.October)
+                || (y == 2025 && ((d >= 1 && d <= 3) || (d >= 6 && d <= 8)) && m == Month.October)
+                || (y == 2026 && ((d >= 1 && d <= 2) || (d >= 5 && d <= 7)) && m == Month.October)
+                || (y == 2027 && (d == 1 || (d >= 4 && d <= 7)) && m == Month.October)
                 // 70th anniversary of the victory of anti-Japaneses war
                 || (y == 2015 && d >= 3 && d <= 4 && m == Month.September)
                )
@@ -400,7 +424,36 @@ namespace QLNet
                new Date(6, Month.May, 2023),
                new Date(25, Month.June, 2023),
                new Date(7, Month.October, 2023),
-               new Date(8, Month.October, 2023)
+               new Date(8, Month.October, 2023),
+               // 2024
+               new Date(4, Month.February, 2024),
+               new Date(9, Month.February, 2024),
+               new Date(18, Month.February, 2024),
+               new Date(7, Month.April, 2024),
+               new Date(28, Month.April, 2024),
+               new Date(11, Month.May, 2024),
+               new Date(14, Month.September, 2024),
+               new Date(29, Month.September, 2024),
+               new Date(12, Month.October, 2024),
+               // 2025
+               new Date(26, Month.January, 2025),
+               new Date(8, Month.February, 2025),
+               new Date(27, Month.April, 2025),
+               new Date(28, Month.September, 2025),
+               new Date(11, Month.October, 2025),
+               // 2026
+               new Date(4, Month.January, 2026),
+               new Date(14, Month.February, 2026),
+               new Date(28, Month.February, 2026),
+               new Date(9, Month.May, 2026),
+               new Date(20, Month.September, 2026),
+               new Date(10, Month.October, 2026),
+               // 2027
+               new Date(31, Month.January, 2027),
+               new Date(14, Month.February, 2027),
+               new Date(8, Month.May, 2027),
+               new Date(26, Month.September, 2027),
+               new Date(9, Month.October, 2027)
             };
 
             // If it is already a SSE business day, it must be a IB business day
