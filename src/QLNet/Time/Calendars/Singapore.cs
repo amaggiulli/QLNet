@@ -39,7 +39,7 @@ namespace QLNet
    /// Christmas, December 25th 
    ///
    /// Other holidays for which no rule is given
-   /// (data available for 2004-2010, 2012-2014,  2019-2024 only:)
+   /// (data available for 2004-2010, 2012-2014, 2019-2027 only:)
    /// Chinese New Year
    /// Hari Raya Haji
    /// Vesak Poya Day
@@ -66,111 +66,112 @@ namespace QLNet
             var em = easterMonday(y);
 
             if (isWeekend(w)
-                // New Year's Day
-                || ((d == 1 || (d == 2 && w == DayOfWeek.Monday)) && m == Month.January)
-                // Good Friday
-                || (dd == em - 3)
-                // Labor Day
-                || (d == 1 && m == Month.May)
-                // National Day
-                || ((d == 9 || (d == 10 && w == DayOfWeek.Monday)) && m == Month.August)
-                // Christmas Day
-                || (d == 25 && m == Month.December)
+               // New Year's Day
+               || ((d == 1 || (d == 2 && w == DayOfWeek.Monday)) && m == Month.January)
+               // Good Friday
+               || (dd == em-3)
+               // Labor Day
+               || (d == 1 && m == Month.May)
+               // National Day
+               || ((d == 9 || (d == 10 && w == DayOfWeek.Monday)) && m == Month.August)
+               // Christmas Day
+               || (d == 25 && m == Month.December)
 
-                // Chinese New Year
-                || ((d == 22 || d == 23) && m == Month.January && y == 2004)
-                || ((d == 9 || d == 10) && m == Month.February && y == 2005)
-                || ((d == 30 || d == 31) && m == Month.January && y == 2006)
-                || ((d == 19 || d == 20) && m == Month.February && y == 2007)
-                || ((d == 7 || d == 8) && m == Month.February && y == 2008)
-                || ((d == 26 || d == 27) && m == Month.January && y == 2009)
-                || ((d == 15 || d == 16) && m == Month.January && y == 2010)
-                || ((d == 23 || d == 24) && m == Month.January && y == 2012)
-                || ((d == 11 || d == 12) && m == Month.February && y == 2013)
-                || (d == 31 && m == Month.January && y == 2014)
-                || (d == 1 && m == Month.February && y == 2014)
+               // Chinese New Year
+               || ((d == 22 || d == 23) && m == Month.January && y == 2004)
+               || ((d == 9 || d == 10) && m == Month.February && y == 2005)
+               || ((d == 30 || d == 31) && m == Month.January && y == 2006)
+               || ((d == 19 || d == 20) && m == Month.February && y == 2007)
+               || ((d == 7 || d == 8) && m == Month.February && y == 2008)
+               || ((d == 26 || d == 27) && m == Month.January && y == 2009)
+               || ((d == 15 || d == 16) && m == Month.January && y == 2010)
+               || ((d == 23 || d == 24) && m == Month.January && y == 2012)
+               || ((d == 11 || d == 12) && m == Month.February && y == 2013)
+               || (d == 31 && m == Month.January && y == 2014)
+               || (d == 1 && m == Month.February && y == 2014)
 
-                // Hari Raya Haji
-                || ((d == 1 || d == 2) && m == Month.February && y == 2004)
-                || (d == 21 && m == Month.January && y == 2005)
-                || (d == 10 && m == Month.January && y == 2006)
-                || (d == 2 && m == Month.January && y == 2007)
-                || (d == 20 && m == Month.December && y == 2007)
-                || (d == 8 && m == Month.December && y == 2008)
-                || (d == 27 && m == Month.November && y == 2009)
-                || (d == 17 && m == Month.November && y == 2010)
-                || (d == 26 && m == Month.October && y == 2012)
-                || (d == 15 && m == Month.October && y == 2013)
-                || (d == 6 && m == Month.October && y == 2014)
+               // Hari Raya Haji
+               || ((d == 1 || d == 2) && m == Month.February && y == 2004)
+               || (d == 21 && m == Month.January && y == 2005)
+               || (d == 10 && m == Month.January && y == 2006)
+               || (d == 2 && m == Month.January && y == 2007)
+               || (d == 20 && m == Month.December && y == 2007)
+               || (d == 8 && m == Month.December && y == 2008)
+               || (d == 27 && m == Month.November && y == 2009)
+               || (d == 17 && m == Month.November && y == 2010)
+               || (d == 26 && m == Month.October && y == 2012)
+               || (d == 15 && m == Month.October && y == 2013)
+               || (d == 6 && m == Month.October && y == 2014)
 
-                // Vesak Poya Day
-                || (d == 2 && m == Month.June && y == 2004)
-                || (d == 22 && m == Month.May && y == 2005)
-                || (d == 12 && m == Month.May && y == 2006)
-                || (d == 31 && m == Month.May && y == 2007)
-                || (d == 18 && m == Month.May && y == 2008)
-                || (d == 9 && m == Month.May && y == 2009)
-                || (d == 28 && m == Month.May && y == 2010)
-                || (d == 5 && m == Month.May && y == 2012)
-                || (d == 24 && m == Month.May && y == 2013)
-                || (d == 13 && m == Month.May && y == 2014)
+               // Vesak Poya Day
+               || (d == 2 && m == Month.June && y == 2004)
+               || (d == 22 && m == Month.May && y == 2005)
+               || (d == 12 && m == Month.May && y == 2006)
+               || (d == 31 && m == Month.May && y == 2007)
+               || (d == 18 && m == Month.May && y == 2008)
+               || (d == 9 && m == Month.May && y == 2009)
+               || (d == 28 && m == Month.May && y == 2010)
+               || (d == 5 && m == Month.May && y == 2012)
+               || (d == 24 && m == Month.May && y == 2013)
+               || (d == 13 && m == Month.May && y == 2014)
 
-                // Deepavali
-                || (d == 11 && m == Month.November && y == 2004)
-                || (d == 8 && m == Month.November && y == 2007)
-                || (d == 28 && m == Month.October && y == 2008)
-                || (d == 16 && m == Month.November && y == 2009)
-                || (d == 5 && m == Month.November && y == 2010)
-                || (d == 13 && m == Month.November && y == 2012)
-                || (d == 2 && m == Month.November && y == 2013)
-                || (d == 23 && m == Month.October && y == 2014)
+               // Deepavali
+               || (d == 11 && m == Month.November && y == 2004)
+               || (d == 8 && m == Month.November && y == 2007)
+               || (d == 28 && m == Month.October && y == 2008)
+               || (d == 16 && m == Month.November && y == 2009)
+               || (d == 5 && m == Month.November && y == 2010)
+               || (d == 13 && m == Month.November && y == 2012)
+               || (d == 2 && m == Month.November && y == 2013)
+               || (d == 23 && m == Month.October && y == 2014)
 
-                // Diwali
-                || (d == 1 && m == Month.November && y == 2005)
+               // Diwali
+               || (d == 1 && m == Month.November && y == 2005)
 
-                // Hari Raya Puasa
-                || ((d == 14 || d == 15) && m == Month.November && y == 2004)
-                || (d == 3 && m == Month.November && y == 2005)
-                || (d == 24 && m == Month.October && y == 2006)
-                || (d == 13 && m == Month.October && y == 2007)
-                || (d == 1 && m == Month.October && y == 2008)
-                || (d == 21 && m == Month.September && y == 2009)
-                || (d == 10 && m == Month.September && y == 2010)
-                || (d == 20 && m == Month.August && y == 2012)
-                || (d == 8 && m == Month.August && y == 2013)
-                || (d == 28 && m == Month.July && y == 2014)
+               // Hari Raya Puasa
+               || ((d == 14 || d == 15) && m == Month.November && y == 2004)
+               || (d == 3 && m == Month.November && y == 2005)
+               || (d == 24 && m == Month.October && y == 2006)
+               || (d == 13 && m == Month.October && y == 2007)
+               || (d == 1 && m == Month.October && y == 2008)
+               || (d == 21 && m == Month.September && y == 2009)
+               || (d == 10 && m == Month.September && y == 2010)
+               || (d == 20 && m == Month.August && y == 2012)
+               || (d == 8 && m == Month.August && y == 2013)
+               || (d == 28 && m == Month.July && y == 2014)
                )
-               return false;
+               return false; // NOLINT(readability-simplify-boolean-expr)
 
+            // https://api2.sgx.com/sites/default/files/2019-01/2019%20DT%20Calendar.pdf
             if (y == 2019)
             {
                if ( // Chinese New Year
-                   ((d == 5 || d == 6) && m == Month.February)
-                   // Vesak Poya Day
-                   || (d == 20 && m == Month.May)
+                  ((d == 5 || d == 6) && m == Month.February)
+                  // Vesak Poya Day
+                  || (d == 20 && m == Month.May)
                   // Hari Raya Puasa
-                   || (d == 5 && m == Month.June)
-                   // Hari Raya Haji
-                   || (d == 12 && m == Month.August)
-                   // Deepavali
-                   || (d == 28 && m == Month.October)
-                   )
-                return false;
+                  || (d == 5 && m == Month.June)
+                  // Hari Raya Haji
+                  || (d == 12 && m == Month.August)
+                  // Deepavali
+                  || (d == 28 && m == Month.October)
+                  )
+                  return false;
             }
 
             // https://api2.sgx.com/sites/default/files/2020-11/SGX%20Derivatives%20Trading%20Calendar%202020_Dec%20Update_D3.pdf
             if (y == 2020)
             {
                if ( // Chinese New Year
-                   (d == 27 && m == Month.January)
-                   // Vesak Poya Day
-                   || (d == 7 && m == Month.May)
-                   // Hari Raya Puasa
-                   || (d == 25 && m == Month.May)
-                   // Hari Raya Haji
-                   || (d == 31 && m == Month.July)
-                   // Deepavali
-                   || (d == 14 && m == Month.November)
+                  (d == 27 && m == Month.January)
+                  // Vesak Poya Day
+                  || (d == 7 && m == Month.May)
+                  // Hari Raya Puasa
+                  || (d == 25 && m == Month.May)
+                  // Hari Raya Haji
+                  || (d == 31 && m == Month.July)
+                  // Deepavali
+                  || (d == 14 && m == Month.November)
                   )
                   return false;
             }
@@ -179,15 +180,15 @@ namespace QLNet
             if (y == 2021)
             {
                if ( // Chinese New Year
-                   (d == 12 && m == Month.February)
-                   // Hari Raya Puasa
-                   || (d == 13 && m == Month.May)
-                   // Vesak Poya Day
-                   || (d == 26 && m == Month.May)
-                   // Hari Raya Haji
-                   || (d == 20 && m == Month.July)
-                   // Deepavali
-                   || (d == 4 && m == Month.November)
+                  (d == 12 && m == Month.February)
+                  // Hari Raya Puasa
+                  || (d == 13 && m == Month.May)
+                  // Vesak Poya Day
+                  || (d == 26 && m == Month.May)
+                  // Hari Raya Haji
+                  || (d == 20 && m == Month.July)
+                  // Deepavali
+                  || (d == 4 && m == Month.November)
                   )
                   return false;
             }
@@ -196,19 +197,19 @@ namespace QLNet
             if (y == 2022)
             {
                if (// Chinese New Year
-                   ((d == 1 || d == 2) && m == Month.February)
-                   // Labour Day
-                   || (d == 2 && m == Month.May)
-                   // Hari Raya Puasa
-                   || (d == 3 && m == Month.May)
-                   // Vesak Poya Day
-                   || (d == 16 && m == Month.May)
-                   // Hari Raya Haji
-                   || (d == 11 && m == Month.July)
-                   // Deepavali
-                   || (d == 24 && m == Month.October)
-                   // Christmas Day
-                   || (d == 26 && m == Month.December)
+                  ((d == 1 || d == 2) && m == Month.February)
+                  // Labour Day
+                  || (d == 2 && m == Month.May)
+                  // Hari Raya Puasa
+                  || (d == 3 && m == Month.May)
+                  // Vesak Poya Day
+                  || (d == 16 && m == Month.May)
+                  // Hari Raya Haji
+                  || (d == 11 && m == Month.July)
+                  // Deepavali
+                  || (d == 24 && m == Month.October)
+                  // Christmas Day
+                  || (d == 26 && m == Month.December)
                   )
                   return false;
             }
@@ -217,32 +218,78 @@ namespace QLNet
             if (y == 2023)
             {
                if (// Chinese New Year
-                   ((d == 23 || d == 24) && m == Month.January)
-                   // Hari Raya Puasa
-                   || (d == 22 && m == Month.April)
-                   // Vesak Poya Day
-                   || (d == 2 && m == Month.June)
-                   // Hari Raya Haji
-                   || (d == 29 && m == Month.June)
-                   // Public holiday on polling day
-                   || (d == 1 && m == Month.September)
-                   // Deepavali
-                   || (d == 13 && m == Month.November))
+                  ((d == 23 || d == 24) && m == Month.January)
+                  // Hari Raya Puasa
+                  || (d == 22 && m == Month.April)
+                  // Vesak Poya Day
+                  || (d == 2 && m == Month.June)
+                  // Hari Raya Haji
+                  || (d == 29 && m == Month.June)
+                  // Public holiday on polling day
+                  || (d == 1 && m == Month.September)
+                  // Deepavali
+                  || (d == 13 && m == Month.November))
                   return false;
             }
             // https://api2.sgx.com/sites/default/files/2024-01/SGX%20Calendar%202024_2.pdf
             if (y == 2024)
             {
                if (// Chinese New Year
-                   (d == 12 && m == Month.February)
-                   // Hari Raya Puasa
-                   || (d == 10 && m == Month.April)
-                   // Vesak Poya Day
-                   || (d == 22 && m == Month.May)
-                   // Hari Raya Haji
-                   || (d == 17 && m == Month.June)
-                   // Deepavali
-                   || (d == 31 && m == Month.October))
+                  (d == 12 && m == Month.February)
+                  // Hari Raya Puasa
+                  || (d == 10 && m == Month.April)
+                  // Vesak Poya Day
+                  || (d == 22 && m == Month.May)
+                  // Hari Raya Haji
+                  || (d == 17 && m == Month.June)
+                  // Deepavali
+                  || (d == 31 && m == Month.October))
+                  return false;
+            }
+
+            // https://api2.sgx.com/sites/default/files/2025-07/DT%20Trading%20Calendar%202025%20%28updated%2031%20Jul%202025%29.pdf
+            if (y == 2025)
+            {
+               if (// Chinese New Year
+                  ((d == 29 || d == 30) && m == Month.January)
+                  // Hari Raya Puasa
+                  || (d == 31 && m == Month.March)
+                  // Vesak Poya Day
+                  || (d == 12 && m == Month.May)
+                  // Deepavali
+                  || (d == 20 && m == Month.October))
+                  return false;
+            }
+
+            // https://api2.sgx.com/sites/default/files/2026-01/SGX%20Calendar%202026_2.pdf
+            if (y == 2026)
+            {
+               if (// Chinese New Year
+                  ((d == 17 || d == 18) && m == Month.February)
+                  // Hari Raya Puasa
+                  || (d == 20 && m == Month.March)
+                  // Hari Raya Haji
+                  || (d == 27 && m == Month.May)
+                  // Vesak Day (Sunday May 31st, observed Monday June 1st)
+                  || (d == 1 && m == Month.June)
+                  // Deepavali (Sunday Nov 8th, observed Monday Nov 9th)
+                  || (d == 9 && m == Month.November))
+                  return false;
+            }
+
+            // https://data.gov.sg/datasets/d_0ba69fc6d56717ff0bf8083c6af3bb84/view
+            if (y == 2027)
+            {
+               if (// Chinese New Year (Sat/Sun 6-7 Feb, observed Monday 8 Feb)
+                  (d == 8 && m == Month.February)
+                  // Hari Raya Puasa
+                  || (d == 10 && m == Month.March)
+                  // Hari Raya Haji
+                  || (d == 17 && m == Month.May)
+                  // Vesak Day
+                  || (d == 20 && m == Month.May)
+                  // Deepavali
+                  || (d == 28 && m == Month.October))
                   return false;
             }
             return true;

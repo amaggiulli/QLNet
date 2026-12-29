@@ -25,7 +25,7 @@ namespace QLNet
    /// Indian calendars
    /// </summary>
    /// <remarks>
-   /// Holidays for the National Stock Exchange
+   /// Clearing holidays for the National Stock Exchange
    /// (data from http://www.nse-india.com/):
    /// Saturdays
    /// Sundays
@@ -38,7 +38,7 @@ namespace QLNet
    /// Christmas, December 25th
    ///
    /// Other holidays for which no rule is given
-   /// (data available for 2005-2013 only:)
+   /// (data available for 2005-2027 only:)
    /// Bakri Id
    /// Moharram
    /// Mahashivratri
@@ -68,34 +68,34 @@ namespace QLNet
          public override bool isBusinessDay(Date date)
          {
             var w = date.DayOfWeek;
-            int d = date.Day, dd = date.DayOfYear;
+            int d = date.Day;
             var m = (Month)date.Month;
             var y = date.Year;
+            int dd = date.DayOfYear;
             var em = easterMonday(y);
 
             if (isWeekend(w)
-                // Republic Day
-                || (d == 26 && m == Month.January)
-                // Good Friday
-                || (dd == em - 3)
-                // Ambedkar Jayanti
-                || (d == 14 && m == Month.April)
-                // May Day
-                || (d == 1 && m == Month.May)
-                // Independence Day
-                || (d == 15 && m == Month.August)
-                // Gandhi Jayanti
-                || (d == 2 && m == Month.October)
-                // Christmas
-                || (d == 25 && m == Month.December)
-               )
+               // Republic Day
+               || (d == 26 && m == Month.January)
+               // Good Friday
+               || (dd == em - 3)
+               // Ambedkar Jayanti
+               || (d == 14 && m == Month.April)
+               // May Day
+               || (d == 1 && m == Month.May)
+               // Independence Day
+               || (d == 15 && m == Month.August)
+               // Gandhi Jayanti
+               || (d == 2 && m == Month.October)
+               // Christmas
+               || (d == 25 && m == Month.December))
                return false;
 
             if (y == 2005)
             {
                // Moharram, Holi, Maharashtra Day, and Ramzan Id fall
                // on Saturday or Sunday in 2005
-               if (// Bakri Id
+               if ( // Bakri Id
                   (d == 21 && m == Month.January)
                   // Ganesh Chaturthi
                   || (d == 7 && m == Month.September)
@@ -106,14 +106,13 @@ namespace QLNet
                   // Bhaubeej
                   || (d == 3 && m == Month.November)
                   // Guru Nanak Jayanti
-                  || (d == 15 && m == Month.November)
-               )
+                  || (d == 15 && m == Month.November))
                   return false;
             }
 
             if (y == 2006)
             {
-               if (// Bakri Id
+               if ( // Bakri Id
                   (d == 11 && m == Month.January)
                   // Moharram
                   || (d == 9 && m == Month.February)
@@ -128,14 +127,13 @@ namespace QLNet
                   // Bhaubeej
                   || (d == 24 && m == Month.October)
                   // Ramzan Id
-                  || (d == 25 && m == Month.October)
-               )
+                  || (d == 25 && m == Month.October))
                   return false;
             }
 
             if (y == 2007)
             {
-               if (// Bakri Id
+               if ( // Bakri Id
                   (d == 1 && m == Month.January)
                   // Moharram
                   || (d == 30 && m == Month.January)
@@ -150,14 +148,13 @@ namespace QLNet
                   // Laxmi Puja
                   || (d == 9 && m == Month.November)
                   // Bakri Id (again)
-                  || (d == 21 && m == Month.December)
-               )
+                  || (d == 21 && m == Month.December))
                   return false;
             }
 
             if (y == 2008)
             {
-               if (// Mahashivratri
+               if ( // Mahashivratri
                   (d == 6 && m == Month.March)
                   // Id-E-Milad
                   || (d == 20 && m == Month.March)
@@ -180,14 +177,13 @@ namespace QLNet
                   // Gurunanak Jayanti
                   || (d == 13 && m == Month.November)
                   // Bakri Id
-                  || (d == 9 && m == Month.December)
-               )
+                  || (d == 9 && m == Month.December))
                   return false;
             }
 
             if (y == 2009)
             {
-               if (// Moharram
+               if ( // Moharram
                   (d == 8 && m == Month.January)
                   // Mahashivratri
                   || (d == 23 && m == Month.February)
@@ -210,14 +206,13 @@ namespace QLNet
                   // Gurunanak Jayanti
                   || (d == 2 && m == Month.November)
                   // Moharram (again)
-                  || (d == 28 && m == Month.December)
-               )
+                  || (d == 28 && m == Month.December))
                   return false;
             }
 
             if (y == 2010)
             {
-               if (// New Year's Day
+               if ( // New Year's Day
                   (d == 1 && m == Month.January)
                   // Mahashivratri
                   || (d == 12 && m == Month.February)
@@ -232,14 +227,13 @@ namespace QLNet
                   // Bakri Id
                   || (d == 17 && m == Month.November)
                   // Moharram
-                  || (d == 17 && m == Month.December)
-               )
+                  || (d == 17 && m == Month.December))
                   return false;
             }
 
             if (y == 2011)
             {
-               if (// Mahashivratri
+               if ( // Mahashivratri
                   (d == 2 && m == Month.March)
                   // Ram Navmi
                   || (d == 12 && m == Month.April)
@@ -258,14 +252,13 @@ namespace QLNet
                   // Gurunanak Jayanti
                   || (d == 10 && m == Month.November)
                   // Moharram
-                  || (d == 6 && m == Month.December)
-               )
+                  || (d == 6 && m == Month.December))
                   return false;
             }
 
             if (y == 2012)
             {
-               if (// Mahashivratri
+               if ( // Mahashivratri
                   (d == 20 && m == Month.February)
                   // Holi
                   || (d == 8 && m == Month.March)
@@ -280,14 +273,13 @@ namespace QLNet
                   // Diwali - Balipratipada
                   || (d == 14 && m == Month.November)
                   // Gurunanak Jayanti
-                  || (d == 28 && m == Month.November)
-               )
+                  || (d == 28 && m == Month.November))
                   return false;
             }
 
             if (y == 2013)
             {
-               if (// Holi
+               if ( // Holi
                   (d == 27 && m == Month.March)
                   // Ram Navmi
                   || (d == 19 && m == Month.April)
@@ -302,14 +294,13 @@ namespace QLNet
                   // Diwali - Balipratipada
                   || (d == 4 && m == Month.November)
                   // Moharram
-                  || (d == 14 && m == Month.November)
-               )
+                  || (d == 14 && m == Month.November))
                   return false;
             }
 
             if (y == 2014)
             {
-               if (// Mahashivratri
+               if ( // Mahashivratri
                   (d == 27 && m == Month.February)
                   // Holi
                   || (d == 17 && m == Month.March)
@@ -328,216 +319,438 @@ namespace QLNet
                   // Moharram
                   || (d == 4 && m == Month.November)
                   // Gurunank Jayanti
-                  || (d == 6 && m == Month.November)
-               )
+                  || (d == 6 && m == Month.November))
+                  return false;
+            }
+
+            if (y == 2015)
+            {
+               if ( // Mahashivratri
+                  (d == 17 && m == Month.February)
+                  // Chatrapati Shivaji Jayanti
+                  || (d == 19 && m == Month.February)
+                  // Holi
+                  || (d == 6 && m == Month.March)
+                  // Annual Bank Closing
+                  || (d == 1 && m == Month.April)
+                  // Mahavir Jayanti
+                  || (d == 2 && m == Month.April)
+                  // Buddha Pournima
+                  || (d == 4 && m == Month.May)
+                  // Annual Closing of RBI
+                  || (d == 1 && m == Month.July)
+                  // Parsi New Year
+                  || (d == 18 && m == Month.August)
+                  // Ganesh Chaturthi
+                  || (d == 17 && m == Month.September)
+                  // Bakri Id
+                  || (d == 25 && m == Month.September)
+                  // Dasera
+                  || (d == 22 && m == Month.October)
+                  // Diwali - Laxmi Pujan
+                  || (d == 11 && m == Month.November)
+                  // Diwali - Balipratipada
+                  || (d == 12 && m == Month.November)
+                  // Gurunank Jayanti
+                  || (d == 25 && m == Month.November)
+                  // Id-E-Milad
+                  || (d == 24 && m == Month.December))
+                  return false;
+            }
+
+            if (y == 2016)
+            {
+               if ( // Chatrapati Shivaji Jayanti
+                  (d == 19 && m == Month.February)
+                  // Mahashivratri
+                  || (d == 7 && m == Month.March)
+                  // Holi
+                  || (d == 24 && m == Month.March)
+                  // Annual Bank Closing
+                  || (d == 1 && m == Month.April)
+                  // Gudi Padwa
+                  || (d == 8 && m == Month.April)
+                  // Ram Navami
+                  || (d == 15 && m == Month.April)
+                  // Mahavir Jayanti
+                  || (d == 19 && m == Month.April)
+                  // Ramzan Id
+                  || (d == 6 && m == Month.July)
+                  // Parsi New Year
+                  || (d == 17 && m == Month.August)
+                  // Ganesh Chaturthi
+                  || (d == 5 && m == Month.September)
+                  // Bakri Id
+                  || (d == 13 && m == Month.September)
+                  // Dasera
+                  || (d == 11 && m == Month.October)
+                  // Moharram
+                  || (d == 12 && m == Month.October)
+                  // Diwali - Balipratipada
+                  || (d == 31 && m == Month.October)
+                  // Gurunank Jayanti
+                  || (d == 14 && m == Month.November)
+                  // Id-E-Milad
+                  || (d == 12 && m == Month.December))
+                  return false;
+            }
+
+            if (y == 2017)
+            {
+               if ( // Mahashivratri
+                  (d == 24 && m == Month.February)
+                  // Holi
+                  || (d == 13 && m == Month.March)
+                  // Gudi Padwa
+                  || (d == 28 && m == Month.March)
+                  // Ram Navami
+                  || (d == 4 && m == Month.April)
+                  // Buddha Pournima
+                  || (d == 10 && m == Month.May)
+                  // Ramzan Id
+                  || (d == 26 && m == Month.June)
+                  // Parsi New Year
+                  || (d == 17 && m == Month.August)
+                  // Ganesh Chaturthi
+                  || (d == 25 && m == Month.August)
+                  // Diwali - Laxmi Pujan
+                  || (d == 19 && m == Month.October)
+                  // Diwali - Balipratipada
+                  || (d == 20 && m == Month.October)
+                  // Id-E-Milad
+                  || (d == 1 && m == Month.December))
+                  return false;
+            }
+
+            if (y == 2018)
+            {
+               if ( // Mahashivratri
+                  (d == 13 && m == Month.February)
+                  // Chatrapati Shivaji Jayanti
+                  || (d == 19 && m == Month.February)
+                  // Holi
+                  || (d == 2 && m == Month.March)
+                  // Mahavir Jayanti
+                  || (d == 29 && m == Month.March)
+                  // Buddha Pournima
+                  || (d == 30 && m == Month.April)
+                  // Parsi New Year
+                  || (d == 17 && m == Month.August)
+                  // Bakri Id
+                  || (d == 22 && m == Month.August)
+                  // Ganesh Chaturthi
+                  || (d == 13 && m == Month.September)
+                  // Moharram
+                  || (d == 20 && m == Month.September)
+                  // Dasera
+                  || (d == 18 && m == Month.October)
+                  // Diwali - Laxmi Pujan
+                  || (d == 7 && m == Month.November)
+                  // Diwali - Balipratipada
+                  || (d == 8 && m == Month.November)
+                  // Id-E-Milad
+                  || (d == 21 && m == Month.November)
+                  // Gurunank Jayanti
+                  || (d == 23 && m == Month.November))
                   return false;
             }
 
             if (y == 2019)
             {
-               if (// Chatrapati Shivaji Jayanti
-                   (d == 19 && m == Month.February)
-                   // Mahashivratri
-                   || (d == 4 && m == Month.March)
-                   // Holi
-                   || (d == 21 && m == Month.March)
-                   // Annual Bank Closing
-                   || (d == 1 && m == Month.April)
-                   // Mahavir Jayanti
-                   || (d == 17 && m == Month.April)
-                   // Parliamentary Elections
-                   || (d == 29 && m == Month.April)
-                   // Ramzan Id
-                   || (d == 05 && m == Month.June)
-                   // Bakri Id
-                   || (d == 12 && m == Month.August)
-                   // Ganesh Chaturthi
-                   || (d == 2 && m == Month.September)
-                   // Moharram
-                   || (d == 10 && m == Month.September)
-                   // Dasera
-                   || (d == 8 && m == Month.October)
-                   // General Assembly Elections in Maharashtra
-                   || (d == 21 && m == Month.October)
-                   // Diwali - Balipratipada
-                   || (d == 28 && m == Month.October)
-                   // Gurunank Jayanti
-                   || (d == 12 && m == Month.November)
-                   )
+               if ( // Chatrapati Shivaji Jayanti
+                  (d == 19 && m == Month.February)
+                  // Mahashivratri
+                  || (d == 4 && m == Month.March)
+                  // Holi
+                  || (d == 21 && m == Month.March)
+                  // Annual Bank Closing
+                  || (d == 1 && m == Month.April)
+                  // Mahavir Jayanti
+                  || (d == 17 && m == Month.April)
+                  // Parliamentary Elections
+                  || (d == 29 && m == Month.April)
+                  // Ramzan Id
+                  || (d == 05 && m == Month.June)
+                  // Bakri Id
+                  || (d == 12 && m == Month.August)
+                  // Ganesh Chaturthi
+                  || (d == 2 && m == Month.September)
+                  // Moharram
+                  || (d == 10 && m == Month.September)
+                  // Dasera
+                  || (d == 8 && m == Month.October)
+                  // General Assembly Elections in Maharashtra
+                  || (d == 21 && m == Month.October)
+                  // Diwali - Balipratipada
+                  || (d == 28 && m == Month.October)
+                  // Gurunank Jayanti
+                  || (d == 12 && m == Month.November))
                   return false;
             }
 
             if (y == 2020)
             {
-               if (// Chatrapati Shivaji Jayanti
-                   (d == 19 && m == Month.February)
-                   // Mahashivratri
-                   || (d == 21 && m == Month.February)
-                   // Holi
-                   || (d == 10 && m == Month.March)
-                   // Gudi Padwa
-                   || (d == 25 && m == Month.March)
-                   // Annual Bank Closing
-                   || (d == 1 && m == Month.April)
-                   // Ram Navami
-                   || (d == 2 && m == Month.April)
-                   // Mahavir Jayanti
-                   || (d == 6 && m == Month.April)
-                   // Buddha Pournima
-                   || (d == 7 && m == Month.May)
-                   // Ramzan Id
-                   || (d == 25 && m == Month.May)
-                   // Id-E-Milad
-                   || (d == 30 && m == Month.October)
-                   // Diwali - Balipratipada
-                   || (d == 16 && m == Month.November)
-                   // Gurunank Jayanti
-                   || (d == 30 && m == Month.November)
-                   )
+               if ( // Chatrapati Shivaji Jayanti
+                  (d == 19 && m == Month.February)
+                  // Mahashivratri
+                  || (d == 21 && m == Month.February)
+                  // Holi
+                  || (d == 10 && m == Month.March)
+                  // Gudi Padwa
+                  || (d == 25 && m == Month.March)
+                  // Annual Bank Closing
+                  || (d == 1 && m == Month.April)
+                  // Ram Navami
+                  || (d == 2 && m == Month.April)
+                  // Mahavir Jayanti
+                  || (d == 6 && m == Month.April)
+                  // Buddha Pournima
+                  || (d == 7 && m == Month.May)
+                  // Ramzan Id
+                  || (d == 25 && m == Month.May)
+                  // Id-E-Milad
+                  || (d == 30 && m == Month.October)
+                  // Diwali - Balipratipada
+                  || (d == 16 && m == Month.November)
+                  // Gurunank Jayanti
+                  || (d == 30 && m == Month.November))
                   return false;
             }
 
             if (y == 2021)
             {
-               if (// Chatrapati Shivaji Jayanti
-                   (d == 19 && m == Month.February)
+               if ( // Chatrapati Shivaji Jayanti
+                  (d == 19 && m == Month.February)
                   // Mahashivratri
-                   || (d == 11 && m == Month.March)
+                  || (d == 11 && m == Month.March)
                   // Holi
-                   || (d == 29 && m == Month.March) 
-                   // Gudi Padwa
-                   || (d == 13 && m == Month.April)
-                   // Mahavir Jayanti
-                   || (d == 14 && m == Month.April)
-                   // Ram Navami
-                   || (d == 21 && m == Month.April)
-                   // Buddha Pournima
-                   || (d == 26 && m == Month.May)
-                   // Bakri Id
-                   || (d == 21 && m == Month.July)
-                   // Ganesh Chaturthi
-                   || (d == 10 && m == Month.September)
-                   // Dasera
-                   || (d == 15 && m == Month.October)
-                   // Id-E-Milad
-                   || (d == 19 && m == Month.October)
-                   // Diwali - Balipratipada
-                   || (d == 5 && m == Month.November)
-                   // Gurunank Jayanti
-                   || (d == 19 && m == Month.November))
-                return false;
+                  || (d == 29 && m == Month.March)
+                  // Annual Bank Closing
+                  || (d == 1 && m == Month.April)
+                  // Gudi Padwa
+                  || (d == 13 && m == Month.April)
+                  // Mahavir Jayanti
+                  || (d == 14 && m == Month.April)
+                  // Ram Navami
+                  || (d == 21 && m == Month.April)
+                  // Ramzan Id
+                  || (d == 13 && m == Month.May)
+                  // Buddha Pournima
+                  || (d == 26 && m == Month.May)
+                  // Bakri Id
+                  || (d == 21 && m == Month.July)
+                  // Parsi New Year
+                  || (d == 16 && m == Month.August)
+                  // Moharram
+                  || (d == 19 && m == Month.August)
+                  // Ganesh Chaturthi
+                  || (d == 10 && m == Month.September)
+                  // Dasera
+                  || (d == 15 && m == Month.October)
+                  // Id-E-Milad
+                  || (d == 19 && m == Month.October)
+                  // Diwali - Laxmi Pujan
+                  || (d == 4 && m == Month.November)
+                  // Diwali - Balipratipada
+                  || (d == 5 && m == Month.November)
+                  // Gurunank Jayanti
+                  || (d == 19 && m == Month.November))
+                  return false;
             }
 
             if (y == 2022)
             {
                if ( // Mahashivratri
-               (d == 1 && m == Month.March)
-               // Holi
-                || (d == 18 && m == Month.March)
-                // Ramzan Id
-                || (d == 3 && m == Month.May)
-                // Buddha Pournima
-                || (d == 16 && m == Month.May)
-                // Ganesh Chaturthi
-                || (d == 31 && m == Month.August)
-                // Dasera
-                || (d == 5 && m == Month.October)
-                // Diwali - Balipratipada
-                || (d == 26 && m == Month.October)
-                // Gurunank Jayanti
-                || (d == 8 && m == Month.November))
-                return false;
+                  (d == 1 && m == Month.March)
+                  // Holi
+                  || (d == 18 && m == Month.March)
+                  // Annual Bank Closing
+                  || (d == 1 && m == Month.April)
+                  // Ramzan Id
+                  || (d == 3 && m == Month.May)
+                  // Buddha Pournima
+                  || (d == 16 && m == Month.May)
+                  // Moharram
+                  || (d == 9 && m == Month.August)
+                  // Parsi New Year
+                  || (d == 16 && m == Month.August)
+                  // Ganesh Chaturthi
+                  || (d == 31 && m == Month.August)
+                  // Dasera
+                  || (d == 5 && m == Month.October)
+                  // Diwali - Laxmi Pujan
+                  || (d == 24 && m == Month.October)
+                  // Diwali - Balipratipada
+                  || (d == 26 && m == Month.October)
+                  // Gurunank Jayanti
+                  || (d == 8 && m == Month.November))
+                  return false;
             }
 
             if (y == 2023)
             {
                if (
-               // Holi
-                (d == 7 && m == Month.March)
-               // Gudi Padwa
-                || (d == 22 && m == Month.March)
-               // Ram Navami
-                || (d == 30 && m == Month.March)
-                // Mahavir Jayanti
-                || (d == 4 && m == Month.April)
-               // Buddha Pournima
-                || (d == 5 && m == Month.May)
-               // Bakri Id
-                || (d == 29 && m == Month.June)
-                // Parsi New year
-                || (d == 16 && m == Month.August)
-                // Ganesh Chaturthi
-                || (d == 19 && m == Month.September)
-                // Id-E-Milad (was moved to Friday 29th)
-                || (d == 29 && m == Month.September)
-                // Dasera
-                || (d == 24 && m == Month.October)
-                // Diwali - Balipratipada
-                || (d == 14 && m == Month.November)
-                // Gurunank Jayanti
-                || (d == 27 && m == Month.November))
-                return false;
+                  // Holi
+                  (d == 7 && m == Month.March)
+                  // Gudi Padwa
+                  || (d == 22 && m == Month.March)
+                  // Ram Navami
+                  || (d == 30 && m == Month.March)
+                  // Mahavir Jayanti
+                  || (d == 4 && m == Month.April)
+                  // Buddha Pournima
+                  || (d == 5 && m == Month.May)
+                  // Bakri Id
+                  || (d == 29 && m == Month.June)
+                  // Parsi New year
+                  || (d == 16 && m == Month.August)
+                  // Ganesh Chaturthi
+                  || (d == 19 && m == Month.September)
+                  // Id-E-Milad (was moved to Friday 29th)
+                  || (d == 29 && m == Month.September)
+                  // Dasera
+                  || (d == 24 && m == Month.October)
+                  // Diwali - Balipratipada
+                  || (d == 14 && m == Month.November)
+                  // Gurunank Jayanti
+                  || (d == 27 && m == Month.November))
+                  return false;
             }
 
             if (y == 2024)
             {
                if ( // Special holiday
-                (d == 22 && m == Month.January)
-                // Chatrapati Shivaji Jayanti
-                || (d == 19 && m == Month.February)
-               // Mahashivratri
-                || (d == 8 && m == Month.March)
-               // Holi
-                || (d == 25 && m == Month.March)
-                // Annual Bank Closing
-                || (d == 1 && m == Month.April)
-                // Gudi Padwa
-                || (d == 9 && m == Month.April)
-                // Id-Ul-Fitr (Ramadan Eid)
-                || (d == 11 && m == Month.April)
-                // Ram Navami
-                || (d == 17 && m == Month.April)
-                // Mahavir Jayanti
-                || (d == 21 && m == Month.April)
-                // General Parliamentary Elections
-                || (d == 20 && m == Month.May)
-                // Buddha Pournima
-                || (d == 23 && m == Month.May)
-               // Bakri Eid
-                || (d == 17 && m == Month.June)
-                // Moharram
-                || (d == 17 && m == Month.July)
-                // Eid-E-Milad (estimated Sunday 15th or Monday 16th)
-                || (d == 16 && m == Month.September)
-                // Diwali-Laxmi Pujan
-                || (d == 1 && m == Month.November)
-                // Gurunank Jayanti
-                || (d == 15 && m == Month.November))
-                return false;
+                  (d == 22 && m == Month.January)
+                  // Chatrapati Shivaji Jayanti
+                  || (d == 19 && m == Month.February)
+                  // Mahashivratri
+                  || (d == 8 && m == Month.March)
+                  // Holi
+                  || (d == 25 && m == Month.March)
+                  // Annual Bank Closing
+                  || (d == 1 && m == Month.April)
+                  // Gudi Padwa
+                  || (d == 9 && m == Month.April)
+                  // Id-Ul-Fitr (Ramadan Eid)
+                  || (d == 11 && m == Month.April)
+                  // Ram Navami
+                  || (d == 17 && m == Month.April)
+                  // Mahavir Jayanti
+                  || (d == 21 && m == Month.April)
+                  // General Parliamentary Elections
+                  || (d == 20 && m == Month.May)
+                  // Buddha Pournima
+                  || (d == 23 && m == Month.May)
+                  // Bakri Eid
+                  || (d == 17 && m == Month.June)
+                  // Moharram
+                  || (d == 17 && m == Month.July)
+                  // Id-E-Milad (the public holiday was later moved to the
+                  // 18th, but the 16th remained a settlement holiday)
+                  || (d == 16 && m == Month.September)
+                  // Id-E-Milad (moved)
+                  || (d == 18 && m == Month.September)
+                  // Diwali-Laxmi Pujan
+                  || (d == 1 && m == Month.November)
+                  // Gurunank Jayanti
+                  || (d == 15 && m == Month.November)
+                  // Maharashtra Assembly Elections
+                  || (d == 20 && m == Month.November))
+                  return false;
             }
 
             if (y == 2025)
             {
                if ( // Chatrapati Shivaji Jayanti
-                (d == 19 && m == Month.February)
-                // Mahashivratri
-                || (d == 26 && m == Month.February)
-               // Holi
-                || (d == 14 && m == Month.March)
-               // Ramzan Id (estimated Sunday 30th or Monday 31st)
-                || (d == 31  && m == Month.March)
-                // Mahavir Jayanti
-                || (d == 10 && m == Month.April)
-                // Buddha Pournima
-                || (d == 12 && m == Month.May)
-                // Id-E-Milad (estimated Thursday 4th or Friday 5th)
-                || (d == 5 && m == Month.September)
-                // Diwali - Balipratipada
-                || (d == 22 && m == Month.October)
-                // Gurunank Jayanti
-                || (d == 5 && m == Month.November))
-                return false;
+                  (d == 19 && m == Month.February)
+                  // Mahashivratri
+                  || (d == 26 && m == Month.February)
+                  // Holi
+                  || (d == 14 && m == Month.March)
+                  // Ramzan Id
+                  || (d == 31 && m == Month.March)
+                  // Annual Bank Closing
+                  || (d == 1 && m == Month.April)
+                  // Mahavir Jayanti
+                  || (d == 10 && m == Month.April)
+                  // Buddha Pournima
+                  || (d == 12 && m == Month.May)
+                  // Ganesh Chaturthi
+                  || (d == 27 && m == Month.August)
+                  // Id-E-Milad
+                  || (d == 5 && m == Month.September)
+                  // Id-E-Milad (public holiday moved, declared a trading and
+                  // settlement holiday in addition to the 5th)
+                  || (d == 8 && m == Month.September)
+                  // Diwali - Laxmi Pujan
+                  || (d == 21 && m == Month.October)
+                  // Diwali - Balipratipada
+                  || (d == 22 && m == Month.October)
+                  // Gurunank Jayanti
+                  || (d == 5 && m == Month.November))
+                  return false;
             }
+
+            if (y == 2026)
+            {
+               if ( // Municipal Corporation Election - Maharashtra
+                  (d == 15 && m == Month.January)
+                  // Chatrapati Shivaji Jayanti
+                  || (d == 19 && m == Month.February)
+                  // Holi
+                  || (d == 3 && m == Month.March)
+                  // Gudi Padwa
+                  || (d == 19 && m == Month.March)
+                  // Ram Navami
+                  || (d == 26 && m == Month.March)
+                  // Mahavir Jayanti
+                  || (d == 31 && m == Month.March)
+                  // Annual Bank Closing
+                  || (d == 1 && m == Month.April)
+                  // Bakri Id
+                  || (d == 28 && m == Month.May)
+                  // Moharram
+                  || (d == 26 && m == Month.June)
+                  // Id-E-Milad
+                  || (d == 26 && m == Month.August)
+                  // Ganesh Chaturthi
+                  || (d == 14 && m == Month.September)
+                  // Dussehra
+                  || (d == 20 && m == Month.October)
+                  // Diwali - Balipratipada
+                  || (d == 10 && m == Month.November)
+                  // Gurunank Jayanti
+                  || (d == 24 && m == Month.November))
+                  return false;
+            }
+
+            if (y == 2027)
+            {
+               if ( // Chatrapati Shivaji Jayanti
+                  (d == 19 && m == Month.February)
+                  // Ramzan Id
+                  || (d == 10 && m == Month.March)
+                  // Holi
+                  || (d == 22 && m == Month.March)
+                  // Annual Bank Closing
+                  || (d == 1 && m == Month.April)
+                  // Gudi Padwa
+                  || (d == 7 && m == Month.April)
+                  // Ram Navami
+                  || (d == 15 && m == Month.April)
+                  // Mahavir Jayanti
+                  || (d == 19 && m == Month.April)
+                  // Bakri Id
+                  || (d == 17 && m == Month.May)
+                  // Buddha Pournima
+                  || (d == 20 && m == Month.May)
+                  // Moharram
+                  || (d == 16 && m == Month.June)
+                  // Diwali - Laxmi Pujan
+                  || (d == 29 && m == Month.October))
+                  return false;
+            }
+
             return true;
          }
       }

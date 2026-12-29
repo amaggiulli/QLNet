@@ -34,11 +34,13 @@ namespace QLNet
    /// New Year's Day, January 1st
    /// Good Friday
    /// Ascension of Jesus Christ
+   /// Labour Day, May 1st (since 2014)
+   /// Pancasila Day, June 1st (since 2017)
    /// Independence Day, August 17th
    /// Christmas, December 25th
    ///
    /// Other holidays for which no rule is given
-   /// (data available for 2005-2013 only:)
+   /// (data available for 2005-2027 only:)
    /// Idul Adha
    /// Ied Adha
    /// Imlek
@@ -99,22 +101,27 @@ namespace QLNet
          public override bool isBusinessDay(Date date)
          {
             var w = date.DayOfWeek;
-            int d = date.Day, dd = date.DayOfYear;
+            int d = date.Day;
             var m = (Month)date.Month;
             var y = date.Year;
+            int dd = date.DayOfYear;
             var em = easterMonday(y);
 
             if (isWeekend(w)
-                // New Year's Day
-                || (d == 1 && m == Month.January)
-                // Good Friday
-                || (dd == em - 3)
-                // Ascension Thursday
-                || (dd == em + 38)
-                // Independence Day
-                || (d == 17 && m == Month.August)
-                // Christmas
-                || (d == 25 && m == Month.December)
+               // New Year's Day
+               || (d == 1 && m == Month.January)
+               // Good Friday
+               || (dd == em-3)
+               // Ascension Thursday
+               || (dd == em+38)
+               // Labour Day (national holiday since 2014)
+               || (d == 1 && m == Month.May && y >= 2014)
+               // Pancasila Day (national holiday since 2017)
+               || (d == 1 && m == Month.June && y >= 2017)
+               // Independence Day
+               || (d == 17 && m == Month.August)
+               // Christmas
+               || (d == 25 && m == Month.December)
                )
                return false;
 
@@ -139,7 +146,7 @@ namespace QLNet
                   // National leaves
                   || ((d == 2 || d == 7 || d == 8) && m == Month.November)
                   || (d == 26 && m == Month.December)
-               )
+                  )
                   return false;
             }
 
@@ -159,7 +166,7 @@ namespace QLNet
                   || ((d == 24 || d == 25) && m == Month.October)
                   // National leaves
                   || ((d == 23 || d == 26 || d == 27) && m == Month.October)
-               )
+                  )
                   return false;
             }
 
@@ -175,7 +182,7 @@ namespace QLNet
                   || (d == 18 && m == Month.May)
                   || ((d == 12 || d == 15 || d == 16) && m == Month.October)
                   || ((d == 21 || d == 24) && m == Month.October)
-               )
+                  )
                   return false;
             }
 
@@ -204,7 +211,7 @@ namespace QLNet
                   || (d == 29 && m == Month.December)
                   // New Year's Eve
                   || (d == 31 && m == Month.December)
-               )
+                  )
                   return false;
             }
 
@@ -232,14 +239,14 @@ namespace QLNet
                   || (d == 24 && m == Month.December)
                   // Trading holiday
                   || (d == 31 && m == Month.December)
-               )
+                  )
                   return false;
             }
 
             if (y == 2010)
             {
                if (// Birthday of the prophet Muhammad SAW
-                  (d == 26 && m == Month.February)
+                     (d == 26 && m == Month.February)
                   // Saka's New Year
                   || (d == 16 && m == Month.March)
                   // Birth of Buddha
@@ -254,14 +261,14 @@ namespace QLNet
                   || (d == 24 && m == Month.December)
                   // Trading holiday
                   || (d == 31 && m == Month.December)
-               )
+                  )
                   return false;
             }
 
             if (y == 2011)
             {
                if (// Chinese New Year
-                  (d == 3 && m == Month.February)
+                     (d == 3 && m == Month.February)
                   // Birthday of the prophet Muhammad SAW
                   || (d == 15 && m == Month.February)
                   // Birth of Buddha
@@ -273,7 +280,7 @@ namespace QLNet
                   || (d <= 2 && m == Month.September)
                   // Public Holiday
                   || (d == 26 && m == Month.December)
-               )
+                  )
                   return false;
             }
 
@@ -293,7 +300,7 @@ namespace QLNet
                   || (d == 24 && m == Month.December)
                   // Trading Holiday
                   || (d == 31 && m == Month.December)
-               )
+                  )
                   return false;
             }
 
@@ -315,9 +322,10 @@ namespace QLNet
                   || (d == 26 && m == Month.December)
                   // Trading Holiday
                   || (d == 31 && m == Month.December)
-               )
+                  )
                   return false;
             }
+
             if (y == 2014)
             {
                if (// Birthday of the prophet Muhammad SAW
@@ -338,9 +346,359 @@ namespace QLNet
                   || (d == 26 && m == Month.December)
                   // Trading Holiday
                   || (d == 31 && m == Month.December)
-               )
+                  )
                   return false;
             }
+
+            if (y == 2015)
+            {
+               if (// Chinese New Year
+                  (d == 19 && m == Month.February)
+                  // Birth of Buddha
+                  || (d == 2 && m == Month.June)
+                  // Ied ul-Fitr
+                  || ((d == 16 || d == 17) && m == Month.July)
+                  || ((d == 20 || d == 21) && m == Month.July)
+                  // Eid ul-Adha
+                  || (d == 24 && m == Month.September)
+                  // Islamic New Year
+                  || (d == 14 && m == Month.October)
+                  // Regional elections
+                  || (d == 9 && m == Month.December)
+                  // Birthday of the prophet Muhammad SAW
+                  || (d == 24 && m == Month.December)
+                  // Trading Holiday
+                  || (d == 31 && m == Month.December)
+                  )
+                  return false;
+            }
+
+            if (y == 2016)
+            {
+               if (// Chinese New Year
+                  (d == 8 && m == Month.February)
+                  // Saka New Year
+                  || (d == 9 && m == Month.March)
+                  // Isra' Mi'raj of the prophet Muhammad SAW
+                  || (d == 6 && m == Month.May)
+                  // Ied ul-Fitr
+                  || (d >= 4 && d <= 8 && m == Month.July)
+                  // Eid ul-Adha
+                  || (d == 12 && m == Month.September)
+                  // Birthday of the prophet Muhammad SAW
+                  || (d == 12 && m == Month.December)
+                  // National leave
+                  || (d == 26 && m == Month.December)
+                  )
+                  return false;
+            }
+
+            if (y == 2017)
+            {
+               if (// National leave
+                  (d == 2 && m == Month.January)
+                  // Regional elections
+                  || (d == 15 && m == Month.February)
+                  // Saka New Year
+                  || (d == 28 && m == Month.March)
+                  // Regional elections (Jakarta runoff)
+                  || (d == 19 && m == Month.April)
+                  // Isra' Mi'raj of the prophet Muhammad SAW
+                  || (d == 24 && m == Month.April)
+                  // Birth of Buddha
+                  || (d == 11 && m == Month.May)
+                  // Ied ul-Fitr
+                  || (d == 23 && m == Month.June)
+                  || (d >= 26 && d <= 30 && m == Month.June)
+                  // Eid ul-Adha
+                  || (d == 1 && m == Month.September)
+                  // Islamic New Year
+                  || (d == 21 && m == Month.September)
+                  // Birthday of the prophet Muhammad SAW
+                  || (d == 1 && m == Month.December)
+                  // National leave
+                  || (d == 26 && m == Month.December)
+                  )
+                  return false;
+            }
+
+            if (y == 2018)
+            {
+               if (// Chinese New Year
+                  (d == 16 && m == Month.February)
+                  // Birth of Buddha
+                  || (d == 29 && m == Month.May)
+                  // Ied ul-Fitr
+                  || (d >= 11 && d <= 15 && m == Month.June)
+                  || ((d == 18 || d == 19) && m == Month.June)
+                  // Eid ul-Adha
+                  || (d == 22 && m == Month.August)
+                  // Islamic New Year
+                  || (d == 11 && m == Month.September)
+                  // Birthday of the prophet Muhammad SAW
+                  || (d == 20 && m == Month.November)
+                  // National leave
+                  || (d == 24 && m == Month.December)
+                  // Trading Holiday
+                  || (d == 31 && m == Month.December)
+                  )
+                  return false;
+            }
+
+            if (y == 2019)
+            {
+               if (// Chinese New Year
+                  (d == 5 && m == Month.February)
+                  // Saka New Year
+                  || (d == 7 && m == Month.March)
+                  // Isra' Mi'raj of the prophet Muhammad SAW
+                  || (d == 3 && m == Month.April)
+                  // General elections
+                  || (d == 17 && m == Month.April)
+                  // Ied ul-Fitr
+                  || (d >= 3 && d <= 7 && m == Month.June)
+                  // National leave
+                  || (d == 24 && m == Month.December)
+                  // Trading Holiday
+                  || (d == 31 && m == Month.December)
+                  )
+                  return false;
+            }
+
+            if (y == 2020)
+            {
+               if (// Saka New Year
+                  (d == 25 && m == Month.March)
+                  // Birth of Buddha
+                  || (d == 7 && m == Month.May)
+                  // Ied ul-Fitr
+                  || (d == 22 && m == Month.May)
+                  || (d == 25 && m == Month.May)
+                  // Eid ul-Adha
+                  || (d == 31 && m == Month.July)
+                  // Islamic New Year
+                  || (d == 20 && m == Month.August)
+                  // National leave
+                  || (d == 21 && m == Month.August)
+                  || (d == 28 && m == Month.October)
+                  // Birthday of the prophet Muhammad SAW
+                  || (d == 29 && m == Month.October)
+                  // National leave
+                  || (d == 30 && m == Month.October)
+                  // Regional elections
+                  || (d == 9 && m == Month.December)
+                  // National leave
+                  || (d == 24 && m == Month.December)
+                  // Ied ul-Fitr
+                  || (d == 31 && m == Month.December)
+                  )
+                  return false;
+            }
+
+            if (y == 2021)
+            {
+               if (// Chinese New Year
+                  (d == 12 && m == Month.February)
+                  // Isra' Mi'raj of the prophet Muhammad SAW
+                  || (d == 11 && m == Month.March)
+                  // Ied ul-Fitr
+                  || (d == 12 && m == Month.May)
+                  || (d == 14 && m == Month.May)
+                  // Birth of Buddha
+                  || (d == 26 && m == Month.May)
+                  // Eid ul-Adha
+                  || (d == 20 && m == Month.July)
+                  // Islamic New Year
+                  || (d == 11 && m == Month.August)
+                  // Birthday of the prophet Muhammad SAW
+                  || (d == 20 && m == Month.October)
+                  // Trading Holiday
+                  || (d == 31 && m == Month.December)
+                  )
+                  return false;
+            }
+
+            if (y == 2022)
+            {
+               if (// Chinese New Year
+                  (d == 1 && m == Month.February)
+                  // Isra' Mi'raj of the prophet Muhammad SAW
+                  || (d == 28 && m == Month.February)
+                  // Saka New Year
+                  || (d == 3 && m == Month.March)
+                  // Ied ul-Fitr
+                  || ((d == 2 || d == 3) && m == Month.May)
+                  // Birth of Buddha
+                  || (d == 16 && m == Month.May)
+                  )
+                  return false;
+            }
+
+            if (y == 2023)
+            {
+               if (// National leave
+                  (d == 23 && m == Month.January)
+                  // Saka New Year
+                  || (d == 22 && m == Month.March)
+                  // National leave
+                  || (d == 23 && m == Month.March)
+                  // Ied ul-Fitr
+                  || (d >= 19 && d <= 21 && m == Month.April)
+                  || ((d == 24 || d == 25) && m == Month.April)
+                  // National leave
+                  || (d == 2 && m == Month.June)
+                  || (d == 28 && m == Month.June)
+                  // Eid ul-Adha
+                  || (d == 29 && m == Month.June)
+                  // National leave
+                  || (d == 30 && m == Month.June)
+                  // Islamic New Year
+                  || (d == 19 && m == Month.July)
+                  // Birthday of the prophet Muhammad SAW
+                  || (d == 28 && m == Month.September)
+                  // National leave
+                  || (d == 26 && m == Month.December)
+                  )
+                  return false;
+            }
+
+            if (y == 2024)
+            {
+               if (// Isra' Mi'raj of the prophet Muhammad SAW
+                  (d == 8 && m == Month.February)
+                  // National leave
+                  || (d == 9 && m == Month.February)
+                  // General elections
+                  || (d == 14 && m == Month.February)
+                  // Saka New Year
+                  || (d == 11 && m == Month.March)
+                  // National leave
+                  || (d == 12 && m == Month.March)
+                  // Ied ul-Fitr
+                  || (d >= 8 && d <= 12 && m == Month.April)
+                  || (d == 15 && m == Month.April)
+                  // National leave
+                  || (d == 10 && m == Month.May)
+                  // Birth of Buddha
+                  || (d == 23 && m == Month.May)
+                  // National leave
+                  || (d == 24 && m == Month.May)
+                  // Eid ul-Adha
+                  || (d == 17 && m == Month.June)
+                  // National leave
+                  || (d == 18 && m == Month.June)
+                  // Birthday of the prophet Muhammad SAW
+                  || (d == 16 && m == Month.September)
+                  // Regional elections
+                  || (d == 27 && m == Month.November)
+                  // National leave
+                  || (d == 26 && m == Month.December)
+                  // Trading Holiday
+                  || (d == 31 && m == Month.December)
+                  )
+                  return false;
+            }
+
+            if (y == 2025)
+            {
+               if (// Isra' Mi'raj of the prophet Muhammad SAW
+                  (d == 27 && m == Month.January)
+                  // National leave
+                  || (d == 28 && m == Month.January)
+                  // Chinese New Year
+                  || (d == 29 && m == Month.January)
+                  // National leave
+                  || (d == 28 && m == Month.March)
+                  // Ied ul-Fitr
+                  || (d == 31 && m == Month.March)
+                  || (d >= 1 && d <= 4 && m == Month.April)
+                  || (d == 7 && m == Month.April)
+                  // Birth of Buddha
+                  || (d == 12 && m == Month.May)
+                  // National leave
+                  || (d == 13 && m == Month.May)
+                  || (d == 30 && m == Month.May)
+                  // Eid ul-Adha
+                  || (d == 6 && m == Month.June)
+                  // National leave
+                  || (d == 9 && m == Month.June)
+                  // Islamic New Year
+                  || (d == 27 && m == Month.June)
+                  // Birthday of the prophet Muhammad SAW
+                  || (d == 5 && m == Month.September)
+                  // National leave
+                  || (d == 26 && m == Month.December)
+                  // Trading Holiday
+                  || (d == 31 && m == Month.December)
+                  )
+                  return false;
+            }
+
+            if (y == 2026)
+            {
+               if (// Isra' Mi'raj of the prophet Muhammad SAW
+                  (d == 16 && m == Month.January)
+                  // National leave
+                  || (d == 16 && m == Month.February)
+                  // Chinese New Year
+                  || (d == 17 && m == Month.February)
+                  // National leave
+                  || (d == 18 && m == Month.March)
+                  // Saka New Year
+                  || (d == 19 && m == Month.March)
+                  // Ied ul-Fitr
+                  || (d == 20 && m == Month.March)
+                  || ((d == 23 || d == 24) && m == Month.March)
+                  // National leave
+                  || (d == 15 && m == Month.May)
+                  // Eid ul-Adha
+                  || (d == 27 && m == Month.May)
+                  // National leave
+                  || (d == 28 && m == Month.May)
+                  // Islamic New Year
+                  || (d == 16 && m == Month.June)
+                  // Birthday of the prophet Muhammad SAW
+                  || (d == 25 && m == Month.August)
+                  // National leave
+                  || (d == 24 && m == Month.December)
+                  // Trading Holiday
+                  || (d == 31 && m == Month.December)
+                  )
+                  return false;
+            }
+
+            if (y == 2027)
+            {
+               if (// Isra' Mi'raj of the prophet Muhammad SAW
+                  (d == 5 && m == Month.January)
+                  // National leave
+                  || (d == 5 && m == Month.February)
+                  // Saka New Year
+                  || (d == 8 && m == Month.March)
+                  // National leave
+                  || (d == 9 && m == Month.March)
+                  // Ied ul-Fitr
+                  || (d == 10 && m == Month.March)
+                  || (d == 11 && m == Month.March)
+                  // National leave
+                  || (d == 12 && m == Month.March)
+                  || (d == 15 && m == Month.March)
+                  || (d == 25 && m == Month.March)
+                  // Eid ul-Adha
+                  || (d == 17 && m == Month.May)
+                  // National leave
+                  || (d == 18 && m == Month.May)
+                  || (d == 19 && m == Month.May)
+                  // Birth of Buddha
+                  || (d == 20 && m == Month.May)
+                  // National leave
+                  || (d == 24 && m == Month.December)
+                  // Trading Holiday
+                  || (d == 31 && m == Month.December)
+                  )
+                  return false;
+            }
+
             return true;
          }
       }

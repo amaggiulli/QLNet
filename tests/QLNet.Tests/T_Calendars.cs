@@ -1,4 +1,4 @@
-﻿/*
+/*
  Copyright (C) 2008-2024 Andrea Maggiulli (a.maggiulli@gmail.com)
  Copyright (C) 2008 Siarhei Novik (snovik@gmail.com)
 
@@ -5432,5 +5432,758 @@ namespace TestSuite
          QAssert.AreEqual(wellington.name(), new NewZealand().name());
       }
 
+      [Fact]
+      public void testHongKong()
+      {
+         // Testing Hong Kong Stock Exchange holiday list...
+
+         Calendar calendar = new HongKong();
+         Assert.Equal("Hong Kong stock exchange", calendar.name());
+         Assert.True(calendar.isHoliday(new Date(6, Month.January, 2024))); // Saturday
+         Assert.True(calendar.isHoliday(new Date(7, Month.January, 2024))); // Sunday
+         Assert.True(calendar.isHoliday(new Date(1, Month.January, 2024)));
+         Assert.True(calendar.isHoliday(new Date(29, Month.March, 2024))); // Good Friday
+         Assert.True(calendar.isHoliday(new Date(1, Month.April, 2024)));  // Easter Monday
+         Assert.True(calendar.isHoliday(new Date(1, Month.May, 2024)));
+         Assert.True(calendar.isHoliday(new Date(1, Month.July, 2024)));
+         Assert.True(calendar.isHoliday(new Date(1, Month.October, 2024)));
+         Assert.True(calendar.isHoliday(new Date(25, Month.December, 2024)));
+         Assert.True(calendar.isHoliday(new Date(26, Month.December, 2024)));
+         Assert.True(calendar.isBusinessDay(new Date(2, Month.January, 2024)));
+
+         // Historical exceptions and observed fixed holidays.
+         Assert.True(calendar.isHoliday(new Date(22, Month.January, 2004)));
+         Assert.True(calendar.isHoliday(new Date(5, Month.April, 2004)));
+         Assert.True(calendar.isHoliday(new Date(2, Month.January, 2006))); // observed New Year
+
+         var expected = new List<Date>
+         {
+            new Date(1, Month.January, 2026),  new Date(17, Month.February, 2026), new Date(18, Month.February, 2026),
+            new Date(19, Month.February, 2026), new Date(3, Month.April, 2026),   new Date(6, Month.April, 2026),
+            new Date(7, Month.April, 2026),   new Date(1, Month.May, 2026),       new Date(25, Month.May, 2026),
+            new Date(19, Month.June, 2026),   new Date(1, Month.July, 2026),      new Date(1, Month.October, 2026),
+            new Date(19, Month.October, 2026), new Date(25, Month.December, 2026)
+         };
+         Assert.Equal(expected.OrderBy(x => x).ToList(), calendar.holidayList(new Date(1, Month.January, 2026), new Date(31, Month.December, 2026)));
+         var historical = new[]
+         {
+            new Date(23, Month.January, 2004), new Date(26, Month.May, 2004), new Date(9, Month.February, 2005),
+            new Date(5, Month.May, 2006), new Date(17, Month.February, 2007), new Date(12, Month.May, 2008),
+            new Date(4, Month.April, 2009), new Date(21, Month.May, 2010), new Date(3, Month.February, 2011),
+            new Date(23, Month.January, 2012), new Date(17, Month.May, 2013), new Date(31, Month.January, 2014),
+            new Date(19, Month.February, 2015), new Date(8, Month.February, 2016), new Date(3, Month.May, 2017),
+            new Date(16, Month.February, 2018), new Date(5, Month.February, 2019), new Date(30, Month.April, 2020),
+            new Date(12, Month.February, 2021), new Date(1, Month.February, 2022), new Date(5, Month.April, 2023),
+            new Date(15, Month.May, 2024), new Date(5, Month.May, 2025)
+         };
+         foreach (var date in historical)
+            Assert.True(calendar.isHoliday(date), date.ToString());
+
+         // Buddha's birthday was on Saturday, April 28th, 2012
+         Assert.True(calendar.isBusinessDay(new Date(10, Month.May, 2012)));
+
+         // holidays moved to the next day not already a holiday
+         var substitutes = new[]
+         {
+            new Date(2, Month.October, 2012), new Date(13, Month.May, 2019), new Date(6, Month.April, 2021)
+         };
+         foreach (var date in substitutes)
+            Assert.True(calendar.isHoliday(date), date.ToString());
+
+         // December 27th is a holiday when Christmas falls on a weekend
+         var afterChristmas = new[]
+         {
+            new Date(27, Month.December, 2004), new Date(27, Month.December, 2005), new Date(27, Month.December, 2010),
+            new Date(27, Month.December, 2011), new Date(27, Month.December, 2016), new Date(27, Month.December, 2021),
+            new Date(27, Month.December, 2022), new Date(27, Month.December, 2027)
+         };
+         foreach (var date in afterChristmas)
+            Assert.True(calendar.isHoliday(date), date.ToString());
+         Assert.True(calendar.isBusinessDay(new Date(28, Month.December, 2026))); // Christmas on Friday
+
+         var expected2027 = new List<Date>
+         {
+            new Date(1, Month.January, 2027),  new Date(8, Month.February, 2027), new Date(9, Month.February, 2027),
+            new Date(26, Month.March, 2027),   new Date(29, Month.March, 2027),   new Date(5, Month.April, 2027),
+            new Date(13, Month.May, 2027),     new Date(9, Month.June, 2027),     new Date(1, Month.July, 2027),
+            new Date(16, Month.September, 2027), new Date(1, Month.October, 2027), new Date(8, Month.October, 2027),
+            new Date(27, Month.December, 2027)
+         };
+         Assert.Equal(expected2027.OrderBy(x => x).ToList(), calendar.holidayList(new Date(1, Month.January, 2027), new Date(31, Month.December, 2027)));
+      }
+
+      [Fact]
+      public void testIndonesiaCalendar()
+      {
+         // Testing Indonesia calendar...
+         Calendar calendar = new Indonesia(Indonesia.Market.IDX);
+         Assert.True(calendar.isHoliday(new Date(1, Month.January, 2024)));
+         Assert.True(calendar.isHoliday(new Date(29, Month.March, 2024))); // Good Friday
+         Assert.True(calendar.isHoliday(new Date(1, Month.May, 2024)));    // Labour Day
+         Assert.True(calendar.isHoliday(new Date(1, Month.June, 2024)));   // Pancasila Day
+         Assert.True(calendar.isHoliday(new Date(17, Month.August, 2024)));
+         Assert.True(calendar.isHoliday(new Date(25, Month.December, 2024)));
+         Assert.True(calendar.isHoliday(new Date(21, Month.January, 2005))); // Idul Adha
+         Assert.True(calendar.isBusinessDay(new Date(2, Month.January, 2024)));
+         var historical = new[]
+         {
+            new Date(9, Month.February, 2005), new Date(11, Month.March, 2005), new Date(24, Month.May, 2005),
+            new Date(10, Month.January, 2006), new Date(30, Month.March, 2006), new Date(24, Month.October, 2006),
+            new Date(19, Month.March, 2007), new Date(20, Month.December, 2007), new Date(7, Month.February, 2008),
+            new Date(30, Month.September, 2008), new Date(26, Month.January, 2009), new Date(18, Month.September, 2009),
+            new Date(3, Month.February, 2011), new Date(23, Month.January, 2012), new Date(24, Month.January, 2013),
+            new Date(14, Month.January, 2014), new Date(19, Month.February, 2015), new Date(8, Month.February, 2016),
+            new Date(2, Month.January, 2017), new Date(16, Month.February, 2018), new Date(5, Month.February, 2019),
+            new Date(25, Month.March, 2020), new Date(12, Month.February, 2021), new Date(1, Month.February, 2022),
+            new Date(23, Month.January, 2023), new Date(8, Month.February, 2024), new Date(27, Month.January, 2025),
+            new Date(16, Month.January, 2026)
+         };
+         foreach (var date in historical)
+            Assert.True(calendar.isHoliday(date), date.ToString());
+
+         // all the weekday holidays of 2027
+         var holidays2027 = new[]
+         {
+            new Date(1, Month.January, 2027), new Date(5, Month.January, 2027), new Date(5, Month.February, 2027),
+            new Date(8, Month.March, 2027), new Date(9, Month.March, 2027), new Date(10, Month.March, 2027), new Date(11, Month.March, 2027),
+            new Date(12, Month.March, 2027), new Date(15, Month.March, 2027), new Date(25, Month.March, 2027), new Date(26, Month.March, 2027),
+            new Date(6, Month.May, 2027), new Date(17, Month.May, 2027), new Date(18, Month.May, 2027), new Date(19, Month.May, 2027),
+            new Date(20, Month.May, 2027), new Date(1, Month.June, 2027), new Date(17, Month.August, 2027), new Date(24, Month.December, 2027),
+            new Date(31, Month.December, 2027)
+         };
+         for (var d = new Date(1, Month.January, 2027); d <= new Date(31, Month.December, 2027); d++)
+         {
+            if (d.DayOfWeek == DayOfWeek.Saturday || d.DayOfWeek == DayOfWeek.Sunday)
+               continue;
+            bool expected = holidays2027.Contains(d);
+            Assert.True(calendar.isHoliday(d) == expected, d.ToString());
+         }
+      }
+
+      [Fact]
+      public void testThailandCalendar()
+      {
+         // Testing Thailand calendar...
+         Calendar calendar = new Thailand();
+         Assert.True(calendar.isHoliday(new Date(1, Month.January, 2024)));
+         Assert.True(calendar.isHoliday(new Date(15, Month.April, 2019))); // Songkran
+         Assert.True(calendar.isBusinessDay(new Date(15, Month.April, 2020))); // cancelled
+         Assert.True(calendar.isHoliday(new Date(4, Month.May, 2020)));
+         Assert.True(calendar.isHoliday(new Date(3, Month.June, 2024)));
+         Assert.True(calendar.isHoliday(new Date(29, Month.July, 2024))); // substitution
+         Assert.True(calendar.isHoliday(new Date(14, Month.October, 2024))); // substitution
+         Assert.True(calendar.isHoliday(new Date(2, Month.June, 2025))); // additional special holiday
+         Assert.True(calendar.isHoliday(new Date(11, Month.August, 2025))); // additional special holiday
+         Assert.True(calendar.isBusinessDay(new Date(2, Month.January, 2024)));
+         var historical = new[]
+         {
+            new Date(5, Month.May, 2001),
+            new Date(23, Month.February, 2005), new Date(23, Month.May, 2005), new Date(22, Month.July, 2005),
+            new Date(13, Month.February, 2006), new Date(12, Month.June, 2006), new Date(11, Month.July, 2006),
+            new Date(5, Month.March, 2007), new Date(31, Month.May, 2007), new Date(24, Month.December, 2007),
+            new Date(21, Month.February, 2008), new Date(19, Month.May, 2008), new Date(17, Month.July, 2008),
+            new Date(9, Month.February, 2009), new Date(1, Month.March, 2010), new Date(18, Month.February, 2011),
+            new Date(2, Month.January, 2012), new Date(7, Month.May, 2012), new Date(4, Month.June, 2012),
+            new Date(6, Month.May, 2013), new Date(23, Month.October, 2013),
+            new Date(14, Month.February, 2014), new Date(4, Month.March, 2015), new Date(22, Month.February, 2016),
+            new Date(13, Month.February, 2017), new Date(1, Month.March, 2018), new Date(4, Month.May, 2019),
+            new Date(3, Month.June, 2019), new Date(12, Month.February, 2021), new Date(16, Month.February, 2022),
+            new Date(6, Month.March, 2023)
+         };
+         foreach (var date in historical)
+            Assert.True(calendar.isHoliday(date), date.ToString());
+      }
+
+      [Fact]
+      public void testThailandHolidays2026And2027()
+      {
+         // Testing Thailand holiday lists for 2026 and 2027...
+
+         // Bank of Thailand notifications No. 31/2568 and 26/2569 (2026) and No. 37/2569 (2027)
+         var expectedHol = new List<Date>
+         {
+            new Date(1, Month.January, 2026),
+            new Date(2, Month.January, 2026),
+            new Date(3, Month.March, 2026),
+            new Date(6, Month.April, 2026),
+            new Date(13, Month.April, 2026),
+            new Date(14, Month.April, 2026),
+            new Date(15, Month.April, 2026),
+            new Date(1, Month.May, 2026),
+            new Date(4, Month.May, 2026),
+            new Date(1, Month.June, 2026),
+            new Date(3, Month.June, 2026),
+            new Date(28, Month.July, 2026),
+            new Date(29, Month.July, 2026),
+            new Date(12, Month.August, 2026),
+            new Date(13, Month.October, 2026),
+            new Date(16, Month.October, 2026), // Bangkok only
+            new Date(23, Month.October, 2026),
+            new Date(7, Month.December, 2026),
+            new Date(10, Month.December, 2026),
+            new Date(16, Month.December, 2026), // https://www.bot.or.th/en/news-and-media/news/news-20261117.html
+            new Date(31, Month.December, 2026),
+            new Date(1, Month.January, 2027),
+            new Date(22, Month.February, 2027),
+            new Date(6, Month.April, 2027),
+            new Date(13, Month.April, 2027),
+            new Date(14, Month.April, 2027),
+            new Date(15, Month.April, 2027),
+            new Date(3, Month.May, 2027),
+            new Date(4, Month.May, 2027),
+            new Date(20, Month.May, 2027),
+            new Date(3, Month.June, 2027),
+            new Date(19, Month.July, 2027),
+            new Date(28, Month.July, 2027),
+            new Date(12, Month.August, 2027),
+            new Date(13, Month.October, 2027),
+            new Date(25, Month.October, 2027),
+            new Date(6, Month.December, 2027),
+            new Date(10, Month.December, 2027),
+            new Date(31, Month.December, 2027)
+         };
+
+         Calendar c = new Thailand();
+         Assert.Equal(expectedHol.OrderBy(x => x).ToList(), c.holidayList(new Date(1, Month.January, 2026), new Date(31, Month.December, 2027)));
+      }
+
+      [Fact]
+      public void testSingaporeCalendar()
+      {
+         // Testing Singapore calendar...
+         Calendar calendar = new Singapore();
+         Assert.True(calendar.isHoliday(new Date(1, Month.January, 2024)));
+         Assert.True(calendar.isHoliday(new Date(29, Month.March, 2024))); // Good Friday
+         Assert.True(calendar.isHoliday(new Date(1, Month.May, 2024)));
+         Assert.True(calendar.isHoliday(new Date(9, Month.August, 2024)));
+         Assert.True(calendar.isHoliday(new Date(25, Month.December, 2024)));
+         Assert.True(calendar.isBusinessDay(new Date(2, Month.January, 2024)));
+      }
+
+      [Fact]
+      public void testMalaysia()
+      {
+         // Testing Malaysia holiday list...
+
+         var expectedHol = new List<Date>
+         {
+            // 2024
+            new Date(1, Month.January, 2024),    // New Year's Day
+            new Date(25, Month.January, 2024),   // Thaipusam
+            new Date(1, Month.February, 2024),   // Federal Territory Day
+            new Date(12, Month.February, 2024),  // Chinese New Year (substitute)
+            new Date(28, Month.March, 2024),     // Nuzul Al-Quran
+            new Date(10, Month.April, 2024),     // Hari Raya Aidilfitri
+            new Date(11, Month.April, 2024),     // Hari Raya Aidilfitri
+            new Date(1, Month.May, 2024),        // Labour Day
+            new Date(22, Month.May, 2024),       // Wesak Day
+            new Date(3, Month.June, 2024),       // Agong's Birthday
+            new Date(17, Month.June, 2024),      // Hari Raya Haji
+            new Date(8, Month.July, 2024),       // Awal Muharram (substitute)
+            new Date(16, Month.September, 2024), // Malaysia Day / Maulidur Rasul
+            new Date(31, Month.October, 2024),   // Deepavali
+            new Date(25, Month.December, 2024),  // Christmas Day
+
+            // 2025
+            new Date(1, Month.January, 2025),    // New Year's Day
+            new Date(29, Month.January, 2025),   // Chinese New Year
+            new Date(30, Month.January, 2025),   // Chinese New Year
+            new Date(11, Month.February, 2025),  // Thaipusam
+            new Date(18, Month.March, 2025),     // Nuzul Al-Quran
+            new Date(31, Month.March, 2025),     // Hari Raya Aidilfitri
+            new Date(1, Month.April, 2025),      // Hari Raya Aidilfitri
+            new Date(1, Month.May, 2025),        // Labour Day
+            new Date(12, Month.May, 2025),       // Wesak Day
+            new Date(2, Month.June, 2025),       // Agong's Birthday
+            new Date(27, Month.June, 2025),      // Awal Muharram
+            new Date(1, Month.September, 2025),  // National Day (substitute)
+            new Date(5, Month.September, 2025),  // Maulidur Rasul
+            new Date(15, Month.September, 2025), // Malaysia Day (additional)
+            new Date(16, Month.September, 2025), // Malaysia Day
+            new Date(20, Month.October, 2025),   // Deepavali
+            new Date(25, Month.December, 2025),  // Christmas Day
+         };
+
+         Calendar c = new Malaysia();
+         Assert.Equal(expectedHol.OrderBy(x => x).ToList(), c.holidayList(new Date(1, Month.January, 2024), new Date(31, Month.December, 2025)));
+      }
+
+      [Fact]
+      public void testMalaysiaVariableHolidays()
+      {
+         // Testing Malaysia variable holidays across the tabulated range...
+
+         Calendar c = new Malaysia();
+
+         // One festival per tabulated year, so that a date added out of order in the
+         // holiday table is caught: the table is looked up with a binary search, and
+         // an unsorted entry makes its neighbours unfindable.
+         Assert.True(c.isHoliday(new Date(3, Month.February, 2015))); // Thaipusam
+         Assert.True(c.isHoliday(new Date(24, Month.January, 2016)));
+         Assert.True(c.isHoliday(new Date(9, Month.February, 2017)));
+         Assert.True(c.isHoliday(new Date(31, Month.January, 2018)));
+         Assert.True(c.isHoliday(new Date(21, Month.January, 2019)));
+         Assert.True(c.isHoliday(new Date(9, Month.February, 2020)));
+         Assert.True(c.isHoliday(new Date(28, Month.January, 2021)));
+         Assert.True(c.isHoliday(new Date(18, Month.January, 2022)));
+         Assert.True(c.isHoliday(new Date(5, Month.February, 2023)));
+         Assert.True(c.isHoliday(new Date(25, Month.January, 2024)));
+         Assert.True(c.isHoliday(new Date(11, Month.February, 2025)));
+         Assert.True(c.isHoliday(new Date(22, Month.January, 2027)));
+
+         Assert.True(c.isHoliday(new Date(19, Month.February, 2015))); // Chinese New Year
+         Assert.True(c.isHoliday(new Date(8, Month.February, 2016)));
+         Assert.True(c.isHoliday(new Date(28, Month.January, 2017)));
+         Assert.True(c.isHoliday(new Date(16, Month.February, 2018)));
+         Assert.True(c.isHoliday(new Date(5, Month.February, 2019)));
+         Assert.True(c.isHoliday(new Date(25, Month.January, 2020)));
+         Assert.True(c.isHoliday(new Date(12, Month.February, 2021)));
+         Assert.True(c.isHoliday(new Date(1, Month.February, 2022)));
+         Assert.True(c.isHoliday(new Date(22, Month.January, 2023)));
+         Assert.True(c.isHoliday(new Date(10, Month.February, 2024)));
+         Assert.True(c.isHoliday(new Date(29, Month.January, 2025)));
+         Assert.True(c.isHoliday(new Date(17, Month.February, 2026)));
+         Assert.True(c.isHoliday(new Date(6, Month.February, 2027)));
+      }
+
+      [Fact]
+      public void testMalaysiaFixedHolidaysOutsideTabulatedRange()
+      {
+         // Testing Malaysia fixed holidays outside the tabulated range...
+
+         Calendar c = new Malaysia();
+
+         // The variable festivals are tabulated only for 2015-2027, but the
+         // fixed-date federal holidays are rule-based and must hold in any year.
+         Assert.True(c.isHoliday(new Date(1, Month.January, 2035)));   // New Year's Day
+         Assert.True(c.isHoliday(new Date(1, Month.February, 2035)));  // Federal Territory Day
+         Assert.True(c.isHoliday(new Date(1, Month.May, 2035)));       // Labour Day
+         Assert.True(c.isHoliday(new Date(31, Month.August, 2035)));   // National Day
+         Assert.True(c.isHoliday(new Date(25, Month.December, 2035))); // Christmas Day
+
+         // Malaysia Day only became a federal holiday in 2010.
+         Assert.True(c.isHoliday(new Date(16, Month.September, 2035)));
+         Assert.True(c.isBusinessDay(new Date(16, Month.September, 2009)));
+      }
+
+      [Fact]
+      public void testPhilippines()
+      {
+         // Testing Philippine holiday list...
+
+         var expectedHol = new List<Date>
+         {
+            // 2024
+            new Date(1, Month.January, 2024),   // New Year's Day
+            new Date(9, Month.February, 2024),  // Additional special (non-working) day
+            // Saturday: {10, February, 2024},  // Chinese New Year
+            new Date(28, Month.March, 2024),    // Maundy Thursday
+            new Date(29, Month.March, 2024),    // Good Friday
+            // Saturday: {30, March, 2024},     // Black Saturday
+            new Date(9, Month.April, 2024),     // Araw ng Kagitingan
+            new Date(10, Month.April, 2024),    // Eid'l Fitr
+            new Date(1, Month.May, 2024),       // Labor Day
+            new Date(12, Month.June, 2024),     // Independence Day
+            new Date(17, Month.June, 2024),     // Eid'l Adha
+            new Date(24, Month.July, 2024),     // Exchange closed by Typhoon Carina
+            new Date(23, Month.August, 2024),   // Ninoy Aquino Day, moved from August 21st
+            new Date(26, Month.August, 2024),   // National Heroes Day
+            new Date(1, Month.November, 2024),  // All Saints' Day
+            // Saturday: {2, November, 2024},   // All Souls' Day
+            // Saturday: {30, November, 2024},  // Bonifacio Day
+            // Sunday: {8, December, 2024},     // Immaculate Conception
+            new Date(24, Month.December, 2024), // Christmas Eve
+            new Date(25, Month.December, 2024), // Christmas Day
+            new Date(30, Month.December, 2024), // Rizal Day
+            new Date(31, Month.December, 2024), // Last Day of the Year
+
+            // 2025
+            new Date(1, Month.January, 2025),   // New Year's Day
+            new Date(29, Month.January, 2025),  // Chinese New Year
+            new Date(1, Month.April, 2025),     // Eid'l Fitr
+            new Date(9, Month.April, 2025),     // Araw ng Kagitingan
+            new Date(17, Month.April, 2025),    // Maundy Thursday
+            new Date(18, Month.April, 2025),    // Good Friday
+            // Saturday: {19, April, 2025},     // Black Saturday
+            new Date(1, Month.May, 2025),       // Labor Day
+            new Date(12, Month.May, 2025),      // National and local elections
+            new Date(6, Month.June, 2025),      // Eid'l Adha
+            new Date(12, Month.June, 2025),     // Independence Day
+            // Sunday: {27, July, 2025},        // Iglesia ni Cristo anniversary
+            new Date(21, Month.August, 2025),   // Ninoy Aquino Day
+            new Date(25, Month.August, 2025),   // National Heroes Day
+            new Date(31, Month.October, 2025),  // Additional special (non-working) day
+            // Saturday: {1, November, 2025},   // All Saints' Day
+            // Sunday: {30, November, 2025},    // Bonifacio Day
+            new Date(8, Month.December, 2025),  // Immaculate Conception
+            new Date(24, Month.December, 2025), // Christmas Eve
+            new Date(25, Month.December, 2025), // Christmas Day
+            new Date(30, Month.December, 2025), // Rizal Day
+            new Date(31, Month.December, 2025), // Last Day of the Year
+
+            // 2026
+            new Date(1, Month.January, 2026),   // New Year's Day
+            new Date(17, Month.February, 2026), // Chinese New Year
+            new Date(20, Month.March, 2026),    // Eid'l Fitr
+            new Date(2, Month.April, 2026),     // Maundy Thursday
+            new Date(3, Month.April, 2026),     // Good Friday
+            // Saturday: {4, April, 2026},      // Black Saturday
+            new Date(9, Month.April, 2026),     // Araw ng Kagitingan
+            new Date(1, Month.May, 2026),       // Labor Day
+            new Date(27, Month.May, 2026),      // Eid'l Adha
+            new Date(12, Month.June, 2026),     // Independence Day
+            new Date(21, Month.August, 2026),   // Ninoy Aquino Day
+            new Date(31, Month.August, 2026),   // National Heroes Day
+            // Sunday: {1, November, 2026},     // All Saints' Day
+            new Date(2, Month.November, 2026),  // All Souls' Day
+            new Date(30, Month.November, 2026), // Bonifacio Day
+            new Date(8, Month.December, 2026),  // Immaculate Conception
+            new Date(24, Month.December, 2026), // Christmas Eve
+            new Date(25, Month.December, 2026), // Christmas Day
+            new Date(30, Month.December, 2026), // Rizal Day
+            new Date(31, Month.December, 2026), // Last Day of the Year
+
+            // 2027
+            new Date(1, Month.January, 2027),   // New Year's Day
+            // Saturday: {6, February, 2027},   // Chinese New Year
+            new Date(10, Month.March, 2027),    // Eid'l Fitr (date still to be proclaimed)
+            new Date(25, Month.March, 2027),    // Maundy Thursday
+            new Date(26, Month.March, 2027),    // Good Friday
+            // Saturday: {27, March, 2027},     // Black Saturday
+            new Date(9, Month.April, 2027),     // Araw ng Kagitingan
+            // Saturday: {1, May, 2027},        // Labor Day
+            new Date(17, Month.May, 2027),      // Eid'l Adha (date still to be proclaimed)
+            // Saturday: {12, June, 2027},      // Independence Day
+            // Saturday: {21, August, 2027},    // Ninoy Aquino Day
+            new Date(30, Month.August, 2027),   // National Heroes Day
+            new Date(1, Month.November, 2027),  // All Saints' Day
+            new Date(2, Month.November, 2027),  // All Souls' Day
+            new Date(30, Month.November, 2027), // Bonifacio Day
+            new Date(8, Month.December, 2027),  // Immaculate Conception
+            new Date(24, Month.December, 2027), // Christmas Eve
+            // Saturday: {25, December, 2027},  // Christmas Day
+            new Date(30, Month.December, 2027), // Rizal Day
+            new Date(31, Month.December, 2027), // Last Day of the Year
+         };
+
+         Calendar c = new Philippines();
+         Assert.Equal(expectedHol.OrderBy(x => x).ToList(), c.holidayList(new Date(1, Month.January, 2024), new Date(31, Month.December, 2027)));
+
+         // The EDSA anniversary is a special working day in 2027.
+         Assert.True(c.isBusinessDay(new Date(25, Month.February, 2027)));
+      }
+
+      [Fact]
+      public void testPhilippinesTransferredHolidays()
+      {
+         // Testing Philippine transferred and withdrawn holidays...
+
+         Calendar c = new Philippines();
+
+         // Araw ng Kagitingan was moved from April 9th (a Sunday) to April 10th
+         // in 2023, and Bonifacio Day from November 30th to November 27th.
+         Assert.True(c.isHoliday(new Date(10, Month.April, 2023)));
+         Assert.True(c.isBusinessDay(new Date(30, Month.November, 2023)));
+         Assert.True(c.isHoliday(new Date(27, Month.November, 2023)));
+
+         // Ninoy Aquino Day was moved from August 21st to August 23rd in 2024.
+         Assert.True(c.isBusinessDay(new Date(21, Month.August, 2024)));
+         Assert.True(c.isHoliday(new Date(23, Month.August, 2024)));
+
+         // The Last Day of the Year was declared a special working day in 2021.
+         Assert.True(c.isBusinessDay(new Date(31, Month.December, 2021)));
+         Assert.True(c.isHoliday(new Date(31, Month.December, 2020)));
+
+         // The EDSA anniversary was a special non-working day up to 2023 and a
+         // special working day from 2025.
+         Assert.True(c.isHoliday(new Date(25, Month.February, 2022)));
+         Assert.True(c.isHoliday(new Date(24, Month.February, 2023)));
+         Assert.True(c.isBusinessDay(new Date(25, Month.February, 2025)));
+
+         // The exchange was closed by the COVID-19 trading suspension.
+         Assert.True(c.isHoliday(new Date(17, Month.March, 2020)));
+         Assert.True(c.isHoliday(new Date(18, Month.March, 2020)));
+         Assert.True(c.isBusinessDay(new Date(19, Month.March, 2020)));
+      }
+
+      [Fact]
+      public void testPhilippinesFixedHolidaysOutsideTabulatedRange()
+      {
+         // Testing Philippine fixed holidays outside the tabulated range...
+
+         Calendar c = new Philippines();
+
+         // The proclaimed festivals are tabulated only for 2020-2027, but the
+         // rule-based holidays must hold in any year.
+         Assert.True(c.isHoliday(new Date(1, Month.January, 2035)));   // New Year's Day
+         Assert.True(c.isHoliday(new Date(9, Month.April, 2035)));     // Araw ng Kagitingan
+         Assert.True(c.isHoliday(new Date(1, Month.May, 2035)));       // Labor Day
+         Assert.True(c.isHoliday(new Date(12, Month.June, 2035)));     // Independence Day
+         Assert.True(c.isHoliday(new Date(21, Month.August, 2035)));   // Ninoy Aquino Day
+         Assert.True(c.isHoliday(new Date(27, Month.August, 2035)));   // National Heroes Day
+         Assert.True(c.isHoliday(new Date(1, Month.November, 2035)));  // All Saints' Day
+         Assert.True(c.isHoliday(new Date(30, Month.November, 2035))); // Bonifacio Day
+         Assert.True(c.isHoliday(new Date(25, Month.December, 2035))); // Christmas Day
+         Assert.True(c.isHoliday(new Date(31, Month.December, 2035))); // Last Day of the Year
+
+         // National Heroes Day is the last Monday of August, not a fixed date.
+         Assert.True(c.isBusinessDay(new Date(20, Month.August, 2035)));
+
+         // Ninoy Aquino Day became a holiday under RA 9256 in 2004, and the Feast
+         // of the Immaculate Conception under RA 10966 in 2018.
+         Assert.True(c.isBusinessDay(new Date(21, Month.August, 2003)));
+         Assert.True(c.isBusinessDay(new Date(8, Month.December, 2015)));
+      }
+
+      [Fact]
+      public void testIndia()
+      {
+         // Testing India (NSE) clearing holiday list...
+
+         var expectedHol = new List<Date>
+         {
+            // 2026
+            // Municipal Corporation Election - Maharashtra
+            new Date(15, Month.January, 2026),
+            // Republic Day
+            new Date(26, Month.January, 2026),
+            // Chatrapati Shivaji Jayanti
+            new Date(19, Month.February, 2026),
+            // Holi
+            new Date(3, Month.March, 2026),
+            // Gudi Padwa
+            new Date(19, Month.March, 2026),
+            // Ram Navami
+            new Date(26, Month.March, 2026),
+            // Mahavir Jayanti
+            new Date(31, Month.March, 2026),
+            // Annual Bank Closing
+            new Date(1, Month.April, 2026),
+            // Good Friday
+            new Date(3, Month.April, 2026),
+            // Ambedkar Jayanti
+            new Date(14, Month.April, 2026),
+            // May Day
+            new Date(1, Month.May, 2026),
+            // Bakri Id
+            new Date(28, Month.May, 2026),
+            // Muharram
+            new Date(26, Month.June, 2026),
+            // Id-E-Milad
+            new Date(26, Month.August, 2026),
+            // Ganesh Chaturthi
+            new Date(14, Month.September, 2026),
+            // Gandhi Jayanti
+            new Date(2, Month.October, 2026),
+            // Dussehra
+            new Date(20, Month.October, 2026),
+            // Diwali - Balipratipada
+            new Date(10, Month.November, 2026),
+            // Gurunank Jayanti
+            new Date(24, Month.November, 2026),
+            // Christmas
+            new Date(25, Month.December, 2026),
+         };
+
+         // The following 2026 holidays fall on weekends and are
+         // therefore not included above:
+         // Mahashivratri:      15-Feb-2026 (Sunday)
+         // Id-Ul-Fitr:         21-Mar-2026 (Saturday)
+         // Independence Day:   15-Aug-2026 (Saturday)
+         // Diwali Laxmi Pujan: 08-Nov-2026 (Sunday)
+
+         Calendar c = new India();
+         Assert.Equal(expectedHol.OrderBy(x => x).ToList(), c.holidayList(new Date(1, Month.January, 2026), new Date(31, Month.December, 2026)));
+
+         // 2027, from NSE Clearing circular NCL/CMPT/78129
+         var expectedHol2027 = new List<Date>
+         {
+            new Date(26, Month.January, 2027),   // Republic Day
+            new Date(19, Month.February, 2027),  // Chhatrapati Shivaji Maharaj Jayanti
+            new Date(10, Month.March, 2027),     // Ramzan Id
+            new Date(22, Month.March, 2027),     // Holi
+            new Date(26, Month.March, 2027),     // Good Friday
+            new Date(1, Month.April, 2027),      // Annual Bank Closing
+            new Date(7, Month.April, 2027),      // Gudi Padwa
+            new Date(14, Month.April, 2027),     // Ambedkar Jayanti
+            new Date(15, Month.April, 2027),     // Ram Navami
+            new Date(19, Month.April, 2027),     // Mahavir Jayanti
+            new Date(17, Month.May, 2027),       // Bakri Id
+            new Date(20, Month.May, 2027),       // Buddha Pournima
+            new Date(16, Month.June, 2027),      // Moharram
+            new Date(29, Month.October, 2027),   // Diwali - Laxmi Pujan
+         };
+         Assert.Equal(expectedHol2027.OrderBy(x => x).ToList(), c.holidayList(new Date(1, Month.January, 2027), new Date(31, Month.December, 2027)));
+
+         // 2025, from NSE Clearing circular NCL/CMPT/65916 and the later
+         // addition of September 8th (NCL/CMPT/70039)
+         var expectedHol2025 = new List<Date>
+         {
+            new Date(19, Month.February, 2025),  // Chhatrapati Shivaji Maharaj Jayanti
+            new Date(26, Month.February, 2025),  // Mahashivratri
+            new Date(14, Month.March, 2025),     // Holi
+            new Date(31, Month.March, 2025),     // Ramzan Id
+            new Date(1, Month.April, 2025),      // Annual Bank Closing
+            new Date(10, Month.April, 2025),     // Mahavir Jayanti
+            new Date(14, Month.April, 2025),     // Ambedkar Jayanti
+            new Date(18, Month.April, 2025),     // Good Friday
+            new Date(1, Month.May, 2025),        // Maharashtra Day
+            new Date(12, Month.May, 2025),       // Buddha Pournima
+            new Date(15, Month.August, 2025),    // Independence Day
+            new Date(27, Month.August, 2025),    // Ganesh Chaturthi
+            new Date(5, Month.September, 2025),  // Id-E-Milad
+            new Date(8, Month.September, 2025),  // Id-E-Milad (moved)
+            new Date(2, Month.October, 2025),    // Gandhi Jayanti
+            new Date(21, Month.October, 2025),   // Diwali - Laxmi Pujan
+            new Date(22, Month.October, 2025),   // Diwali - Balipratipada
+            new Date(5, Month.November, 2025),   // Gurunank Jayanti
+            new Date(25, Month.December, 2025),  // Christmas
+         };
+         Assert.Equal(expectedHol2025.OrderBy(x => x).ToList(), c.holidayList(new Date(1, Month.January, 2025), new Date(31, Month.December, 2025)));
+
+         // 2015-2018, from the NSCCL circulars NSE/CMPT/28438, NSE/CMPT/31421,
+         // NSCCL/CMPT/33820 and NSCCL/CMPT/36634
+         var expectedHol2015To2018 = new List<Date>
+         {
+            new Date(26, Month.January, 2015),   // Republic Day
+            new Date(17, Month.February, 2015),  // Mahashivratri
+            new Date(19, Month.February, 2015),  // Chhatrapati Shivaji Maharaj Jayanti
+            new Date(6, Month.March, 2015),      // Holi
+            new Date(1, Month.April, 2015),      // Annual Bank Closing
+            new Date(2, Month.April, 2015),      // Mahavir Jayanti
+            new Date(3, Month.April, 2015),      // Good Friday
+            new Date(14, Month.April, 2015),     // Ambedkar Jayanti
+            new Date(1, Month.May, 2015),        // Maharashtra Day
+            new Date(4, Month.May, 2015),        // Buddha Pournima
+            new Date(1, Month.July, 2015),       // Annual Closing of RBI
+            new Date(18, Month.August, 2015),    // Parsi New Year
+            new Date(17, Month.September, 2015), // Ganesh Chaturthi
+            new Date(25, Month.September, 2015), // Bakri Id
+            new Date(2, Month.October, 2015),    // Gandhi Jayanti
+            new Date(22, Month.October, 2015),   // Dasera
+            new Date(11, Month.November, 2015),  // Diwali - Laxmi Pujan
+            new Date(12, Month.November, 2015),  // Diwali - Balipratipada
+            new Date(25, Month.November, 2015),  // Gurunank Jayanti
+            new Date(24, Month.December, 2015),  // Id-E-Milad
+            new Date(25, Month.December, 2015),  // Christmas
+
+            new Date(26, Month.January, 2016),   // Republic Day
+            new Date(19, Month.February, 2016),  // Chhatrapati Shivaji Maharaj Jayanti
+            new Date(7, Month.March, 2016),      // Mahashivratri
+            new Date(24, Month.March, 2016),     // Holi
+            new Date(25, Month.March, 2016),     // Good Friday
+            new Date(1, Month.April, 2016),      // Annual Bank Closing
+            new Date(8, Month.April, 2016),      // Gudi Padwa
+            new Date(14, Month.April, 2016),     // Ambedkar Jayanti
+            new Date(15, Month.April, 2016),     // Ram Navami
+            new Date(19, Month.April, 2016),     // Mahavir Jayanti
+            new Date(6, Month.July, 2016),       // Ramzan Id
+            new Date(15, Month.August, 2016),    // Independence Day
+            new Date(17, Month.August, 2016),    // Parsi New Year
+            new Date(5, Month.September, 2016),  // Ganesh Chaturthi
+            new Date(13, Month.September, 2016), // Bakri Id
+            new Date(11, Month.October, 2016),   // Dasera
+            new Date(12, Month.October, 2016),   // Moharram
+            new Date(31, Month.October, 2016),   // Diwali - Balipratipada
+            new Date(14, Month.November, 2016),  // Gurunank Jayanti
+            new Date(12, Month.December, 2016),  // Id-E-Milad
+
+            new Date(26, Month.January, 2017),   // Republic Day
+            new Date(24, Month.February, 2017),  // Mahashivratri
+            new Date(13, Month.March, 2017),     // Holi
+            new Date(28, Month.March, 2017),     // Gudi Padwa
+            new Date(4, Month.April, 2017),      // Ram Navami
+            new Date(14, Month.April, 2017),     // Good Friday, Ambedkar Jayanti
+            new Date(1, Month.May, 2017),        // Maharashtra Day
+            new Date(10, Month.May, 2017),       // Buddha Pournima
+            new Date(26, Month.June, 2017),      // Ramzan Id
+            new Date(15, Month.August, 2017),    // Independence Day
+            new Date(17, Month.August, 2017),    // Parsi New Year
+            new Date(25, Month.August, 2017),    // Ganesh Chaturthi
+            new Date(2, Month.October, 2017),    // Gandhi Jayanti
+            new Date(19, Month.October, 2017),   // Diwali - Laxmi Pujan
+            new Date(20, Month.October, 2017),   // Diwali - Balipratipada
+            new Date(1, Month.December, 2017),   // Id-E-Milad
+            new Date(25, Month.December, 2017),  // Christmas
+
+            new Date(26, Month.January, 2018),   // Republic Day
+            new Date(13, Month.February, 2018),  // Mahashivratri
+            new Date(19, Month.February, 2018),  // Chhatrapati Shivaji Maharaj Jayanti
+            new Date(2, Month.March, 2018),      // Holi
+            new Date(29, Month.March, 2018),     // Mahavir Jayanti
+            new Date(30, Month.March, 2018),     // Good Friday
+            new Date(30, Month.April, 2018),     // Buddha Pournima
+            new Date(1, Month.May, 2018),        // Maharashtra Day
+            new Date(15, Month.August, 2018),    // Independence Day
+            new Date(17, Month.August, 2018),    // Parsi New Year
+            new Date(22, Month.August, 2018),    // Bakri Id
+            new Date(13, Month.September, 2018), // Ganesh Chaturthi
+            new Date(20, Month.September, 2018), // Moharram
+            new Date(2, Month.October, 2018),    // Gandhi Jayanti
+            new Date(18, Month.October, 2018),   // Dasera
+            new Date(7, Month.November, 2018),   // Diwali - Laxmi Pujan
+            new Date(8, Month.November, 2018),   // Diwali - Balipratipada
+            new Date(21, Month.November, 2018),  // Id-E-Milad
+            new Date(23, Month.November, 2018),  // Gurunank Jayanti
+            new Date(25, Month.December, 2018),  // Christmas
+         };
+         Assert.Equal(expectedHol2015To2018.OrderBy(x => x).ToList(), c.holidayList(new Date(1, Month.January, 2015), new Date(31, Month.December, 2018)));
+
+         // 2021-2022, from the NSE Clearing circulars NCL/CMPT/46687 and NCL/CMPT/50630
+         var expectedHol2021To2022 = new List<Date>
+         {
+            new Date(26, Month.January, 2021),   // Republic Day
+            new Date(19, Month.February, 2021),  // Chhatrapati Shivaji Maharaj Jayanti
+            new Date(11, Month.March, 2021),     // Mahashivratri
+            new Date(29, Month.March, 2021),     // Holi
+            new Date(1, Month.April, 2021),      // Annual Bank Closing
+            new Date(2, Month.April, 2021),      // Good Friday
+            new Date(13, Month.April, 2021),     // Gudi Padwa
+            new Date(14, Month.April, 2021),     // Ambedkar Jayanti
+            new Date(21, Month.April, 2021),     // Ram Navami
+            new Date(13, Month.May, 2021),       // Ramzan Id
+            new Date(26, Month.May, 2021),       // Buddha Pournima
+            new Date(21, Month.July, 2021),      // Bakri Id
+            new Date(16, Month.August, 2021),    // Parsi New Year
+            new Date(19, Month.August, 2021),    // Moharram
+            new Date(10, Month.September, 2021), // Ganesh Chaturthi
+            new Date(15, Month.October, 2021),   // Dasera
+            new Date(19, Month.October, 2021),   // Id-E-Milad
+            new Date(4, Month.November, 2021),   // Diwali - Laxmi Pujan
+            new Date(5, Month.November, 2021),   // Diwali - Balipratipada
+            new Date(19, Month.November, 2021),  // Gurunank Jayanti
+
+            new Date(26, Month.January, 2022),   // Republic Day
+            new Date(1, Month.March, 2022),      // Mahashivratri
+            new Date(18, Month.March, 2022),     // Holi
+            new Date(1, Month.April, 2022),      // Annual Bank Closing
+            new Date(14, Month.April, 2022),     // Ambedkar Jayanti, Mahavir Jayanti
+            new Date(15, Month.April, 2022),     // Good Friday
+            new Date(3, Month.May, 2022),        // Ramzan Id
+            new Date(16, Month.May, 2022),       // Buddha Pournima
+            new Date(9, Month.August, 2022),     // Moharram
+            new Date(15, Month.August, 2022),    // Independence Day
+            new Date(16, Month.August, 2022),    // Parsi New Year
+            new Date(31, Month.August, 2022),    // Ganesh Chaturthi
+            new Date(5, Month.October, 2022),    // Dasera
+            new Date(24, Month.October, 2022),   // Diwali - Laxmi Pujan
+            new Date(26, Month.October, 2022),   // Diwali - Balipratipada
+            new Date(8, Month.November, 2022),   // Gurunank Jayanti
+         };
+         Assert.Equal(expectedHol2021To2022.OrderBy(x => x).ToList(), c.holidayList(new Date(1, Month.January, 2021), new Date(31, Month.December, 2022)));
+
+         var historical = new[]
+         {
+            new Date(21, Month.January, 2005), new Date(11, Month.January, 2006), new Date(1, Month.January, 2007),
+            new Date(6, Month.March, 2008), new Date(8, Month.January, 2009), new Date(1, Month.January, 2010),
+            new Date(2, Month.March, 2011), new Date(20, Month.February, 2012), new Date(27, Month.March, 2013),
+            new Date(27, Month.February, 2014), new Date(19, Month.February, 2019), new Date(19, Month.February, 2020),
+            new Date(19, Month.February, 2021), new Date(1, Month.March, 2022), new Date(7, Month.March, 2023),
+            new Date(22, Month.January, 2024), new Date(18, Month.September, 2024), new Date(20, Month.November, 2024),
+            new Date(19, Month.February, 2025)
+         };
+         foreach (var date in historical)
+            Assert.True(c.isHoliday(date), date.ToString());
+      }
    }
 }
