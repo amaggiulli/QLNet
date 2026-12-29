@@ -155,15 +155,6 @@ namespace QLNet
          (new Date(27, Month.February, 2028), new Date(2, Month.March, 2028)),
          (new Date(12, Month.February, 2029), new Date(18, Month.February, 2029)),
       };
-      private static bool inWindows((Date, Date)[] windows, Date d)
-      {
-         foreach (var (first, last) in windows)
-         {
-            if (d >= first && d <= last)
-               return true;
-         }
-         return false;
-      }
 
       private sealed class TadawulImpl : CalendarImpl
       {
@@ -183,6 +174,16 @@ namespace QLNet
 
          private static bool isEidAlAdha(Date d) { return inWindows(EidAlAdha, d); }
          private static bool isEidAlFitr(Date d) { return inWindows(EidAlFitr, d); }
+
+         private static bool inWindows((Date, Date)[] windows, Date d)
+         {
+            foreach (var (first, last) in windows)
+            {
+               if (d >= first && d <= last)
+                  return true;
+            }
+            return false;
+         }
 
          public override string name() { return "Tadawul"; }
          public override bool isWeekend(DayOfWeek w)
