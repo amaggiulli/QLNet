@@ -22,7 +22,7 @@ using System;
 namespace QLNet
 {
    /// <summary>
-   /// Cyprus calendar
+   /// Greek calendars
    /// </summary>
    /// <remarks>
    /// Public holidays:
@@ -39,11 +39,11 @@ namespace QLNet
    /// Holy Spirit Day
    /// Assumption Day
    /// Greek National Day
-   /// Christmas Eve
    /// Christmas Day
    /// Boxing Day
-   /// Holidays for the Cyprus stock exchange
-   /// All public holidays plus Catholic Good Friday, Catholic Easter Monday
+   /// Holidays for the Athens stock exchange (from the exchange's trading calendars):
+   /// All public holidays plus Catholic Good Friday, Catholic Easter Monday,
+   /// Christmas Eve and, in 2027, New Year's Eve
    /// </remarks>
    public class Greece : Calendar
    {
@@ -99,8 +99,6 @@ namespace QLNet
                 || (dd == em-3)
                 // Orthodox Easter Monday
                 || (dd == em)
-                // Orthodox Easter Tuesday
-                || (dd == em + 1)
                 // Labour Day
                 || (d == 1 && m == Month.May)
                 // Holy Spirit Day
@@ -109,8 +107,6 @@ namespace QLNet
                 || (d == 15 && m == Month.August)
                 // Greek National Day
                 || (d == 28 && m == Month.October)
-                // Christmas Eve
-                || (d == 24 && m == Month.December)
                 // Christmas
                 || (d == 25 && m == Month.December)
                 // 2nd Day of Chritsmas
@@ -127,17 +123,21 @@ namespace QLNet
          public override string name() { return "Greece"; }
          public override bool isBusinessDay(Date date)
          {
-            var publicImpl = new Greece(Market.Public);
-            if (!publicImpl.isBusinessDay(date))
+            if (!PublicImpl.Singleton.isBusinessDay(date))
                return false;
 
-            var dd = date.DayOfYear;
+            int d = date.Day, dd = date.DayOfYear;
+            var m = (Month)date.Month;
             var y = date.Year;
             var em = easterMonday(y);
-            // Catholic //Good Friday
-            if ((dd == em-3)
-            // Catholic Easter Monday
-            || (dd == em))
+            // Catholic Good Friday
+            if ((dd == em - 3)
+                // Catholic Easter Monday
+                || (dd == em)
+                // Christmas Eve
+                || (d == 24 && m == Month.December)
+                // New Year's Eve 2027, per the exchange's 2027 calendar
+                || (d == 31 && m == Month.December && y == 2027))
                return false;
             return true;
          }

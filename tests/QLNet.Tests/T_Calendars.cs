@@ -6185,5 +6185,93 @@ namespace TestSuite
          foreach (var date in historical)
             Assert.True(c.isHoliday(date), date.ToString());
       }
+      [Fact]
+      public void testGreeceAthensExchange()
+      {
+         // Athens Exchange holidays from the exchange's 2025, 2026 and 2027 trading calendars
+         var expectedHol = new List<Date>
+         {
+            new Date(1, Month.January, 2025),
+            new Date(6, Month.January, 2025),
+            new Date(3, Month.March, 2025),
+            new Date(25, Month.March, 2025),
+            new Date(18, Month.April, 2025),
+            new Date(21, Month.April, 2025),
+            new Date(1, Month.May, 2025),
+            new Date(9, Month.June, 2025),
+            new Date(15, Month.August, 2025),
+            new Date(28, Month.October, 2025),
+            new Date(24, Month.December, 2025),
+            new Date(25, Month.December, 2025),
+            new Date(26, Month.December, 2025),
+            new Date(1, Month.January, 2026),
+            new Date(6, Month.January, 2026),
+            new Date(23, Month.February, 2026),
+            new Date(25, Month.March, 2026),
+            new Date(3, Month.April, 2026),
+            new Date(6, Month.April, 2026),
+            new Date(10, Month.April, 2026),
+            new Date(13, Month.April, 2026),
+            new Date(1, Month.May, 2026),
+            new Date(1, Month.June, 2026),
+            new Date(28, Month.October, 2026),
+            new Date(24, Month.December, 2026),
+            new Date(25, Month.December, 2026),
+            new Date(1, Month.January, 2027),
+            new Date(6, Month.January, 2027),
+            new Date(15, Month.March, 2027),
+            new Date(25, Month.March, 2027),
+            new Date(26, Month.March, 2027),
+            new Date(29, Month.March, 2027),
+            new Date(30, Month.April, 2027),
+            new Date(3, Month.May, 2027),
+            new Date(21, Month.June, 2027),
+            new Date(28, Month.October, 2027),
+            new Date(24, Month.December, 2027),
+            new Date(31, Month.December, 2027)
+         };
+
+         Calendar c = new Greece(Greece.Market.ASE);
+         var hol = c.holidayList(new Date(1, Month.January, 2025), new Date(31, Month.December, 2027));
+         Assert.Equal(expectedHol, hol);
+      }
+
+      [Fact]
+      public void testGreecePublic()
+      {
+         // Greek public holidays in 2026 falling on weekdays
+         // (Orthodox Easter Tuesday and Christmas Eve are not public holidays)
+         var expectedHol = new List<Date>
+         {
+            new Date(1, Month.January, 2026),
+            new Date(6, Month.January, 2026),
+            new Date(23, Month.February, 2026),
+            new Date(25, Month.March, 2026),
+            new Date(10, Month.April, 2026),
+            new Date(13, Month.April, 2026),
+            new Date(1, Month.May, 2026),
+            new Date(1, Month.June, 2026),
+            new Date(28, Month.October, 2026),
+            new Date(25, Month.December, 2026)
+         };
+
+         Calendar c = new Greece(Greece.Market.Public);
+         var hol = c.holidayList(new Date(1, Month.January, 2026), new Date(31, Month.December, 2026));
+         Assert.Equal(expectedHol, hol);
+      }
+
+      [Fact]
+      public void testColombiaNewYearsEve()
+      {
+         // December 31st is a non-trading day of the Colombian stock exchange
+         Calendar c = new Colombia();
+         Assert.True(c.isHoliday(new Date(31, Month.December, 2024)));
+         Assert.True(c.isHoliday(new Date(31, Month.December, 2025)));
+         Assert.True(c.isHoliday(new Date(31, Month.December, 2026)));
+         Assert.True(c.isHoliday(new Date(31, Month.December, 2027)));
+         // Christmas Eve is a trading day
+         Assert.True(c.isBusinessDay(new Date(24, Month.December, 2026)));
+      }
+
    }
 }
