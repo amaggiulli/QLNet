@@ -1959,5 +1959,460 @@ namespace TestSuite
          QAssert.IsTrue(colombia.isBusinessDay(new Date(14, Month.July, 2025)));
       }
 
+      private static void checkNewCalendarHolidays(List<Date> calculated, List<Date> expected)
+      {
+         for (int i = 0; i < Math.Min(expected.Count, calculated.Count); i++)
+         {
+            if (calculated[i] != expected[i])
+               QAssert.Fail("expected holiday was " + expected[i]
+                            + " while calculated holiday is " + calculated[i]);
+         }
+
+         if (calculated.Count != expected.Count)
+            QAssert.Fail("there were " + expected.Count
+                         + " expected holidays, while there are " + calculated.Count
+                         + " calculated holidays");
+      }
+
+      [Fact]
+      public void testMalta()
+      {
+         Calendar c = new Malta();
+         QAssert.IsTrue(c.isWeekend(DayOfWeek.Saturday));
+         QAssert.IsTrue(c.isWeekend(DayOfWeek.Sunday));
+         QAssert.IsFalse(c.isWeekend(DayOfWeek.Friday));
+
+         var expectedHol = new List<Date>
+         {
+            new Date(1, Month.January, 2024),
+            new Date(2, Month.January, 2024),
+            new Date(19, Month.March, 2024),
+            new Date(29, Month.March, 2024),
+            new Date(1, Month.April, 2024),
+            new Date(1, Month.May, 2024),
+            new Date(7, Month.June, 2024),
+            new Date(15, Month.August, 2024),
+            new Date(13, Month.December, 2024),
+            new Date(24, Month.December, 2024),
+            new Date(25, Month.December, 2024),
+            new Date(26, Month.December, 2024),
+            new Date(31, Month.December, 2024),
+
+            new Date(1, Month.January, 2025),
+            new Date(2, Month.January, 2025),
+            new Date(10, Month.February, 2025),
+            new Date(19, Month.March, 2025),
+            new Date(31, Month.March, 2025),
+            new Date(18, Month.April, 2025),
+            new Date(21, Month.April, 2025),
+            new Date(1, Month.May, 2025),
+            new Date(15, Month.August, 2025),
+            new Date(8, Month.September, 2025),
+            new Date(8, Month.December, 2025),
+            new Date(24, Month.December, 2025),
+            new Date(25, Month.December, 2025),
+            new Date(26, Month.December, 2025),
+            new Date(31, Month.December, 2025),
+
+            new Date(1, Month.January, 2026),
+            new Date(2, Month.January, 2026),
+            new Date(10, Month.February, 2026),
+            new Date(19, Month.March, 2026),
+            new Date(31, Month.March, 2026),
+            new Date(3, Month.April, 2026),
+            new Date(6, Month.April, 2026),
+            new Date(1, Month.May, 2026),
+            new Date(29, Month.June, 2026),
+            new Date(8, Month.September, 2026),
+            new Date(21, Month.September, 2026),
+            new Date(8, Month.December, 2026),
+            new Date(24, Month.December, 2026),
+            new Date(25, Month.December, 2026),
+            new Date(31, Month.December, 2026),
+
+            new Date(1, Month.January, 2027),
+            new Date(10, Month.February, 2027),
+            new Date(19, Month.March, 2027),
+            new Date(26, Month.March, 2027),
+            new Date(29, Month.March, 2027),
+            new Date(31, Month.March, 2027),
+            new Date(7, Month.June, 2027),
+            new Date(29, Month.June, 2027),
+            new Date(8, Month.September, 2027),
+            new Date(21, Month.September, 2027),
+            new Date(8, Month.December, 2027),
+            new Date(13, Month.December, 2027),
+            new Date(24, Month.December, 2027),
+            new Date(31, Month.December, 2027),
+         };
+
+         checkNewCalendarHolidays(c.holidayList(new Date(1, Month.January, 2024), new Date(31, Month.December, 2027)), expectedHol);
+      }
+
+      [Fact]
+      public void testMontenegro()
+      {
+         Calendar c = new Montenegro();
+         var expectedHol = new List<Date>
+         {
+            new Date(1, Month.January, 2026),
+            new Date(2, Month.January, 2026),
+            new Date(1, Month.May, 2026),
+            new Date(21, Month.May, 2026),
+            new Date(22, Month.May, 2026),
+            new Date(13, Month.July, 2026),
+            new Date(14, Month.July, 2026),
+            new Date(13, Month.November, 2026),
+
+            new Date(1, Month.January, 2027),
+            new Date(21, Month.May, 2027),
+            new Date(13, Month.July, 2027),
+            new Date(14, Month.July, 2027),
+         };
+
+         checkNewCalendarHolidays(c.holidayList(new Date(1, Month.January, 2026), new Date(31, Month.December, 2027)), expectedHol);
+      }
+
+      [Fact]
+      public void testNorthMacedonia()
+      {
+         Calendar c = new NorthMacedonia();
+         var expectedHol = new List<Date>
+         {
+            new Date(1, Month.January, 2026),
+            new Date(7, Month.January, 2026),
+            new Date(20, Month.March, 2026),
+            new Date(13, Month.April, 2026),
+            new Date(1, Month.May, 2026),
+            new Date(27, Month.May, 2026),
+            new Date(8, Month.September, 2026),
+            new Date(23, Month.October, 2026),
+            new Date(8, Month.December, 2026),
+
+            new Date(1, Month.January, 2027),
+            new Date(7, Month.January, 2027),
+            new Date(10, Month.March, 2027),
+            new Date(3, Month.May, 2027),
+            new Date(17, Month.May, 2027),
+            new Date(24, Month.May, 2027),
+            new Date(2, Month.August, 2027),
+            new Date(8, Month.September, 2027),
+            new Date(11, Month.October, 2027),
+            new Date(8, Month.December, 2027),
+         };
+
+         checkNewCalendarHolidays(c.holidayList(new Date(1, Month.January, 2026), new Date(31, Month.December, 2027)), expectedHol);
+      }
+
+      [Fact]
+      public void testSerbia()
+      {
+         Calendar c = new Serbia();
+         var expectedHol = new List<Date>
+         {
+            new Date(1, Month.January, 2024),
+            new Date(2, Month.January, 2024),
+            new Date(15, Month.February, 2024),
+            new Date(16, Month.February, 2024),
+            new Date(1, Month.May, 2024),
+            new Date(2, Month.May, 2024),
+            new Date(3, Month.May, 2024),
+            new Date(6, Month.May, 2024),
+            new Date(11, Month.November, 2024),
+            new Date(31, Month.December, 2024),
+
+            new Date(1, Month.January, 2025),
+            new Date(2, Month.January, 2025),
+            new Date(7, Month.January, 2025),
+            new Date(17, Month.February, 2025),
+            new Date(18, Month.April, 2025),
+            new Date(21, Month.April, 2025),
+            new Date(1, Month.May, 2025),
+            new Date(2, Month.May, 2025),
+            new Date(11, Month.November, 2025),
+            new Date(31, Month.December, 2025),
+
+            new Date(1, Month.January, 2026),
+            new Date(2, Month.January, 2026),
+            new Date(7, Month.January, 2026),
+            new Date(16, Month.February, 2026),
+            new Date(17, Month.February, 2026),
+            new Date(10, Month.April, 2026),
+            new Date(13, Month.April, 2026),
+            new Date(1, Month.May, 2026),
+            new Date(11, Month.November, 2026),
+            new Date(31, Month.December, 2026),
+
+            new Date(1, Month.January, 2027),
+            new Date(7, Month.January, 2027),
+            new Date(15, Month.February, 2027),
+            new Date(16, Month.February, 2027),
+            new Date(30, Month.April, 2027),
+            new Date(3, Month.May, 2027),
+            new Date(4, Month.May, 2027),
+            new Date(11, Month.November, 2027),
+            new Date(31, Month.December, 2027),
+         };
+
+         checkNewCalendarHolidays(c.holidayList(new Date(1, Month.January, 2024), new Date(31, Month.December, 2027)), expectedHol);
+
+         // holidays on a Sunday moved to the first following working day
+         QAssert.IsTrue(c.isHoliday(new Date(3, Month.May, 2016)));
+         QAssert.IsTrue(c.isHoliday(new Date(3, Month.January, 2017)));
+         QAssert.IsTrue(c.isHoliday(new Date(12, Month.November, 2018)));
+         QAssert.IsTrue(c.isHoliday(new Date(3, Month.January, 2022)));
+         QAssert.IsTrue(c.isHoliday(new Date(3, Month.May, 2022)));
+         QAssert.IsTrue(c.isHoliday(new Date(3, Month.January, 2023)));
+      }
+
+      [Fact]
+      public void testSlovenia()
+      {
+         Calendar c = new Slovenia();
+         var expectedHol = new List<Date>
+         {
+            new Date(2, Month.January, 2023),
+            new Date(8, Month.February, 2023),
+            new Date(7, Month.April, 2023),
+            new Date(10, Month.April, 2023),
+            new Date(27, Month.April, 2023),
+            new Date(1, Month.May, 2023),
+            new Date(2, Month.May, 2023),
+            new Date(14, Month.August, 2023),
+            new Date(15, Month.August, 2023),
+            new Date(31, Month.October, 2023),
+            new Date(1, Month.November, 2023),
+            new Date(25, Month.December, 2023),
+            new Date(26, Month.December, 2023),
+
+            new Date(1, Month.January, 2024),
+            new Date(2, Month.January, 2024),
+            new Date(8, Month.February, 2024),
+            new Date(29, Month.March, 2024),
+            new Date(1, Month.April, 2024),
+            new Date(1, Month.May, 2024),
+            new Date(2, Month.May, 2024),
+            new Date(25, Month.June, 2024),
+            new Date(15, Month.August, 2024),
+            new Date(31, Month.October, 2024),
+            new Date(1, Month.November, 2024),
+            new Date(24, Month.December, 2024),
+            new Date(25, Month.December, 2024),
+            new Date(26, Month.December, 2024),
+            new Date(31, Month.December, 2024),
+
+            new Date(1, Month.January, 2025),
+            new Date(2, Month.January, 2025),
+            new Date(18, Month.April, 2025),
+            new Date(21, Month.April, 2025),
+            new Date(1, Month.May, 2025),
+            new Date(2, Month.May, 2025),
+            new Date(25, Month.June, 2025),
+            new Date(15, Month.August, 2025),
+            new Date(31, Month.October, 2025),
+            new Date(24, Month.December, 2025),
+            new Date(25, Month.December, 2025),
+            new Date(26, Month.December, 2025),
+            new Date(31, Month.December, 2025),
+
+            new Date(1, Month.January, 2026),
+            new Date(2, Month.January, 2026),
+            new Date(3, Month.April, 2026),
+            new Date(6, Month.April, 2026),
+            new Date(27, Month.April, 2026),
+            new Date(1, Month.May, 2026),
+            new Date(25, Month.June, 2026),
+            new Date(24, Month.December, 2026),
+            new Date(25, Month.December, 2026),
+            new Date(31, Month.December, 2026),
+
+            new Date(1, Month.January, 2027),
+            new Date(8, Month.February, 2027),
+            new Date(26, Month.March, 2027),
+            new Date(29, Month.March, 2027),
+            new Date(27, Month.April, 2027),
+            new Date(25, Month.June, 2027),
+            new Date(1, Month.November, 2027),
+            new Date(24, Month.December, 2027),
+            new Date(31, Month.December, 2027),
+         };
+
+         checkNewCalendarHolidays(c.holidayList(new Date(1, Month.January, 2023), new Date(31, Month.December, 2027)), expectedHol);
+      }
+
+      [Fact]
+      public void testCroatia()
+      {
+         Calendar c = new Croatia();
+         var expectedHol = new List<Date>
+         {
+            new Date(1, Month.January, 2024),
+            new Date(29, Month.March, 2024),
+            new Date(1, Month.April, 2024),
+            new Date(17, Month.April, 2024),
+            new Date(1, Month.May, 2024),
+            new Date(30, Month.May, 2024),
+            new Date(5, Month.August, 2024),
+            new Date(15, Month.August, 2024),
+            new Date(1, Month.November, 2024),
+            new Date(18, Month.November, 2024),
+            new Date(24, Month.December, 2024),
+            new Date(25, Month.December, 2024),
+            new Date(26, Month.December, 2024),
+            new Date(31, Month.December, 2024),
+
+            new Date(1, Month.January, 2025),
+            new Date(6, Month.January, 2025),
+            new Date(18, Month.April, 2025),
+            new Date(21, Month.April, 2025),
+            new Date(1, Month.May, 2025),
+            new Date(30, Month.May, 2025),
+            new Date(19, Month.June, 2025),
+            new Date(5, Month.August, 2025),
+            new Date(15, Month.August, 2025),
+            new Date(18, Month.November, 2025),
+            new Date(24, Month.December, 2025),
+            new Date(25, Month.December, 2025),
+            new Date(26, Month.December, 2025),
+            new Date(31, Month.December, 2025),
+
+            new Date(1, Month.January, 2026),
+            new Date(6, Month.January, 2026),
+            new Date(3, Month.April, 2026),
+            new Date(6, Month.April, 2026),
+            new Date(1, Month.May, 2026),
+            new Date(4, Month.June, 2026),
+            new Date(22, Month.June, 2026),
+            new Date(5, Month.August, 2026),
+            new Date(18, Month.November, 2026),
+            new Date(24, Month.December, 2026),
+            new Date(25, Month.December, 2026),
+            new Date(31, Month.December, 2026),
+
+            new Date(1, Month.January, 2027),
+            new Date(6, Month.January, 2027),
+            new Date(26, Month.March, 2027),
+            new Date(29, Month.March, 2027),
+            new Date(27, Month.May, 2027),
+            new Date(22, Month.June, 2027),
+            new Date(5, Month.August, 2027),
+            new Date(1, Month.November, 2027),
+            new Date(18, Month.November, 2027),
+            new Date(24, Month.December, 2027),
+            new Date(31, Month.December, 2027),
+         };
+
+         checkNewCalendarHolidays(c.holidayList(new Date(1, Month.January, 2024), new Date(31, Month.December, 2027)), expectedHol);
+      }
+
+      [Fact]
+      public void testUzbekistan()
+      {
+         Calendar c = new Uzbekistan();
+         var expectedHol = new List<Date>
+         {
+            new Date(1, Month.January, 2026),
+            new Date(20, Month.March, 2026),
+            new Date(27, Month.May, 2026),
+            new Date(1, Month.September, 2026),
+            new Date(1, Month.October, 2026),
+            new Date(8, Month.December, 2026),
+
+            new Date(1, Month.January, 2027),
+            new Date(8, Month.March, 2027),
+            new Date(10, Month.March, 2027),
+            new Date(17, Month.May, 2027),
+            new Date(1, Month.September, 2027),
+            new Date(1, Month.October, 2027),
+            new Date(8, Month.December, 2027),
+         };
+
+         checkNewCalendarHolidays(c.holidayList(new Date(1, Month.January, 2026), new Date(31, Month.December, 2027)), expectedHol);
+      }
+
+      [Fact]
+      public void testNorthMacedoniaRamazanBajram()
+      {
+         Calendar c = new NorthMacedonia();
+
+         QAssert.IsTrue(c.isHoliday(new Date(20, Month.March, 2026)));
+         QAssert.IsTrue(c.isHoliday(new Date(10, Month.March, 2027)));
+         QAssert.IsTrue(c.isHoliday(new Date(27, Month.February, 2028)));
+         QAssert.IsTrue(c.isHoliday(new Date(15, Month.February, 2029)));
+         QAssert.IsTrue(c.isHoliday(new Date(5, Month.February, 2030)));
+         QAssert.IsTrue(c.isHoliday(new Date(25, Month.January, 2031)));
+         QAssert.IsTrue(c.isHoliday(new Date(14, Month.January, 2032)));
+         QAssert.IsTrue(c.isHoliday(new Date(2, Month.January, 2033)));
+         QAssert.IsTrue(c.isHoliday(new Date(23, Month.December, 2033)));
+         QAssert.IsTrue(c.isHoliday(new Date(12, Month.December, 2034)));
+         QAssert.IsTrue(c.isHoliday(new Date(1, Month.December, 2035)));
+         QAssert.IsTrue(c.isHoliday(new Date(19, Month.November, 2036)));
+      }
+
+      [Fact]
+      public void testNorthMacedoniaKurbanBajram()
+      {
+         Calendar c = new NorthMacedonia();
+
+         QAssert.IsTrue(c.isHoliday(new Date(27, Month.May, 2026)));
+         QAssert.IsTrue(c.isHoliday(new Date(17, Month.May, 2027)));
+         QAssert.IsTrue(c.isHoliday(new Date(5, Month.May, 2028)));
+         QAssert.IsTrue(c.isHoliday(new Date(24, Month.April, 2029)));
+         QAssert.IsTrue(c.isHoliday(new Date(13, Month.April, 2030)));
+         QAssert.IsTrue(c.isHoliday(new Date(3, Month.April, 2031)));
+         QAssert.IsTrue(c.isHoliday(new Date(22, Month.March, 2032)));
+         QAssert.IsTrue(c.isHoliday(new Date(11, Month.March, 2033)));
+         QAssert.IsTrue(c.isHoliday(new Date(28, Month.February, 2034)));
+         QAssert.IsTrue(c.isHoliday(new Date(18, Month.February, 2035)));
+         QAssert.IsTrue(c.isHoliday(new Date(7, Month.February, 2036)));
+         QAssert.IsTrue(c.isHoliday(new Date(27, Month.January, 2037)));
+         QAssert.IsTrue(c.isHoliday(new Date(16, Month.January, 2038)));
+         QAssert.IsTrue(c.isHoliday(new Date(5, Month.January, 2039)));
+         QAssert.IsTrue(c.isHoliday(new Date(26, Month.December, 2039)));
+         QAssert.IsTrue(c.isHoliday(new Date(15, Month.December, 2040)));
+      }
+
+      [Fact]
+      public void testUzbekistanRamazonHayit()
+      {
+         Calendar c = new Uzbekistan();
+
+         QAssert.IsTrue(c.isHoliday(new Date(20, Month.March, 2026)));
+         QAssert.IsTrue(c.isHoliday(new Date(10, Month.March, 2027)));
+         QAssert.IsTrue(c.isHoliday(new Date(27, Month.February, 2028)));
+         QAssert.IsTrue(c.isHoliday(new Date(15, Month.February, 2029)));
+         QAssert.IsTrue(c.isHoliday(new Date(5, Month.February, 2030)));
+         QAssert.IsTrue(c.isHoliday(new Date(25, Month.January, 2031)));
+         QAssert.IsTrue(c.isHoliday(new Date(14, Month.January, 2032)));
+         QAssert.IsTrue(c.isHoliday(new Date(2, Month.January, 2033)));
+         QAssert.IsTrue(c.isHoliday(new Date(23, Month.December, 2033)));
+         QAssert.IsTrue(c.isHoliday(new Date(12, Month.December, 2034)));
+         QAssert.IsTrue(c.isHoliday(new Date(1, Month.December, 2035)));
+         QAssert.IsTrue(c.isHoliday(new Date(19, Month.November, 2036)));
+      }
+
+      [Fact]
+      public void testUzbekistanQurbonHayit()
+      {
+         Calendar c = new Uzbekistan();
+
+         QAssert.IsTrue(c.isHoliday(new Date(27, Month.May, 2026)));
+         QAssert.IsTrue(c.isHoliday(new Date(17, Month.May, 2027)));
+         QAssert.IsTrue(c.isHoliday(new Date(5, Month.May, 2028)));
+         QAssert.IsTrue(c.isHoliday(new Date(24, Month.April, 2029)));
+         QAssert.IsTrue(c.isHoliday(new Date(13, Month.April, 2030)));
+         QAssert.IsTrue(c.isHoliday(new Date(3, Month.April, 2031)));
+         QAssert.IsTrue(c.isHoliday(new Date(22, Month.March, 2032)));
+         QAssert.IsTrue(c.isHoliday(new Date(11, Month.March, 2033)));
+         QAssert.IsTrue(c.isHoliday(new Date(28, Month.February, 2034)));
+         QAssert.IsTrue(c.isHoliday(new Date(18, Month.February, 2035)));
+         QAssert.IsTrue(c.isHoliday(new Date(7, Month.February, 2036)));
+         QAssert.IsTrue(c.isHoliday(new Date(27, Month.January, 2037)));
+         QAssert.IsTrue(c.isHoliday(new Date(16, Month.January, 2038)));
+         QAssert.IsTrue(c.isHoliday(new Date(5, Month.January, 2039)));
+         QAssert.IsTrue(c.isHoliday(new Date(26, Month.December, 2039)));
+         QAssert.IsTrue(c.isHoliday(new Date(15, Month.December, 2040)));
+      }
+
    }
 }
