@@ -71,15 +71,6 @@ namespace QLNet
          }
       }
 
-      private static bool isTrueWeekend(Date d)
-      {
-         // The Saudi weekend was changed from 29th June 2013
-         var w = d.DayOfWeek;
-         return d < new Date(29, Month.June, 2013)
-                ? w == DayOfWeek.Thursday || w == DayOfWeek.Friday
-                : w == DayOfWeek.Friday || w == DayOfWeek.Saturday;
-      }
-
       // Tadawul Eid holiday windows documented below for 2012-2015; other
       // years through 2022 use Eid-1 to Eid+4 around published Gregorian
       // dates.  Windows from 2023 through 2029 follow the Saudi Exchange
@@ -174,13 +165,24 @@ namespace QLNet
          return false;
       }
 
-      private static bool isEidAlAdha(Date d) { return inWindows(EidAlAdha, d); }
-      private static bool isEidAlFitr(Date d) { return inWindows(EidAlFitr, d); }
-
-      private class TadawulImpl : CalendarImpl
+      private sealed class TadawulImpl : CalendarImpl
       {
          public static readonly TadawulImpl Singleton = new();
          private TadawulImpl() { }
+
+         // The Saudi weekend was changed from 29th June 2013
+         private static readonly int WeekendChange = new Date(29, Month.June, 2013).serialNumber();
+
+         private static bool isTrueWeekend(Date d)
+         {
+            var w = d.DayOfWeek;
+            return d.serialNumber() < WeekendChange
+                   ? w == DayOfWeek.Thursday || w == DayOfWeek.Friday
+                   : w == DayOfWeek.Friday || w == DayOfWeek.Saturday;
+         }
+
+         private static bool isEidAlAdha(Date d) { return inWindows(EidAlAdha, d); }
+         private static bool isEidAlFitr(Date d) { return inWindows(EidAlFitr, d); }
 
          public override string name() { return "Tadawul"; }
          public override bool isWeekend(DayOfWeek w)

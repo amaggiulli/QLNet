@@ -3345,7 +3345,7 @@ namespace TestSuite
       [Fact]
       public void testMalta()
       {
-         Calendar c = new Malta();
+         var c = new Malta();
          QAssert.IsTrue(c.isWeekend(DayOfWeek.Saturday));
          QAssert.IsTrue(c.isWeekend(DayOfWeek.Sunday));
          QAssert.IsFalse(c.isWeekend(DayOfWeek.Friday));

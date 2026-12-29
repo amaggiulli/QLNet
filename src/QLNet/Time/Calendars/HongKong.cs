@@ -142,7 +142,7 @@ namespace QLNet
                      || (d == 19 && m == Month.September)
                      // Chung Yeung festival
                      || (d == 11 && m == Month.October))
-                  return false;
+                     return false;
                   break;
 
                case 2006:
@@ -158,7 +158,7 @@ namespace QLNet
                      || (d == 7 && m == Month.October)
                      // Chung Yeung festival
                      || (d == 30 && m == Month.October))
-                  return false;
+                     return false;
                   break;
 
                case 2007:
@@ -174,7 +174,7 @@ namespace QLNet
                      || (d == 26 && m == Month.September)
                      // Chung Yeung festival
                      || (d == 19 && m == Month.October))
-                  return false;
+                     return false;
                   break;
 
                case 2008:
@@ -190,7 +190,7 @@ namespace QLNet
                      || (d == 15 && m == Month.September)
                      // Chung Yeung festival
                      || (d == 7 && m == Month.October))
-                  return false;
+                     return false;
                   break;
 
                case 2009:
@@ -206,7 +206,7 @@ namespace QLNet
                      || (d == 3 && m == Month.October)
                      // Chung Yeung festival
                      || (d == 26 && m == Month.October))
-                  return false;
+                     return false;
                   break;
 
                case 2010:
@@ -220,7 +220,7 @@ namespace QLNet
                      || (d == 16 && m == Month.June)
                      // Mid-autumn festival
                      || (d == 23 && m == Month.September))
-                  return false;
+                     return false;
                   break;
 
                case 2011:
@@ -236,7 +236,7 @@ namespace QLNet
                      || (d == 13 && m == Month.September)
                      // Chung Yeung festival
                      || (d == 5 && m == Month.October))
-                  return false;
+                     return false;
                   break;
 
                case 2012:
@@ -248,7 +248,7 @@ namespace QLNet
                      || (d == 2 && m == Month.October)
                      // Chung Yeung festival
                      || (d == 23 && m == Month.October))
-                  return false;
+                     return false;
                   break;
 
                case 2013:
@@ -264,7 +264,7 @@ namespace QLNet
                      || (d == 20 && m == Month.September)
                      // Chung Yeung festival
                      || (d == 14 && m == Month.October))
-                  return false;
+                     return false;
                   break;
 
                case 2014:
@@ -278,7 +278,7 @@ namespace QLNet
                      || (d == 9 && m == Month.September)
                      // Chung Yeung festival
                      || (d == 2 && m == Month.October))
-                  return false;
+                     return false;
                   break;
 
                case 2015:

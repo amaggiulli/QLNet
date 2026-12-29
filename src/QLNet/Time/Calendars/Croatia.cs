@@ -72,12 +72,41 @@ namespace QLNet
          ZSE
       }
 
-      private class Impl : WesternImpl
+      private sealed class Impl : WesternImpl
       {
          public static readonly Impl Singleton = new();
          private Impl() { }
 
          public override string name() { return "Zagreb stock exchange"; }
+         // Fixed-date holidays
+         private static bool isFixedHoliday(int d, Month m)
+         {
+            switch (m)
+            {
+               case Month.January:
+                  return d == 1 // New Year's Day
+                         || d == 6; // Epiphany
+               case Month.May:
+                  return d == 1 // Labour Day
+                         || d == 30; // National Day
+               case Month.June:
+                  return d == 22; // Anti-Fascist Struggle Day
+               case Month.August:
+                  return d == 5 // Victory and Homeland Thanksgiving Day and the Day of Croatian Defenders
+                         || d == 15; // Assumption of Mary
+               case Month.November:
+                  return d == 1 // All Saints' Day
+                         || d == 18; // Remembrance Day for the Victims of the Homeland War and of Vukovar and Skabrnja
+               case Month.December:
+                  return d == 24 // Christmas Eve
+                         || d == 25 // Christmas
+                         || d == 26 // St. Stephen
+                         || d == 31; // New Year's Eve
+               default:
+                  return false;
+            }
+         }
+
          public override bool isBusinessDay(Date date)
          {
             var w = date.DayOfWeek;
@@ -86,40 +115,15 @@ namespace QLNet
             var y = date.Year;
             var em = easterMonday(y);
             if (isWeekend(w)
-                // New Year's Day
-                || (d == 1 && m == Month.January)
-                // Epiphany
-                || (d == 6 && m == Month.January)
                 // Good Friday
                 || (dd == em - 3 && y >= 2016)
                 // Easter Monday
                 || (dd == em)
-                // Labour Day
-                || (d == 1 && m == Month.May)
-                // National Day
-                || (d == 30 && m == Month.May)
                 // Corpus Christi
                 || (dd == em + 59)
-                // Anti-Fascist Struggle Day
-                || (d == 22 && m == Month.June)
-                // Victory and Homeland Thanksgiving Day and the Day of Croatian Defenders
-                || (d == 5 && m == Month.August)
-                // Assumption of Mary
-                || (d == 15 && m == Month.August)
-                // All Saints' Day
-                || (d == 1 && m == Month.November)
-                // Remembrance Day for the Victims of the Homeland War and of Vukovar and Skabrnja
-                || (d == 18 && m == Month.November)
-                // Christmas Eve
-                || (d == 24 && m == Month.December)
-                // Christmas
-                || (d == 25 && m == Month.December)
-                // St. Stephen
-                || (d == 26 && m == Month.December)
-                // New Year's Eve
-                || (d == 31 && m == Month.December)
                 // Parliamentary election
-                || (d == 17 && m == Month.April && y == 2024))
+                || (d == 17 && m == Month.April && y == 2024)
+                || isFixedHoliday(d, m))
                return false;
             return true;
          }

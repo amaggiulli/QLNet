@@ -70,12 +70,45 @@ namespace QLNet
          LSE
       }
 
-      private class Impl : WesternImpl
+      private sealed class Impl : WesternImpl
       {
          public static readonly Impl Singleton = new();
          private Impl() { }
 
          public override string name() { return "Ljubljana stock exchange"; }
+         // Fixed-date holidays
+         private static bool isFixedHoliday(int d, Month m)
+         {
+            switch (m)
+            {
+               case Month.January:
+                  return d == 1 // New Year's Day
+                         || d == 2; // New Year's Holiday
+               case Month.February:
+                  return d == 8; // Preseren Day, the Slovenian Cultural Holiday
+               case Month.April:
+                  return d == 27; // Day of Uprising Against Occupation
+               case Month.May:
+                  return d == 1 // May Day
+                         || d == 2; // May Day Holiday
+               case Month.June:
+                  return d == 25; // Statehood Day
+               case Month.August:
+                  return d == 15; // Assumption of Mary
+               case Month.October:
+                  return d == 31; // Reformation Day
+               case Month.November:
+                  return d == 1; // Remembrance Day
+               case Month.December:
+                  return d == 24 // Christmas Eve
+                         || d == 25 // Christmas
+                         || d == 26 // St. Stephen
+                         || d == 31; // New Year's Eve
+               default:
+                  return false;
+            }
+         }
+
          public override bool isBusinessDay(Date date)
          {
             var w = date.DayOfWeek;
@@ -84,40 +117,13 @@ namespace QLNet
             var y = date.Year;
             var em = easterMonday(y);
             if (isWeekend(w)
-                // New Year's Day
-                || (d == 1 && m == Month.January)
-                // New Year's Holiday
-                || (d == 2 && m == Month.January)
-                // Preseren Day, the Slovenian Cultural Holiday
-                || (d == 8 && m == Month.February)
                 // Good Friday
                 || (dd == em - 3)
                 // Easter Monday
                 || (dd == em)
-                // Day of Uprising Against Occupation
-                || (d == 27 && m == Month.April)
-                // May Day
-                || (d == 1 && m == Month.May)
-                // May Day Holiday
-                || (d == 2 && m == Month.May)
-                // Statehood Day
-                || (d == 25 && m == Month.June)
-                // Assumption of Mary
-                || (d == 15 && m == Month.August)
                 // Public holiday after the floods
                 || (d == 14 && m == Month.August && y == 2023)
-                // Reformation Day
-                || (d == 31 && m == Month.October)
-                // Remembrance Day
-                || (d == 1 && m == Month.November)
-                // Christmas Eve
-                || (d == 24 && m == Month.December)
-                // Christmas
-                || (d == 25 && m == Month.December)
-                // St. Stephen
-                || (d == 26 && m == Month.December)
-                // New Year's Eve
-                || (d == 31 && m == Month.December))
+                || isFixedHoliday(d, m))
                return false;
             return true;
          }

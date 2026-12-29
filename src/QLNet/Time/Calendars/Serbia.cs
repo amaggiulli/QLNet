@@ -65,12 +65,36 @@ namespace QLNet
          BSE
       }
 
-      private class Impl : OrthodoxImpl
+      private sealed class Impl : OrthodoxImpl
       {
          public static readonly Impl Singleton = new();
          private Impl() { }
 
          public override string name() { return "Belgrade stock exchange"; }
+         // Fixed-date holidays
+         private static bool isFixedHoliday(int d, Month m)
+         {
+            switch (m)
+            {
+               case Month.January:
+                  return d == 1 // New Year
+                         || d == 2
+                         || d == 7; // Serbian Orthodox Christmas
+               case Month.February:
+                  return d == 15 // Serbian Statehood Day
+                         || d == 16;
+               case Month.May:
+                  return d == 1 // Labour Day
+                         || d == 2;
+               case Month.November:
+                  return d == 11; // Armistice Day in World War I
+               case Month.December:
+                  return d == 31; // Trading system maintenance, statistics and data migration
+               default:
+                  return false;
+            }
+         }
+
          public override bool isBusinessDay(Date date)
          {
             var w = date.DayOfWeek;
@@ -79,23 +103,10 @@ namespace QLNet
             var y = date.Year;
             var em = easterMonday(y);
             if (isWeekend(w)
-                // New Year
-                || (d == 1 && m == Month.January)
-                || (d == 2 && m == Month.January)
-                // Serbian Orthodox Christmas
-                || (d == 7 && m == Month.January)
-                // Serbian Statehood Day
-                || (d == 15 && m == Month.February)
-                || (d == 16 && m == Month.February)
                 // Orthodox Good Friday
                 || (dd == em - 3 && y >= 2016)
                 // Orthodox Easter Monday
                 || (dd == em)
-                // Labour Day
-                || (d == 1 && m == Month.May)
-                || (d == 2 && m == Month.May)
-                // Armistice Day in World War I
-                || (d == 11 && m == Month.November)
                 // When one of the days of New Year, Statehood Day, Labour Day or
                 // Armistice Day falls on a Sunday, the first following working
                 // day is a holiday (this does not apply to Christmas and Easter)
@@ -105,8 +116,7 @@ namespace QLNet
                 // May 2nd on Easter Sunday: May 3rd is Easter Monday, so the moved holiday is May 4th
                 || (d == 4 && m == Month.May && dd == em + 1)
                 || (d == 12 && m == Month.November && w == DayOfWeek.Monday)
-                // Trading system maintenance, statistics and data migration
-                || (d == 31 && m == Month.December))
+                || isFixedHoliday(d, m))
                return false;
             return true;
          }

@@ -74,12 +74,47 @@ namespace QLNet
          MSE
       }
 
-      private class Impl : WesternImpl
+      private sealed class Impl : WesternImpl
       {
          public static readonly Impl Singleton = new();
          private Impl() { }
 
          public override string name() { return "Malta Stock Exchange"; }
+         // Fixed-date holidays
+         private static bool isFixedHoliday(int d, Month m)
+         {
+            switch (m)
+            {
+               case Month.January:
+                  return d == 1 // New Year's Day
+                         || d == 2; // January 2nd (exchange holiday)
+               case Month.February:
+                  return d == 10; // St. Paul's Shipwreck
+               case Month.March:
+                  return d == 19 // St. Joseph's Day
+                         || d == 31; // Freedom Day
+               case Month.May:
+                  return d == 1; // Labour Day
+               case Month.June:
+                  return d == 7 // Sette Giugno
+                         || d == 29; // Imnarja (Feast of Saints Peter and Paul)
+               case Month.August:
+                  return d == 15; // Assumption of Mary
+               case Month.September:
+                  return d == 8 // Our Lady of Victories (Nativity of Mary)
+                         || d == 21; // Independence Day
+               case Month.December:
+                  return d == 8 // Immaculate Conception
+                         || d == 13 // Republic Day
+                         || d == 24 // Christmas Vigil
+                         || d == 25 // Christmas Day
+                         || d == 26 // Boxing Day (occasionally observed by MSE)
+                         || d == 31; // New Year's Eve (non-trading)
+               default:
+                  return false;
+            }
+         }
+
          public override bool isBusinessDay(Date date)
          {
             var w = date.DayOfWeek;
@@ -87,44 +122,11 @@ namespace QLNet
             var m = (Month)date.Month;
             var em = easterMonday(date.Year);
             if (isWeekend(w)
-                // New Year's Day
-                || (d == 1 && m == Month.January)
-                // January 2nd (exchange holiday)
-                || (d == 2 && m == Month.January)
-                // St. Paul's Shipwreck
-                || (d == 10 && m == Month.February)
-                // St. Joseph's Day
-                || (d == 19 && m == Month.March)
-                // Freedom Day
-                || (d == 31 && m == Month.March)
                 // Good Friday
                 || (dd == em - 3)
                 // Easter Monday (exchange holiday)
                 || (dd == em)
-                // Labour Day
-                || (d == 1 && m == Month.May)
-                // Sette Giugno
-                || (d == 7 && m == Month.June)
-                // Imnarja (Feast of Saints Peter and Paul)
-                || (d == 29 && m == Month.June)
-                // Assumption of Mary
-                || (d == 15 && m == Month.August)
-                // Our Lady of Victories (Nativity of Mary)
-                || (d == 8 && m == Month.September)
-                // Independence Day
-                || (d == 21 && m == Month.September)
-                // Immaculate Conception
-                || (d == 8 && m == Month.December)
-                // Republic Day
-                || (d == 13 && m == Month.December)
-                // Christmas Vigil
-                || (d == 24 && m == Month.December)
-                // Christmas Day
-                || (d == 25 && m == Month.December)
-                // Boxing Day (occasionally observed by MSE)
-                || (d == 26 && m == Month.December)
-                // New Year's Eve (non-trading)
-                || (d == 31 && m == Month.December))
+                || isFixedHoliday(d, m))
                return false;
             return true;
          }

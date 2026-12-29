@@ -113,7 +113,7 @@ namespace QLNet
          };
       }
 
-      private class PseImpl : WesternImpl
+      private sealed class PseImpl : WesternImpl
       {
          public static readonly PseImpl Singleton = new();
          private PseImpl() { }
@@ -204,6 +204,31 @@ namespace QLNet
             return Array.BinarySearch(WithdrawnHolidays, new Date(date.Day, (Month)date.Month, date.Year)) >= 0;
          }
 
+         // Fixed-date holidays
+         private static bool isFixedHoliday(int d, Month m)
+         {
+            switch (m)
+            {
+               case Month.January:
+                  return d == 1; // New Year's Day
+               case Month.April:
+                  return d == 9; // Araw ng Kagitingan (Day of Valor)
+               case Month.May:
+                  return d == 1; // Labor Day
+               case Month.June:
+                  return d == 12; // Independence Day
+               case Month.November:
+                  return d == 1 // All Saints' Day
+                         || d == 30; // Bonifacio Day
+               case Month.December:
+                  return d == 25 // Christmas Day
+                         || d == 30 // Rizal Day
+                         || d == 31; // Last Day of the Year
+               default:
+                  return false;
+            }
+         }
+
          public override bool isBusinessDay(Date date)
          {
             var w = date.DayOfWeek;
@@ -218,34 +243,17 @@ namespace QLNet
             if (isWithdrawnHoliday(date))
                return true;
 
-            if ( // New Year's Day
-               (d == 1 && m == Month.January)
-               // Maundy Thursday
-               || (dd == em - 4)
-               // Good Friday
-               || (dd == em - 3)
-               // Araw ng Kagitingan (Day of Valor)
-               || (d == 9 && m == Month.April)
-               // Labor Day
-               || (d == 1 && m == Month.May)
-               // Independence Day
-               || (d == 12 && m == Month.June)
-               // Ninoy Aquino Day (a special non-working day since RA 9256)
-               || (d == 21 && m == Month.August && y >= 2004)
-               // National Heroes Day (the last Monday of August)
-               || (d >= 25 && m == Month.August && w == DayOfWeek.Monday)
-               // All Saints' Day
-               || (d == 1 && m == Month.November)
-               // Bonifacio Day
-               || (d == 30 && m == Month.November)
-               // Feast of the Immaculate Conception (since RA 10966)
-               || (d == 8 && m == Month.December && y >= 2018)
-               // Christmas Day
-               || (d == 25 && m == Month.December)
-               // Rizal Day
-               || (d == 30 && m == Month.December)
-               // Last Day of the Year
-               || (d == 31 && m == Month.December))
+            if (isFixedHoliday(d, m)
+                // Maundy Thursday
+                || (dd == em - 4)
+                // Good Friday
+                || (dd == em - 3)
+                // Ninoy Aquino Day (a special non-working day since RA 9256)
+                || (d == 21 && m == Month.August && y >= 2004)
+                // National Heroes Day (the last Monday of August)
+                || (d >= 25 && m == Month.August && w == DayOfWeek.Monday)
+                // Feast of the Immaculate Conception (since RA 10966)
+                || (d == 8 && m == Month.December && y >= 2018))
                return false;
 
             return !isTabulatedHoliday(date);

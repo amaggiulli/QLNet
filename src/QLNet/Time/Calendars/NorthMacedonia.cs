@@ -67,7 +67,7 @@ namespace QLNet
          MSE
       }
 
-      private class Impl : OrthodoxImpl
+      private sealed class Impl : OrthodoxImpl
       {
          public static readonly Impl Singleton = new();
          private Impl() { }

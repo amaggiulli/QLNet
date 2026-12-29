@@ -81,6 +81,58 @@ namespace QLNet
          public static readonly Impl Singleton = new();
 
          public override string name() { return "Buenos Aires stock exchange"; }
+         // Carnival Monday and Tuesday (since 2010), Holy Thursday and Good Friday
+         private static bool isEasterHoliday(int dd, int em, int y)
+         {
+            return ((dd == em - 49 || dd == em - 48) && y >= 2010)
+                   || dd == em - 4
+                   || dd == em - 3;
+         }
+
+         // Day of Remembrance for Truth and Justice (since 2008) and Malvinas Day
+         // (since 2007, moved to March 31st in 2020)
+         private static bool isMarchOrAprilHoliday(int d, Month m, int y)
+         {
+            if (m == Month.March)
+               return (d == 24 && y >= 2008) || (d == 31 && y == 2020);
+            if (m == Month.April)
+               return d == 2 && y >= 2007 && y != 2020;
+            return false;
+         }
+
+         // Death of General Manuel Belgrano, death of General Martín Miguel de Güemes
+         // (June 17th, moved to Monday if on a Tuesday, Wednesday or Thursday) and the 2023 bridge day
+         private static bool isJuneHoliday(int d, Month m, int y, DayOfWeek w)
+         {
+            if (m != Month.June)
+               return false;
+            var belgrano = y < 2012 ? d >= 15 && d <= 21 && w == DayOfWeek.Monday : d == 20;
+            var guemes = y >= 2016
+                         && ((d >= 15 && d <= 17 && w == DayOfWeek.Monday)
+                             || (d == 21 && w == DayOfWeek.Monday)
+                             || (d == 17 && w == DayOfWeek.Friday));
+            return belgrano || guemes || (d == 19 && y == 2023);
+         }
+
+         // Columbus Day and National Sovereignty Day
+         private static bool isOctoberOrNovemberHoliday(int d, Month m, int y, DayOfWeek w)
+         {
+            if (w != DayOfWeek.Monday)
+               return false;
+            if (m == Month.October)
+               return d == 10 || d == 11 || d == 12 || d == 15 || d == 16;
+            if (m == Month.November)
+               return (d >= 22 && d <= 28 && y >= 2011 && y <= 2016) || (d >= 18 && d <= 24 && y >= 2017);
+            return false;
+         }
+
+         // Immaculate Conception, Christmas Eve, Christmas and New Year's Eve
+         private static bool isDecemberHoliday(int d, Month m, DayOfWeek w)
+         {
+            return m == Month.December
+                   && (d == 8 || d == 24 || d == 25 || d == 31 || (d == 30 && w == DayOfWeek.Friday));
+         }
+
          public override bool isBusinessDay(Date date)
          {
             var w = date.DayOfWeek;
@@ -92,49 +144,19 @@ namespace QLNet
             if (isWeekend(w)
                 // New Year's Day
                 || (d == 1 && m == Month.January)
-                // Carnival Monday and Tuesday
-                || ((dd == em - 49 || dd == em - 48) && y >= 2010)
-                // Day of Remembrance for Truth and Justice
-                || (d == 24 && m == Month.March && y >= 2008)
-                // Malvinas Day (moved to March 31st in 2020)
-                || (d == 2 && m == Month.April && y >= 2007 && y != 2020)
-                || (d == 31 && m == Month.March && y == 2020)
-                // Holy Thursday
-                || (dd == em - 4)
-                // Good Friday
-                || (dd == em - 3)
+                || isEasterHoliday(dd, em, y)
+                || isMarchOrAprilHoliday(d, m, y)
                 // Labour Day
                 || (d == 1 && m == Month.May)
                 // May Revolution
                 || (d == 25 && m == Month.May)
-                // Death of General Manuel Belgrano
-                || (d >= 15 && d <= 21 && w == DayOfWeek.Monday && m == Month.June && y < 2012)
-                || (d == 20 && m == Month.June && y >= 2012)
-                // Death of General Martín Miguel de Güemes, June 17th, moved to
-                // Monday if on a Tuesday, Wednesday or Thursday
-                || (((d >= 15 && d <= 17 && w == DayOfWeek.Monday) || (d == 21 && w == DayOfWeek.Monday)
-                     || (d == 17 && w == DayOfWeek.Friday)) && m == Month.June && y >= 2016)
-                // Bridge day
-                || (d == 19 && m == Month.June && y == 2023)
+                || isJuneHoliday(d, m, y, w)
                 // Independence Day
                 || (d == 9 && m == Month.July)
                 // Death of General José de San Martín
                 || (d >= 15 && d <= 21 && w == DayOfWeek.Monday && m == Month.August)
-                // Columbus Day
-                || ((d == 10 || d == 11 || d == 12 || d == 15 || d == 16)
-                    && w == DayOfWeek.Monday && m == Month.October)
-                // National Sovereignty Day
-                || (d >= 22 && d <= 28 && w == DayOfWeek.Monday && m == Month.November
-                    && y >= 2011 && y <= 2016)
-                || (d >= 18 && d <= 24 && w == DayOfWeek.Monday && m == Month.November && y >= 2017)
-                // Immaculate Conception
-                || (d == 8 && m == Month.December)
-                // Christmas Eve
-                || (d == 24 && m == Month.December)
-                // Christmas
-                || (d == 25 && m == Month.December)
-                // New Year's Eve
-                || ((d == 31 || (d == 30 && w == DayOfWeek.Friday)) && m == Month.December))
+                || isOctoberOrNovemberHoliday(d, m, y, w)
+                || isDecemberHoliday(d, m, w))
                return false;
             return true;
          }

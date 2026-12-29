@@ -20,6 +20,7 @@
 */
 
 using System;
+using System.Collections.Generic;
 
 namespace QLNet
 {
@@ -78,7 +79,7 @@ namespace QLNet
          {
             Market.Wellington => WellingtonImpl.Singleton,
             Market.Auckland => AucklandImpl.Singleton,
-            Market.NZFMA => NZFMAImpl.Singleton,
+            Market.NZFMA => NzfmaImpl.Singleton,
             _ => throw new ArgumentException("Unknown market: " + market)
          };
       }
@@ -97,56 +98,65 @@ namespace QLNet
 
       private abstract class CommonImpl : WesternImpl
       {
+         // Matariki, it happens on Friday in June or July: official calendar
+         // released by the NZ government for the next 30 years
+         private static readonly Dictionary<int, (int Day, Month Month)> MatarikiDates = new()
+         {
+            [2022] = (24, Month.June), [2023] = (14, Month.July), [2024] = (28, Month.June),
+            [2025] = (20, Month.June), [2026] = (10, Month.July), [2027] = (25, Month.June),
+            [2028] = (14, Month.July), [2029] = (6, Month.July), [2030] = (21, Month.June),
+            [2031] = (11, Month.July), [2032] = (2, Month.July), [2033] = (24, Month.June),
+            [2034] = (7, Month.July), [2035] = (29, Month.June), [2036] = (18, Month.July),
+            [2037] = (10, Month.July), [2038] = (25, Month.June), [2039] = (15, Month.July),
+            [2040] = (6, Month.July), [2041] = (19, Month.July), [2042] = (11, Month.July),
+            [2043] = (3, Month.July), [2044] = (24, Month.June), [2045] = (7, Month.July),
+            [2046] = (29, Month.June), [2047] = (19, Month.July), [2048] = (3, Month.July),
+            [2049] = (25, Month.June), [2050] = (15, Month.July), [2051] = (30, Month.June),
+            [2052] = (21, Month.June)
+         };
+
+         private static bool isMatariki(int d, Month m, int y)
+         {
+            return MatarikiDates.TryGetValue(y, out var date) && date.Day == d && date.Month == m;
+         }
+
+         // New Year's Day, the day after, Christmas and Boxing Day, possibly moved to Monday or Tuesday
+         private static bool isNewYearOrChristmas(int d, Month m, DayOfWeek w)
+         {
+            var mondayOrTuesday = w == DayOfWeek.Monday || w == DayOfWeek.Tuesday;
+            if (m == Month.January)
+               return d == 1 || d == 2 || ((d == 3 || d == 4) && mondayOrTuesday);
+            if (m == Month.December)
+               return d == 25 || d == 26 || ((d == 27 || d == 28) && mondayOrTuesday);
+            return false;
+         }
+
+         // Waitangi Day (February 6th) and ANZAC Day (April 25th), possibly moved to Monday since 2013
+         private static bool isWaitangiOrAnzacDay(int d, Month m, int y, DayOfWeek w)
+         {
+            var movedToMonday = w == DayOfWeek.Monday && y > 2013;
+            if (m == Month.February)
+               return d == 6 || ((d == 7 || d == 8) && movedToMonday);
+            if (m == Month.April)
+               return d == 25 || ((d == 26 || d == 27) && movedToMonday);
+            return false;
+         }
+
          protected bool isCommonBusinessDay(int d, int dd, Month m, int y, DayOfWeek w)
          {
             var em = easterMonday(y);
             if (isWeekend(w)
-                // New Year's Day (possibly moved to Monday or Tuesday)
-                || ((d == 1 || (d == 3 && (w == DayOfWeek.Monday || w == DayOfWeek.Tuesday))) &&
-                    m == Month.January)
-                // Day after New Year's Day (possibly moved to Mon or Tuesday)
-                || ((d == 2 || (d == 4 && (w == DayOfWeek.Monday || w == DayOfWeek.Tuesday))) &&
-                    m == Month.January)
-                // Waitangi Day. February 6th (possibly moved to Monday since 2013)
-                || (d == 6 && m == Month.February)
-                || ((d == 7 || d == 8) && w == DayOfWeek.Monday && m == Month.February && y > 2013)
+                || isNewYearOrChristmas(d, m, w)
+                || isWaitangiOrAnzacDay(d, m, y, w)
                 // Good Friday
                 || (dd == em - 3)
                 // Easter Monday
                 || (dd == em)
-                // ANZAC Day. April 25th (possibly moved to Monday since 2013)
-                || (d == 25 && m == Month.April)
-                || ((d == 26 || d == 27) && w == DayOfWeek.Monday && m == Month.April && y > 2013)
                 // Queen's Birthday, first Monday in June
                 || (d <= 7 && w == DayOfWeek.Monday && m == Month.June)
                 // Labour Day, fourth Monday in October
-                || ((d >= 22 && d <= 28) && w == DayOfWeek.Monday && m == Month.October)
-                // Christmas, December 25th (possibly Monday or Tuesday)
-                || ((d == 25 || (d == 27 && (w == DayOfWeek.Monday || w == DayOfWeek.Tuesday)))
-                    && m == Month.December)
-                // Boxing Day, December 26th (possibly Monday or Tuesday)
-                || ((d == 26 || (d == 28 && (w == DayOfWeek.Monday || w == DayOfWeek.Tuesday)))
-                    && m == Month.December)
-                // Matariki, it happens on Friday in June or July
-                // official calendar released by the NZ government for the
-                // next 30 years
-                || (d == 20 && m == Month.June && y == 2025)
-                || (d == 21 && m == Month.June && (y == 2030 || y == 2052))
-                || (d == 24 && m == Month.June && (y == 2022 || y == 2033 || y == 2044))
-                || (d == 25 && m == Month.June && (y == 2027 || y == 2038 || y == 2049))
-                || (d == 28 && m == Month.June && y == 2024)
-                || (d == 29 && m == Month.June && (y == 2035 || y == 2046))
-                || (d == 30 && m == Month.June && y == 2051)
-                || (d == 2  && m == Month.July && y == 2032)
-                || (d == 3  && m == Month.July && (y == 2043 || y == 2048))
-                || (d == 6  && m == Month.July && (y == 2029 || y == 2040))
-                || (d == 7  && m == Month.July && (y == 2034 || y == 2045))
-                || (d == 10 && m == Month.July && (y == 2026 || y == 2037))
-                || (d == 11 && m == Month.July && (y == 2031 || y == 2042))
-                || (d == 14 && m == Month.July && (y == 2023 || y == 2028))
-                || (d == 15 && m == Month.July && (y == 2039 || y == 2050))
-                || (d == 18 && m == Month.July && y == 2036)
-                || (d == 19 && m == Month.July && (y == 2041 || y == 2047))
+                || (d >= 22 && d <= 28 && w == DayOfWeek.Monday && m == Month.October)
+                || isMatariki(d, m, y)
                 // Queen Elizabeth's funeral
                 || (d == 26 && m == Month.September && y == 2022))
                return false;
@@ -154,7 +164,7 @@ namespace QLNet
          }
       }
 
-      private class WellingtonImpl : CommonImpl
+      private sealed class WellingtonImpl : CommonImpl
       {
          public static readonly WellingtonImpl Singleton = new();
          private WellingtonImpl() { }
@@ -170,7 +180,7 @@ namespace QLNet
          }
       }
 
-      private class AucklandImpl : CommonImpl
+      private sealed class AucklandImpl : CommonImpl
       {
          public static readonly AucklandImpl Singleton = new();
          private AucklandImpl() { }
@@ -186,10 +196,10 @@ namespace QLNet
          }
       }
 
-      private class NZFMAImpl : CommonImpl
+      private sealed class NzfmaImpl : CommonImpl
       {
-         public static readonly NZFMAImpl Singleton = new();
-         private NZFMAImpl() { }
+         public static readonly NzfmaImpl Singleton = new();
+         private NzfmaImpl() { }
 
          public override string name() { return "New Zealand (NZFMA)"; }
          public override bool isBusinessDay(Date date)

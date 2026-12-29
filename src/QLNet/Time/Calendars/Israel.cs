@@ -470,7 +470,6 @@ namespace QLNet
       private static bool isPurim(int s) { return PurimDates.Contains(s); }
       private static bool isPassover1st(int s) { return Passover1stDates.Contains(s); }
       private static bool isIndependenceDay(int s) { return IndependenceDayDates.Contains(s); }
-      private static bool isMemorialDay(int s) { return isIndependenceDay(s + 1); }
       private static bool isShavuot(int s) { return ShavuotDates.Contains(s); }
       private static bool isFastDay(int s) { return FastDayDates.Contains(s); }
       private static bool isNewYearsDay(int s) { return NewYearsDayDates.Contains(s); }
@@ -480,10 +479,12 @@ namespace QLNet
 
       private static readonly int SwitchToSaturdaySundayWeekend = new Date(5, Month.January, 2026).serialNumber();
 
-      private class TelAvivImpl : CalendarImpl
+      private sealed class TelAvivImpl : CalendarImpl
       {
          public static readonly TelAvivImpl Singleton = new();
          private TelAvivImpl() { }
+
+         private static bool isMemorialDay(int s) { return isIndependenceDay(s + 1); }
 
          public override string name() { return "Tel Aviv stock exchange"; }
          public override bool isWeekend(DayOfWeek w)
@@ -528,7 +529,7 @@ namespace QLNet
          }
       }
 
-      private class TelborImpl : CalendarImpl
+      private sealed class TelborImpl : CalendarImpl
       {
          public static readonly TelborImpl Singleton = new();
          private TelborImpl() { }
@@ -589,7 +590,7 @@ namespace QLNet
          }
       }
 
-      private class ShirImpl : WesternImpl
+      private sealed class ShirImpl : WesternImpl
       {
          public static readonly ShirImpl Singleton = new();
          private ShirImpl() { }

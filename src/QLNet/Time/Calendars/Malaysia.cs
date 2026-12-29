@@ -92,7 +92,7 @@ namespace QLNet
          };
       }
 
-      private class KlseImpl : WesternImpl
+      private sealed class KlseImpl : WesternImpl
       {
          public static readonly KlseImpl Singleton = new();
          private KlseImpl() { }

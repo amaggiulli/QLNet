@@ -60,7 +60,7 @@ namespace QLNet
          MNSE
       }
 
-      private class Impl : WesternImpl
+      private sealed class Impl : WesternImpl
       {
          public static readonly Impl Singleton = new();
          private Impl() { }
