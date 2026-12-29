@@ -54,7 +54,24 @@ namespace QLNet
    /// </remarks>
    public class HongKong : Calendar
    {
-      public HongKong() : base(Impl.Singleton) { }
+      public enum Market
+      {
+         /// <summary>
+         /// Hong Kong stock exchange
+         /// </summary>
+         HKEx
+      }
+
+      public HongKong() : this(Market.HKEx) { }
+
+      public HongKong(Market m) : base()
+      {
+         _impl = m switch
+         {
+            Market.HKEx => Impl.Singleton,
+            _ => throw new ArgumentException("Unknown market: " + m)
+         };
+      }
 
       private class Impl : WesternImpl
       {

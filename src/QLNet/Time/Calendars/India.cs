@@ -19,6 +19,8 @@
  FOR A PARTICULAR PURPOSE.  See the license for more details.
 */
 
+using System;
+
 namespace QLNet
 {
    /// <summary>
@@ -57,7 +59,24 @@ namespace QLNet
    /// </remarks>
    public class India : Calendar
    {
-      public India() : base(Impl.Singleton) { }
+      public enum Market
+      {
+         /// <summary>
+         /// National Stock Exchange
+         /// </summary>
+         NSE
+      }
+
+      public India() : this(Market.NSE) { }
+
+      public India(Market m) : base()
+      {
+         _impl = m switch
+         {
+            Market.NSE => Impl.Singleton,
+            _ => throw new ArgumentException("Unknown market: " + m)
+         };
+      }
 
       private class Impl : WesternImpl
       {

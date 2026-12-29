@@ -56,7 +56,24 @@ namespace QLNet
    /// </remarks>
    public class Argentina : Calendar
    {
-      public Argentina() : base(Impl.Singleton) { }
+      public enum Market
+      {
+         /// <summary>
+         /// Buenos Aires stock exchange calendar
+         /// </summary>
+         Merval
+      }
+
+      public Argentina() : this(Market.Merval) { }
+
+      public Argentina(Market m) : base()
+      {
+         _impl = m switch
+         {
+            Market.Merval => Impl.Singleton,
+            _ => throw new ArgumentException("Unknown market: " + m)
+         };
+      }
 
       private class Impl : WesternImpl
       {
