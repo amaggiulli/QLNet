@@ -46,12 +46,12 @@ namespace QLNet
        New Year's Day, January 1st
        Good Friday
        Easter Monday
-       Whit Monday
+       Whit Monday (until 2022)
        Labour Day, May 1st
        National Holiday, October 26th, since 1967
        National Holiday, November 12th, 1919-1934
        Christmas Eve, December 24th
-       Christmas, December 25th<
+       Christmas, December 25th
        St. Stephen, December 26th
        Exchange Holiday
 
@@ -145,8 +145,8 @@ namespace QLNet
                 || (dd == em - 3)
                 // Easter Monday
                 || (dd == em)
-                // Whit Monay
-                || (dd == em + 49)
+                // Whit Monday, a trading day since 2023
+                || (dd == em + 49 && y < 2023)
                 // Labour Day
                 || (d == 1 && m == Month.May)
                 // National Holiday since 1967

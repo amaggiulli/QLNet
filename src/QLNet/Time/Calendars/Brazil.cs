@@ -33,6 +33,7 @@ namespace QLNet
        Nossa Sra. Aparecida Day, October 12th
        All Souls Day, November 2nd
        Republic Day, November 15th
+       Black Awareness Day, November 20th (since 2024)
        Christmas, December 25th
        Passion of Christ
        Carnival
@@ -43,7 +44,7 @@ namespace QLNet
        Saturdays
        Sundays
        New Year's Day, January 1st
-       Sao Paulo City Day, January 25th
+       Sao Paulo City Day, January 25th (up to 2021 included)
        Tiradentes's Day, April 21th
        Labour Day, May 1st
        Revolution Day, July 9th (up to 2021 included)
@@ -117,6 +118,8 @@ namespace QLNet
                 || (d == 2 && m == Month.November)
                 // Republic Day
                 || (d == 15 && m == Month.November)
+                // Black Awareness Day
+                || (d == 20 && m == Month.November && y >= 2024)
                 // Christmas
                 || (d == 25 && m == Month.December)
                 // Passion of Christ
@@ -149,7 +152,7 @@ namespace QLNet
                 // New Year's Day
                 || (d == 1 && m == Month.January)
                 // Sao Paulo City Day
-                || (d == 25 && m == Month.January)
+                || (d == 25 && m == Month.January && y < 2022)
                 // Tiradentes Day
                 || (d == 21 && m == Month.April)
                 // Labor Day

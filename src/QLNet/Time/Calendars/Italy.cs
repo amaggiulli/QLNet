@@ -36,6 +36,7 @@ namespace QLNet
    /// Labour Day, May 1st
    /// Republic Day, June 2nd (since 2000)
    /// Assumption, August 15th
+   /// Saint Francis of Assisi, October 4th (since 2026)
    /// All Saint's Day, November 1st
    /// Immaculate Conception Day, December 8th
    /// Christmas Day, December 25th
@@ -120,6 +121,8 @@ namespace QLNet
                 || (d == 2 && m == Month.June && y >= 2000)
                 // Assumption
                 || (d == 15 && m == Month.August)
+                // Saint Francis of Assisi
+                || (d == 4 && m == Month.October && y >= 2026)
                 // All Saints' Day
                 || (d == 1 && m == Month.November)
                 // Immaculate Conception

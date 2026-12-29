@@ -35,9 +35,9 @@ namespace QLNet
    /// Good Friday
    /// Easter Monday
    /// Ascension
-   /// Whit(Pentecost) Monday 
+   /// Whit(Pentecost) Monday (until 2004)
    /// May Day, May 1st
-   /// National Day, June 6th
+   /// National Day, June 6th (since 2005)
    /// Midsummer Eve (Friday between June 19-25)
    /// Christmas Eve, December 24th
    /// Christmas Day, December 25th
@@ -68,8 +68,8 @@ namespace QLNet
                 || (dd == em)
                 // Ascension Thursday
                 || (dd == em + 38)
-                // Whit Monday
-                || (dd == em + 49)
+                // Whit Monday (till 2004)
+                || (dd == em + 49 && y < 2005)
                 // New Year's Day
                 || (d == 1  && m == Month.January)
                 // Epiphany

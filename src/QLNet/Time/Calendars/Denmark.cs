@@ -33,13 +33,16 @@ namespace QLNet
    /// Maundy Thursday
    /// Good Friday
    /// Easter Monday
-   /// General Prayer Day, 25 days after Easter Monday
+   /// General Prayer Day, 25 days after Easter Monday (until 2023)
    /// Ascension
-   /// Whit (Pentecost) Monday 
+   /// Day after Ascension (since 2009)
+   /// Whit (Pentecost) Monday
    /// New Year's Day, January 1st
    /// Constitution Day, June 5th
+   /// Christmas Eve, December 24th
    /// Christmas, December 25th
    /// Boxing Day, December 26th
+   /// New Year's Eve, December 31st
    /// </remarks>
    public class Denmark : Calendar
    {
@@ -66,18 +69,18 @@ namespace QLNet
                 // Easter Monday
                 || (dd == em)
                 // General Prayer Day
-                || (dd == em + 25)
+                || (dd == em + 25 && y <= 2023)
                 // Ascension
                 || (dd == em + 38)
                 // Day after Ascension
-                || (dd == em + 39 && date.Year > 2009)
+                || (dd == em + 39 && y >= 2009)
                 // Whit Monday
                 || (dd == em + 49)
                 // New Year's Day
                 || (d == 1 && m == Month.January)
                 // Constitution Day, June 5th
                 || (d == 5 && m == Month.June)
-                // Christmas day
+                // Christmas Eve
                 || (d == 24 && m == Month.December)
                 // Christmas
                 || (d == 25 && m == Month.December)

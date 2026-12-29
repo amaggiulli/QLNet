@@ -1,4 +1,4 @@
-/*
+﻿/*
  Copyright (C) 2008-2024 Andrea Maggiulli (a.maggiulli@gmail.com)
 
  This file is part of QLNet Project https://github.com/amaggiulli/qlnet
@@ -27,6 +27,7 @@ namespace QLNet
    /// Holidays for the Colombian stock exchange (Bogota), based on ORE/QuantExt Colombia calendar.
    /// Law 2578 of 2026 adds the Feast of Our Lady of the Rosary of Chiquinquirá (July 9),
    /// observed per Law 51 of 1983 (Ley Emiliani) from 2026 onward.
+   /// December 31st is a non-trading day of the exchange since 2024.
    /// </remarks>
    public class Colombia : Calendar
    {
@@ -101,7 +102,9 @@ namespace QLNet
                 // Immaculate Conception
                 || (d == 8 && m == Month.December)
                 // Christmas
-                || (d == 25 && m == Month.December))
+                || (d == 25 && m == Month.December)
+                // New Year's Eve, a non-trading day of the exchange (not a public holiday)
+                || (d == 31 && m == Month.December && y >= 2024))
                return false;
 
             return true;

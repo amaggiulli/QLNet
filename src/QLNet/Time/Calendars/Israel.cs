@@ -17,6 +17,7 @@
  FOR A PARTICULAR PURPOSE.  See the license for more details.
 */
 using System;
+using System.Collections.Generic;
 
 namespace QLNet
 {
@@ -27,12 +28,11 @@ namespace QLNet
    /// Due to the lack of reliable sources, the settlement calendar
    /// has the same holidays as the Tel Aviv stock-exchange.
    ///
-   /// Holidays for the Tel-Aviv Stock Exchange
+   /// Holidays for the Tel-Aviv Stock Exchange (TASE)
    /// (data from http://www.tase.co.il):
-   /// Friday
-   /// Saturday
+   /// Weekdays: Friday and Saturday until 2025, Saturday and Sunday since 2026
    /// Other holidays for wich no rule is given
-   /// (data available for 2013-2044 only:)
+   /// (data available for 2000-2050 only:)
    /// Purim, Adar 14th (between Feb 24th &amp; Mar 26th)
    /// Passover I, Nisan 15th (between Mar 26th &amp; Apr 25th)
    /// Passover VII, Nisan 21st (between Apr 1st &amp; May 1st)
@@ -44,6 +44,41 @@ namespace QLNet
    /// Yom Kippur, Tishrei 10th (between Sep 14th &amp; Oct 14th)
    /// Sukkoth, Tishrei 15th (between Sep 19th &amp; Oct 19th)
    /// Simchat Tora, Tishrei 22nd (between Sep 26th &amp; Oct 26th)
+   ///
+   /// Holidays for the Telbor fixing calendar:
+   /// Weekdays: Saturday and Sunday
+   /// Purim I and II
+   /// Passover Eve, I and VII
+   /// Indipendence Day
+   /// Pentecost (Shavuot)
+   /// Fast Day
+   /// Jewish New Year I and II
+   /// Yom Kippur
+   /// Sukkoth
+   /// Simchat Torah
+   /// Western New Year, January 1st
+   /// Spring Bank Holiday, last Monday of May
+   /// Christmas, December 25th
+   /// Boxing Day, December 26th
+   /// One-off days for elections
+   ///
+   /// Holidays for the SHIR fixing calendar:
+   /// Weekdays: Saturday and Sunday
+   /// Purim I and II
+   /// Passover Eve, I and VII
+   /// Indipendence Day
+   /// Pentecost (Shavuot)
+   /// Fast Day
+   /// Jewish New Year Eve, I and II
+   /// Yom Kippur and its Eve
+   /// Sukkoth
+   /// Simchat Torah
+   /// Western New Year, January 1st
+   /// Good Friday
+   /// Spring Bank Holiday, last Monday of May
+   /// Christmas, December 25th
+   /// Boxing Day, December 26th
+   /// One-off days for elections
    /// </remarks>
    public class Israel : Calendar
    {
@@ -53,14 +88,24 @@ namespace QLNet
       public enum Market
       {
          /// <summary>
-         /// Generic settlement calendar.
+         /// Generic settlement calendar (same as TASE).
          /// </summary>
          Settlement,
 
          /// <summary>
-         /// Tel-Aviv Stock Exchange calendar.
+         /// Tel-Aviv Stock Exchange calendar (Fri/Sat weekends, pre-2026; Sat/Sun afterwards).
          /// </summary>
-         TASE
+         TASE,
+
+         /// <summary>
+         /// SHIR fixing calendar (Sat/Sun weekends).
+         /// </summary>
+         SHIR,
+
+         /// <summary>
+         /// Telbor fixing calendar (Sat/Sun weekends).
+         /// </summary>
+         Telbor
       }
 
       public Israel(Market m = Market.Settlement)
@@ -71,341 +116,528 @@ namespace QLNet
          switch (m)
          {
             case Market.Settlement:
-               _impl = TelAvivImpl.Singleton;
-               break;
             case Market.TASE:
                _impl = TelAvivImpl.Singleton;
+               break;
+            case Market.SHIR:
+               _impl = ShirImpl.Singleton;
+               break;
+            case Market.Telbor:
+               _impl = TelborImpl.Singleton;
                break;
             default:
                throw new ArgumentException("Unknown market: " + m);
          }
       }
 
-      private class TelAvivImpl : CalendarImpl
+      private static HashSet<int> toSet(Date[] dates)
+      {
+         var set = new HashSet<int>();
+         foreach (var d in dates)
+            set.Add(d.serialNumber());
+         return set;
+      }
+
+      private static readonly HashSet<int> PurimDates = toSet(new[]
+      {
+         new Date(21, Month.March, 2000),
+         new Date(9, Month.March, 2001),
+         new Date(26, Month.February, 2002),
+         new Date(18, Month.March, 2003),
+         new Date(7, Month.March, 2004),
+         new Date(25, Month.March, 2005),
+         new Date(14, Month.March, 2006),
+         new Date(4, Month.March, 2007),
+         new Date(21, Month.March, 2008),
+         new Date(10, Month.March, 2009),
+         new Date(28, Month.February, 2010),
+         new Date(20, Month.March, 2011),
+         new Date(8, Month.March, 2012),
+         new Date(24, Month.February, 2013),
+         new Date(16, Month.March, 2014),
+         new Date(5, Month.March, 2015),
+         new Date(24, Month.March, 2016),
+         new Date(12, Month.March, 2017),
+         new Date(1, Month.March, 2018),
+         new Date(21, Month.March, 2019),
+         new Date(10, Month.March, 2020),
+         new Date(26, Month.February, 2021),
+         new Date(17, Month.March, 2022),
+         new Date(7, Month.March, 2023),
+         new Date(24, Month.March, 2024),
+         new Date(14, Month.March, 2025),
+         new Date(3, Month.March, 2026),
+         new Date(23, Month.March, 2027),
+         new Date(12, Month.March, 2028),
+         new Date(1, Month.March, 2029),
+         new Date(19, Month.March, 2030),
+         new Date(9, Month.March, 2031),
+         new Date(26, Month.February, 2032),
+         new Date(15, Month.March, 2033),
+         new Date(5, Month.March, 2034),
+         new Date(25, Month.March, 2035),
+         new Date(13, Month.March, 2036),
+         new Date(1, Month.March, 2037),
+         new Date(21, Month.March, 2038),
+         new Date(10, Month.March, 2039),
+         new Date(28, Month.February, 2040),
+         new Date(17, Month.March, 2041),
+         new Date(6, Month.March, 2042),
+         new Date(26, Month.March, 2043),
+         new Date(13, Month.March, 2044),
+         new Date(3, Month.March, 2045),
+         new Date(22, Month.March, 2046),
+         new Date(12, Month.March, 2047),
+         new Date(28, Month.February, 2048),
+         new Date(18, Month.March, 2049),
+         new Date(8, Month.March, 2050),
+      });
+
+      private static readonly HashSet<int> Passover1stDates = toSet(new[]
+      {
+         new Date(20, Month.April, 2000),
+         new Date(8, Month.April, 2001),
+         new Date(28, Month.March, 2002),
+         new Date(17, Month.April, 2003),
+         new Date(6, Month.April, 2004),
+         new Date(24, Month.April, 2005),
+         new Date(13, Month.April, 2006),
+         new Date(3, Month.April, 2007),
+         new Date(20, Month.April, 2008),
+         new Date(9, Month.April, 2009),
+         new Date(30, Month.March, 2010),
+         new Date(19, Month.April, 2011),
+         new Date(7, Month.April, 2012),
+         new Date(26, Month.March, 2013),
+         new Date(15, Month.April, 2014),
+         new Date(4, Month.April, 2015),
+         new Date(23, Month.April, 2016),
+         new Date(11, Month.April, 2017),
+         new Date(31, Month.March, 2018),
+         new Date(20, Month.April, 2019),
+         new Date(9, Month.April, 2020),
+         new Date(28, Month.March, 2021),
+         new Date(16, Month.April, 2022),
+         new Date(6, Month.April, 2023),
+         new Date(23, Month.April, 2024),
+         new Date(13, Month.April, 2025),
+         new Date(2, Month.April, 2026),
+         new Date(22, Month.April, 2027),
+         new Date(11, Month.April, 2028),
+         new Date(31, Month.March, 2029),
+         new Date(18, Month.April, 2030),
+         new Date(8, Month.April, 2031),
+         new Date(27, Month.March, 2032),
+         new Date(14, Month.April, 2033),
+         new Date(4, Month.April, 2034),
+         new Date(24, Month.April, 2035),
+         new Date(12, Month.April, 2036),
+         new Date(31, Month.March, 2037),
+         new Date(20, Month.April, 2038),
+         new Date(9, Month.April, 2039),
+         new Date(29, Month.March, 2040),
+         new Date(16, Month.April, 2041),
+         new Date(5, Month.April, 2042),
+         new Date(25, Month.April, 2043),
+         new Date(12, Month.April, 2044),
+         new Date(2, Month.April, 2045),
+         new Date(21, Month.April, 2046),
+         new Date(11, Month.April, 2047),
+         new Date(29, Month.March, 2048),
+         new Date(17, Month.April, 2049),
+         new Date(7, Month.April, 2050),
+      });
+
+      private static readonly HashSet<int> IndependenceDayDates = toSet(new[]
+      {
+         new Date(10, Month.May, 2000),
+         new Date(26, Month.April, 2001),
+         new Date(17, Month.April, 2002),
+         new Date(7, Month.May, 2003),
+         new Date(27, Month.April, 2004),
+         new Date(12, Month.May, 2005),
+         new Date(3, Month.May, 2006),
+         new Date(24, Month.April, 2007),
+         new Date(8, Month.May, 2008),
+         new Date(29, Month.April, 2009),
+         new Date(20, Month.April, 2010),
+         new Date(10, Month.May, 2011),
+         new Date(26, Month.April, 2012),
+         new Date(16, Month.April, 2013),
+         new Date(6, Month.May, 2014),
+         new Date(23, Month.April, 2015),
+         new Date(12, Month.May, 2016),
+         new Date(2, Month.May, 2017),
+         new Date(19, Month.April, 2018),
+         new Date(9, Month.May, 2019),
+         new Date(29, Month.April, 2020),
+         new Date(15, Month.April, 2021),
+         new Date(5, Month.May, 2022),
+         new Date(26, Month.April, 2023),
+         new Date(14, Month.May, 2024),
+         new Date(1, Month.May, 2025),
+         new Date(22, Month.April, 2026),
+         new Date(12, Month.May, 2027),
+         new Date(2, Month.May, 2028),
+         new Date(19, Month.April, 2029),
+         new Date(8, Month.May, 2030),
+         new Date(29, Month.April, 2031),
+         new Date(15, Month.April, 2032),
+         new Date(4, Month.May, 2033),
+         new Date(25, Month.April, 2034),
+         new Date(15, Month.May, 2035),
+         new Date(1, Month.May, 2036),
+         new Date(21, Month.April, 2037),
+         new Date(10, Month.May, 2038),
+         new Date(28, Month.April, 2039),
+         new Date(18, Month.April, 2040),
+         new Date(7, Month.May, 2041),
+         new Date(24, Month.April, 2042),
+         new Date(14, Month.May, 2043),
+         new Date(3, Month.May, 2044),
+         new Date(20, Month.April, 2045),
+         new Date(10, Month.May, 2046),
+         new Date(1, Month.May, 2047),
+         new Date(16, Month.April, 2048),
+         new Date(6, Month.May, 2049),
+         new Date(27, Month.April, 2050),
+      });
+
+      private static readonly HashSet<int> ShavuotDates = toSet(new[]
+      {
+         new Date(9, Month.June, 2000),
+         new Date(28, Month.May, 2001),
+         new Date(17, Month.May, 2002),
+         new Date(6, Month.June, 2003),
+         new Date(26, Month.May, 2004),
+         new Date(13, Month.June, 2005),
+         new Date(2, Month.June, 2006),
+         new Date(23, Month.May, 2007),
+         new Date(9, Month.June, 2008),
+         new Date(29, Month.May, 2009),
+         new Date(19, Month.May, 2010),
+         new Date(8, Month.June, 2011),
+         new Date(27, Month.May, 2012),
+         new Date(15, Month.May, 2013),
+         new Date(4, Month.June, 2014),
+         new Date(24, Month.May, 2015),
+         new Date(12, Month.June, 2016),
+         new Date(31, Month.May, 2017),
+         new Date(20, Month.May, 2018),
+         new Date(9, Month.June, 2019),
+         new Date(29, Month.May, 2020),
+         new Date(17, Month.May, 2021),
+         new Date(5, Month.June, 2022),
+         new Date(26, Month.May, 2023),
+         new Date(12, Month.June, 2024),
+         new Date(2, Month.June, 2025),
+         new Date(22, Month.May, 2026),
+         new Date(11, Month.June, 2027),
+         new Date(31, Month.May, 2028),
+         new Date(20, Month.May, 2029),
+         new Date(7, Month.June, 2030),
+         new Date(28, Month.May, 2031),
+         new Date(16, Month.May, 2032),
+         new Date(3, Month.June, 2033),
+         new Date(24, Month.May, 2034),
+         new Date(13, Month.June, 2035),
+         new Date(1, Month.June, 2036),
+         new Date(20, Month.May, 2037),
+         new Date(9, Month.June, 2038),
+         new Date(29, Month.May, 2039),
+         new Date(18, Month.May, 2040),
+         new Date(5, Month.June, 2041),
+         new Date(25, Month.May, 2042),
+         new Date(14, Month.June, 2043),
+         new Date(1, Month.June, 2044),
+         new Date(22, Month.May, 2045),
+         new Date(10, Month.June, 2046),
+         new Date(31, Month.May, 2047),
+         new Date(18, Month.May, 2048),
+         new Date(6, Month.June, 2049),
+         new Date(27, Month.May, 2050),
+      });
+
+      private static readonly HashSet<int> FastDayDates = toSet(new[]
+      {
+         new Date(10, Month.August, 2000),
+         new Date(29, Month.July, 2001),
+         new Date(18, Month.July, 2002),
+         new Date(7, Month.August, 2003),
+         new Date(27, Month.July, 2004),
+         new Date(14, Month.August, 2005),
+         new Date(3, Month.August, 2006),
+         new Date(24, Month.July, 2007),
+         new Date(10, Month.August, 2008),
+         new Date(30, Month.July, 2009),
+         new Date(20, Month.July, 2010),
+         new Date(9, Month.August, 2011),
+         new Date(29, Month.July, 2012),
+         new Date(16, Month.July, 2013),
+         new Date(5, Month.August, 2014),
+         new Date(26, Month.July, 2015),
+         new Date(14, Month.August, 2016),
+         new Date(1, Month.August, 2017),
+         new Date(22, Month.July, 2018),
+         new Date(11, Month.August, 2019),
+         new Date(30, Month.July, 2020),
+         new Date(18, Month.July, 2021),
+         new Date(7, Month.August, 2022),
+         new Date(27, Month.July, 2023),
+         new Date(13, Month.August, 2024),
+         new Date(3, Month.August, 2025),
+         new Date(23, Month.July, 2026),
+         new Date(12, Month.August, 2027),
+         new Date(1, Month.August, 2028),
+         new Date(22, Month.July, 2029),
+         new Date(8, Month.August, 2030),
+         new Date(29, Month.July, 2031),
+         new Date(18, Month.July, 2032),
+         new Date(4, Month.August, 2033),
+         new Date(25, Month.July, 2034),
+         new Date(14, Month.August, 2035),
+         new Date(3, Month.August, 2036),
+         new Date(21, Month.July, 2037),
+         new Date(10, Month.August, 2038),
+         new Date(31, Month.July, 2039),
+         new Date(19, Month.July, 2040),
+         new Date(6, Month.August, 2041),
+         new Date(27, Month.July, 2042),
+         new Date(16, Month.August, 2043),
+         new Date(2, Month.August, 2044),
+         new Date(23, Month.July, 2045),
+         new Date(12, Month.August, 2046),
+         new Date(1, Month.August, 2047),
+         new Date(19, Month.July, 2048),
+         new Date(8, Month.August, 2049),
+         new Date(28, Month.July, 2050),
+      });
+
+      private static readonly HashSet<int> NewYearsDayDates = toSet(new[]
+      {
+         new Date(30, Month.September, 2000),
+         new Date(17, Month.September, 2001),
+         new Date(7, Month.September, 2002),
+         new Date(27, Month.September, 2003),
+         new Date(16, Month.September, 2004),
+         new Date(4, Month.October, 2005),
+         new Date(23, Month.September, 2006),
+         new Date(13, Month.September, 2007),
+         new Date(30, Month.September, 2008),
+         new Date(19, Month.September, 2009),
+         new Date(9, Month.September, 2010),
+         new Date(29, Month.September, 2011),
+         new Date(17, Month.September, 2012),
+         new Date(5, Month.September, 2013),
+         new Date(25, Month.September, 2014),
+         new Date(14, Month.September, 2015),
+         new Date(3, Month.October, 2016),
+         new Date(21, Month.September, 2017),
+         new Date(10, Month.September, 2018),
+         new Date(30, Month.September, 2019),
+         new Date(19, Month.September, 2020),
+         new Date(7, Month.September, 2021),
+         new Date(26, Month.September, 2022),
+         new Date(16, Month.September, 2023),
+         new Date(3, Month.October, 2024),
+         new Date(23, Month.September, 2025),
+         new Date(12, Month.September, 2026),
+         new Date(2, Month.October, 2027),
+         new Date(21, Month.September, 2028),
+         new Date(10, Month.September, 2029),
+         new Date(28, Month.September, 2030),
+         new Date(18, Month.September, 2031),
+         new Date(6, Month.September, 2032),
+         new Date(24, Month.September, 2033),
+         new Date(14, Month.September, 2034),
+         new Date(4, Month.October, 2035),
+         new Date(22, Month.September, 2036),
+         new Date(10, Month.September, 2037),
+         new Date(30, Month.September, 2038),
+         new Date(19, Month.September, 2039),
+         new Date(8, Month.September, 2040),
+         new Date(26, Month.September, 2041),
+         new Date(15, Month.September, 2042),
+         new Date(5, Month.October, 2043),
+         new Date(22, Month.September, 2044),
+         new Date(12, Month.September, 2045),
+         new Date(1, Month.October, 2046),
+         new Date(21, Month.September, 2047),
+         new Date(8, Month.September, 2048),
+         new Date(27, Month.September, 2049),
+         new Date(17, Month.September, 2050),
+      });
+      private static bool isPurim(int s) { return PurimDates.Contains(s); }
+      private static bool isPassover1st(int s) { return Passover1stDates.Contains(s); }
+      private static bool isIndependenceDay(int s) { return IndependenceDayDates.Contains(s); }
+      private static bool isShavuot(int s) { return ShavuotDates.Contains(s); }
+      private static bool isFastDay(int s) { return FastDayDates.Contains(s); }
+      private static bool isNewYearsDay(int s) { return NewYearsDayDates.Contains(s); }
+      private static bool isYomKippur(int s) { return isNewYearsDay(s - 9); }
+      private static bool isSukkot(int s) { return isYomKippur(s - 5); }
+      private static bool isSimchatTorah(int s) { return isSukkot(s - 7); }
+
+      private static readonly int SwitchToSaturdaySundayWeekend = new Date(5, Month.January, 2026).serialNumber();
+
+      private sealed class TelAvivImpl : CalendarImpl
       {
          public static readonly TelAvivImpl Singleton = new();
          private TelAvivImpl() { }
 
+         private static bool isMemorialDay(int s) { return isIndependenceDay(s + 1); }
+
          public override string name() { return "Tel Aviv stock exchange"; }
          public override bool isWeekend(DayOfWeek w)
          {
-            return w == DayOfWeek.Friday || w == DayOfWeek.Saturday;
+            return w == DayOfWeek.Saturday || w == DayOfWeek.Sunday;
          }
          public override bool isBusinessDay(Date date)
          {
+            var s = date.serialNumber();
+            var w = date.DayOfWeek;
+            var y = date.Year;
+
+            bool weekend;
+            if (s >= SwitchToSaturdaySundayWeekend)
+               weekend = w == DayOfWeek.Saturday || w == DayOfWeek.Sunday;
+            else
+               weekend = w == DayOfWeek.Friday || w == DayOfWeek.Saturday;
+
+            if (weekend
+                || isPurim(s)
+                || (y <= 2020 && isPassover1st(s + 1)) // Eve of Passover, until 2020
+                || isPassover1st(s)
+                || isPassover1st(s - 5) // Eve of Passover VII, until 2020
+                || isPassover1st(s - 6) // Passover VII
+                || isMemorialDay(s)
+                || isIndependenceDay(s)
+                || (y <= 2020 && isShavuot(s + 1)) // Eve of Shavuot, until 2020
+                || isShavuot(s)
+                || isFastDay(s)
+                || (y <= 2019 && isNewYearsDay(s + 1)) // Eve of new year, until 2019
+                || isNewYearsDay(s)
+                || isNewYearsDay(s - 1) // 2nd day of new year
+                || isYomKippur(s + 1) // Eve of Yom Kippur
+                || isYomKippur(s)
+                || isSukkot(s + 1) // Eve of Sukkot
+                || isSukkot(s)
+                || isSimchatTorah(s + 1) // Eve of Simchat Torah
+                || isSimchatTorah(s))
+               return false;
+
+            return true;
+         }
+      }
+
+      private sealed class TelborImpl : CalendarImpl
+      {
+         public static readonly TelborImpl Singleton = new();
+         private TelborImpl() { }
+
+         public override string name() { return "Telbor fixing calendar"; }
+         public override bool isWeekend(DayOfWeek w)
+         {
+            return w == DayOfWeek.Saturday || w == DayOfWeek.Sunday;
+         }
+         public override bool isBusinessDay(Date date)
+         {
+            var s = date.serialNumber();
             var w = date.DayOfWeek;
             var d = date.Day;
             var m = (Month)date.Month;
             var y = date.Year;
 
             if (isWeekend(w)
-                //Purim
-                || (d == 24 && m == Month.February && y == 2013)
-                || (d == 16 && m == Month.March && y == 2014)
-                || (d == 05 && m == Month.March && y == 2015)
-                || (d == 24 && m == Month.March && y == 2016)
-                || (d == 12 && m == Month.March && y == 2017)
-                || (d == 1 && m == Month.March && y == 2018)
-                || (d == 21 && m == Month.March && y == 2019)
-                || (d == 10 && m == Month.March && y == 2020)
-                || (d == 26 && m == Month.February && y == 2021)
-                || (d == 17 && m == Month.March && y == 2022)
-                || (d == 7 && m == Month.March && y == 2023)
-                || (d == 24 && m == Month.March && y == 2024)
-                || (d == 14 && m == Month.March && y == 2025)
-                || (d == 3 && m == Month.March && y == 2026)
-                || (d == 23 && m == Month.March && y == 2027)
-                || (d == 12 && m == Month.March && y == 2028)
-                || (d == 1 && m == Month.March && y == 2029)
-                || (d == 19 && m == Month.March && y == 2030)
-                || (d == 9 && m == Month.March && y == 2031)
-                || (d == 26 && m == Month.February && y == 2032)
-                || (d == 15 && m == Month.March && y == 2033)
-                || (d == 5 && m == Month.March && y == 2034)
-                || (d == 25 && m == Month.March && y == 2035)
-                || (d == 13 && m == Month.March && y == 2036)
-                || (d == 1 && m == Month.March && y == 2037)
-                || (d == 21 && m == Month.March && y == 2038)
-                || (d == 10 && m == Month.March && y == 2039)
-                || (d == 28 && m == Month.February && y == 2040)
-                || (d == 17 && m == Month.March && y == 2041)
-                || (d == 6 && m == Month.March && y == 2042)
-                || (d == 26 && m == Month.March && y == 2043)
-                || (d == 13 && m == Month.March && y == 2044)
-                //Passover I and Passover VII
-                || ((((d == 25 || d == 26 || d == 31) && m == Month.March) || (d == 1 && m == Month.April)) && y == 2013)
-                || ((d == 14 || d == 15 || d == 20 || d == 21) && m == Month.April && y == 2014)
-                || ((d == 3 || d == 4 || d == 9 || d == 10) && m == Month.April && y == 2015)
-                || ((d == 22 || d == 23 || d == 28 || d == 29) && m == Month.April && y == 2016)
-                || ((d == 10 || d == 11 || d == 16 || d == 17) && m == Month.April && y == 2017)
-                || (((d == 31 && m == Month.March) || ((d == 5 || d == 6) && m == Month.April)) && y == 2018)
-                || ((d == 20 || d == 25 || d == 26) && m == Month.April && y == 2019)
-                || ((d == 8 || d == 9 || d == 14 || d == 15) && m == Month.April && y == 2020)
-                || (((d == 28 && m == Month.March) || (d == 3 && m == Month.April)) && y == 2021)
-                || ((d == 16 || d == 22) && m == Month.April && y == 2022)
-                || ((d == 6 || d == 12) && m == Month.April && y == 2023)
-                || ((d == 23 || d == 29) && m == Month.April && y == 2024)
-                || ((d == 13 || d == 19) && m == Month.April && y == 2025)
-                || ((d == 2 || d == 8) && m == Month.April && y == 2026)
-                || ((d == 22 || d == 28) && m == Month.April && y == 2027)
-                || ((d == 11 || d == 17) && m == Month.April && y == 2028)
-                || (((d == 31 && m == Month.March) || (d == 6 && m == Month.April)) && y == 2029)
-                || ((d == 18 || d == 24) && m == Month.April && y == 2030)
-                || ((d == 8 || d == 14) && m == Month.April && y == 2031)
-                || (((d == 27 && m == Month.March) || (d == 2 && m == Month.April)) && y == 2032)
-                || ((d == 14 || d == 20) && m == Month.April && y == 2033)
-                || ((d == 4 || d == 10) && m == Month.April && y == 2034)
-                || ((d == 24 || d == 30) && m == Month.April && y == 2035)
-                || ((d == 12 || d == 18) && m == Month.April && y == 2036)
-                || (((d == 31 && m == Month.March) || (d == 6 && m == Month.April)) && y == 2037)
-                || ((d == 20 || d == 26) && m == Month.April && y == 2038)
-                || ((d == 9 || d == 15) && m == Month.April && y == 2039)
-                || (((d == 29 && m == Month.March) || (d == 4 && m == Month.April)) && y == 2040)
-                || ((d == 16 || d == 22) && m == Month.April && y == 2041)
-                || ((d == 5 || d == 11) && m == Month.April && y == 2042)
-                || (((d == 25 && m == Month.April) || (d == 1 && m == Month.May)) && y == 2043)
-                || ((d == 12 || d == 18) && m == Month.April && y == 2044)
-                //Memorial and Indipendence Day
-                || ((d == 15 || d == 16) && m == Month.April && y == 2013)
-                || ((d == 5 || d == 6) && m == Month.May && y == 2014)
-                || ((d == 22 || d == 23) && m == Month.April && y == 2015)
-                || ((d == 11 || d == 12) && m == Month.May && y == 2016)
-                || ((d == 1 || d == 2) && m == Month.May && y == 2017)
-                || ((d == 18 || d == 19) && m == Month.April && y == 2018)
-                || ((d == 8 || d == 9) && m == Month.May && y == 2019)
-                || ((d == 28 || d == 29) && m == Month.April && y == 2020)
-                || ((d == 14 || d == 15) && m == Month.April && y == 2021)
-                || ((d == 4 || d == 5) && m == Month.May && y == 2022)
-                || ((d == 25 || d == 26) && m == Month.April && y == 2023)
-                || ((d == 13 || d == 14) && m == Month.May && y == 2024)
-                || (((d == 30 && m == Month.April) || (d == 1 && m == Month.May)) && y == 2025)
-                || ((d == 21 || d == 22) && m == Month.April && y == 2026)
-                || ((d == 11 || d == 12) && m == Month.May && y == 2027)
-                || ((d == 1 || d == 2) && m == Month.May && y == 2028)
-                || ((d == 18 || d == 19) && m == Month.April && y == 2029)
-                || ((d == 7 || d == 8) && m == Month.May && y == 2030)
-                || ((d == 28 || d == 29) && m == Month.April && y == 2031)
-                || ((d == 14 || d == 15) && m == Month.April && y == 2032)
-                || ((d == 3 || d == 4) && m == Month.May && y == 2033)
-                || ((d == 24 || d == 25) && m == Month.April && y == 2034)
-                || ((d == 14 || d == 15) && m == Month.May && y == 2035)
-                || (((d == 30 && m == Month.April) || (d == 1 && m == Month.May)) && y == 2036)
-                || ((d == 20 || d == 21) && m == Month.April && y == 2037)
-                || ((d == 9 || d == 10) && m == Month.May && y == 2038)
-                || ((d == 27 || d == 28) && m == Month.April && y == 2039)
-                || ((d == 17 || d == 18) && m == Month.April && y == 2040)
-                || ((d == 6 || d == 7) && m == Month.May && y == 2041)
-                || ((d == 23 || d == 24) && m == Month.April && y == 2042)
-                || ((d == 13 || d == 14) && m == Month.May && y == 2043)
-                || ((d == 2 || d == 3) && m == Month.May && y == 2044)
-                //Pentecost (Shavuot)
-                || ((d == 14 || d == 15) && m == Month.May && y == 2013)
-                || ((d == 3 || d == 4) && m == Month.June && y == 2014)
-                || ((d == 23 || d == 24) && m == Month.May && y == 2015)
-                || ((d == 11 || d == 12) && m == Month.June && y == 2016)
-                || ((d == 30 || d == 31) && m == Month.May && y == 2017)
-                || ((d == 19 || d == 20) && m == Month.May && y == 2018)
-                || ((d == 8 || d == 9) && m == Month.June && y == 2019)
-                || ((d == 28 || d == 29) && m == Month.May && y == 2020)
-                || (d == 17 && m == Month.May && y == 2021)
-                || (d == 5 && m == Month.June && y == 2022)
-                || (d == 26 && m == Month.May && y == 2023)
-                || (d == 12 && m == Month.June && y == 2024)
-                || (d == 2 && m == Month.June && y == 2025)
-                || (d == 22 && m == Month.May && y == 2026)
-                || (d == 11 && m == Month.June && y == 2027)
-                || (d == 31 && m == Month.May && y == 2028)
-                || (d == 20 && m == Month.May && y == 2029)
-                || (d == 7 && m == Month.June && y == 2030)
-                || (d == 28 && m == Month.May && y == 2031)
-                || (d == 16 && m == Month.May && y == 2032)
-                || (d == 3 && m == Month.June && y == 2033)
-                || (d == 24 && m == Month.May && y == 2034)
-                || (d == 13 && m == Month.June && y == 2035)
-                || (d == 1 && m == Month.June && y == 2036)
-                || (d == 20 && m == Month.May && y == 2037)
-                || (d == 9 && m == Month.June && y == 2038)
-                || (d == 29 && m == Month.May && y == 2039)
-                || (d == 18 && m == Month.May && y == 2040)
-                || (d == 5 && m == Month.June && y == 2041)
-                || (d == 25 && m == Month.May && y == 2042)
-                || (d == 14 && m == Month.June && y == 2043)
-                || (d == 1 && m == Month.June && y == 2044)
-                //Fast Day
-                || (d == 16 && m == Month.July && y == 2013)
-                || (d == 5 && m == Month.August && y == 2014)
-                || (d == 26 && m == Month.July && y == 2015)
-                || (d == 14 && m == Month.August && y == 2016)
-                || (d == 1 && m == Month.August && y == 2017)
-                || (d == 22 && m == Month.July && y == 2018)
-                || (d == 11 && m == Month.August && y == 2019)
-                || (d == 30 && m == Month.July && y == 2020)
-                || (d == 18 && m == Month.July && y == 2021)
-                || (d == 7 && m == Month.August && y == 2022)
-                || (d == 27 && m == Month.July && y == 2023)
-                || (d == 13 && m == Month.August && y == 2024)
-                || (d == 3 && m == Month.August && y == 2025)
-                || (d == 23 && m == Month.July && y == 2026)
-                || (d == 12 && m == Month.August && y == 2027)
-                || (d == 1 && m == Month.August && y == 2028)
-                || (d == 22 && m == Month.July && y == 2029)
-                || (d == 8 && m == Month.August && y == 2030)
-                || (d == 29 && m == Month.July && y == 2031)
-                || (d == 18 && m == Month.July && y == 2032)
-                || (d == 4 && m == Month.August && y == 2033)
-                || (d == 25 && m == Month.July && y == 2034)
-                || (d == 14 && m == Month.August && y == 2035)
-                || (d == 3 && m == Month.August && y == 2036)
-                || (d == 21 && m == Month.July && y == 2037)
-                || (d == 10 && m == Month.August && y == 2038)
-                || (d == 31 && m == Month.July && y == 2039)
-                || (d == 19 && m == Month.July && y == 2040)
-                || (d == 6 && m == Month.August && y == 2041)
-                || (d == 27 && m == Month.July && y == 2042)
-                || (d == 16 && m == Month.August && y == 2043)
-                || (d == 2 && m == Month.August && y == 2044)
-                //Jewish New Year
-                || ((d == 4 || d == 5 || d == 6) && m == Month.September && y == 2013)
-                || ((d == 24 || d == 25 || d == 26) && m == Month.September && y == 2014)
-                || ((d == 13 || d == 14 || d == 15) && m == Month.September && y == 2015)
-                || ((d == 2 || d == 3 || d == 4) && m == Month.October && y == 2016)
-                || ((d == 20 || d == 21 || d == 22) && m == Month.September && y == 2017)
-                || ((d == 9 || d == 10 || d == 11) && m == Month.September && y == 2018)
-                || ((((d == 29 || d == 30) && m == Month.September) || (d == 1 && m == Month.October)) && y == 2019)
-                || ((d == 19 || d == 20) && m == Month.September && y == 2020)
-                || ((d == 7 || d == 8) && m == Month.September && y == 2021)
-                || ((d == 26 || d == 27) && m == Month.September && y == 2022)
-                || ((d == 16 || d == 17) && m == Month.September && y == 2023)
-                || ((d == 3 || d == 4) && m == Month.October && y == 2024)
-                || ((d == 23 || d == 24) && m == Month.September && y == 2025)
-                || ((d == 12 || d == 13) && m == Month.September && y == 2026)
-                || ((d == 2 || d == 3) && m == Month.October && y == 2027)
-                || ((d == 21 || d == 22) && m == Month.September && y == 2028)
-                || ((d == 10 || d == 11) && m == Month.September && y == 2029)
-                || ((d == 28 || d == 29) && m == Month.September && y == 2030)
-                || ((d == 18 || d == 19) && m == Month.September && y == 2031)
-                || ((d == 6 || d == 7) && m == Month.September && y == 2032)
-                || ((d == 24 || d == 25) && m == Month.September && y == 2033)
-                || ((d == 14 || d == 15) && m == Month.September && y == 2034)
-                || ((d == 4 || d == 5) && m == Month.October && y == 2035)
-                || ((d == 22 || d == 23) && m == Month.September && y == 2036)
-                || ((d == 10 || d == 11) && m == Month.September && y == 2037)
-                || (((d == 30 && m == Month.September) || (d == 01 && m == Month.October)) && y == 2038)
-                || ((d == 19 || d == 20) && m == Month.September && y == 2039)
-                || ((d == 8 || d == 9) && m == Month.September && y == 2040)
-                || ((d == 26 || d == 27) && m == Month.September && y == 2041)
-                || ((d == 15 || d == 16) && m == Month.September && y == 2042)
-                || ((d == 5 || d == 6) && m == Month.October && y == 2043)
-                || ((d == 22 || d == 23) && m == Month.September && y == 2044)
-                //Yom Kippur
-                || ((d == 13 || d == 14) && m == Month.September && y == 2013)
-                || ((d == 3 || d == 4) && m == Month.October && y == 2014)
-                || ((d == 22 || d == 23) && m == Month.September && y == 2015)
-                || ((d == 11 || d == 12) && m == Month.October && y == 2016)
-                || ((d == 29 || d == 30) && m == Month.September && y == 2017)
-                || ((d == 18 || d == 19) && m == Month.September && y == 2018)
-                || ((d == 8 || d == 9) && m == Month.October && y == 2019)
-                || ((d == 27 || d == 28) && m == Month.September && y == 2020)
-                || ((d == 15 || d == 16) && m == Month.September && y == 2021)
-                || ((d == 4 || d == 5) && m == Month.October && y == 2022)
-                || ((d == 24 || d == 25) && m == Month.September && y == 2023)
-                || ((d == 11 || d == 12) && m == Month.October && y == 2024)
-                || ((d == 1 || d == 2) && m == Month.October && y == 2025)
-                || ((d == 20 || d == 21) && m == Month.September && y == 2026)
-                || ((d == 10 || d == 11) && m == Month.October && y == 2027)
-                || ((d == 29 || d == 30) && m == Month.September && y == 2028)
-                || ((d == 18 || d == 19) && m == Month.September && y == 2029)
-                || ((d == 6 || d == 7) && m == Month.October && y == 2030)
-                || ((d == 26 || d == 27) && m == Month.September && y == 2031)
-                || ((d == 14 || d == 15) && m == Month.September && y == 2032)
-                || ((d == 2 || d == 3) && m == Month.October && y == 2033)
-                || ((d == 22 || d == 23) && m == Month.September && y == 2034)
-                || ((d == 12 || d == 13) && m == Month.October && y == 2035)
-                || (((d == 30 && m == Month.September) || (d == 01 && m == Month.October)) && y == 2036)
-                || ((d == 18 || d == 19) && m == Month.September && y == 2037)
-                || ((d == 8 || d == 9) && m == Month.October && y == 2038)
-                || ((d == 27 || d == 28) && m == Month.September && y == 2039)
-                || ((d == 16 || d == 17) && m == Month.September && y == 2040)
-                || ((d == 4 || d == 5) && m == Month.October && y == 2041)
-                || ((d == 23 || d == 24) && m == Month.September && y == 2042)
-                || ((d == 13 || d == 14) && m == Month.October && y == 2043)
-                || (((d == 30 && m == Month.September) || (d == 01 && m == Month.October)) && y == 2044)
-                //Sukkoth
-                || ((d == 18 || d == 19) && m == Month.September && y == 2013)
-                || ((d == 8 || d == 9) && m == Month.October && y == 2014)
-                || ((d == 27 || d == 28) && m == Month.September && y == 2015)
-                || ((d == 16 || d == 17) && m == Month.October && y == 2016)
-                || ((d == 4 || d == 5) && m == Month.October && y == 2017)
-                || ((d == 23 || d == 24) && m == Month.September && y == 2018)
-                || ((d == 13 || d == 14) && m == Month.October && y == 2019)
-                || ((d == 2 || d == 3) && m == Month.October && y == 2020)
-                || ((d == 20 || d == 21) && m == Month.September && y == 2021)
-                || ((d == 9 || d == 10) && m == Month.October && y == 2022)
-                || ((d == 29 || d == 30) && m == Month.September && y == 2023)
-                || ((d == 16 || d == 17) && m == Month.October && y == 2024)
-                || ((d == 6 || d == 7) && m == Month.October && y == 2025)
-                || ((d == 25 || d == 26) && m == Month.September && y == 2026)
-                || ((d == 15 || d == 16) && m == Month.October && y == 2027)
-                || ((d == 4 || d == 5) && m == Month.October && y == 2028)
-                || ((d == 23 || d == 24) && m == Month.September && y == 2029)
-                || ((d == 11 || d == 12) && m == Month.October && y == 2030)
-                || ((d == 1 || d == 2) && m == Month.October && y == 2031)
-                || ((d == 19 || d == 20) && m == Month.September && y == 2032)
-                || ((d == 7 || d == 8) && m == Month.October && y == 2033)
-                || ((d == 27 || d == 28) && m == Month.September && y == 2034)
-                || ((d == 17 || d == 18) && m == Month.October && y == 2035)
-                || ((d == 5 || d == 6) && m == Month.October && y == 2036)
-                || ((d == 23 || d == 24) && m == Month.September && y == 2037)
-                || ((d == 13 || d == 14) && m == Month.October && y == 2038)
-                || ((d == 2 || d == 3) && m == Month.October && y == 2039)
-                || ((d == 21 || d == 22) && m == Month.September && y == 2040)
-                || ((d == 9 || d == 10) && m == Month.October && y == 2041)
-                || ((d == 28 || d == 29) && m == Month.September && y == 2042)
-                || ((d == 18 || d == 19) && m == Month.October && y == 2043)
-                || ((d == 5 || d == 6) && m == Month.October && y == 2044)
-                //Simchat Tora
-                || ((d == 25 || d == 26) && m == Month.September && y == 2013)
-                || ((d == 15 || d == 16) && m == Month.October && y == 2014)
-                || ((d == 4 || d == 5) && m == Month.October && y == 2015)
-                || ((d == 23 || d == 24) && m == Month.October && y == 2016)
-                || ((d == 11 || d == 12) && m == Month.October && y == 2017)
-                || (((d == 30 && m == Month.September) || (d == 1 && m == Month.October)) && y == 2018)
-                || ((d == 20 || d == 21) && m == Month.October && y == 2019)
-                || ((d == 9 || d == 10) && m == Month.October && y == 2020)
-                || ((d == 27 || d == 28) && m == Month.September && y == 2021)
-                || ((d == 16 || d == 17) && m == Month.October && y == 2022)
-                || ((d == 6 || d == 7) && m == Month.October && y == 2023)
-                || ((d == 23 || d == 24) && m == Month.October && y == 2024)
-                || ((d == 13 || d == 14) && m == Month.October && y == 2025)
-                || ((d == 2 || d == 3) && m == Month.October && y == 2026)
-                || ((d == 22 || d == 23) && m == Month.October && y == 2027)
-                || ((d == 11 || d == 12) && m == Month.October && y == 2028)
-                || (((d == 30 && m == Month.September) || (d == 1 && m == Month.October)) && y == 2029)
-                || ((d == 18 || d == 19) && m == Month.October && y == 2030)
-                || ((d == 8 || d == 9) && m == Month.October && y == 2031)
-                || ((d == 26 || d == 27) && m == Month.September && y == 2032)
-                || ((d == 14 || d == 15) && m == Month.October && y == 2033)
-                || ((d == 4 || d == 5) && m == Month.October && y == 2034)
-                || ((d == 24 || d == 25) && m == Month.October && y == 2035)
-                || ((d == 12 || d == 13) && m == Month.October && y == 2036)
-                || (((d == 30 && m == Month.September) || (d == 1 && m == Month.October)) && y == 2037)
-                || ((d == 20 || d == 21) && m == Month.October && y == 2038)
-                || ((d == 9 || d == 10) && m == Month.October && y == 2039)
-                || ((d == 28 || d == 29) && m == Month.September && y == 2040)
-                || ((d == 16 || d == 17) && m == Month.October && y == 2041)
-                || ((d == 5 || d == 6) && m == Month.October && y == 2042)
-                || ((d == 25 || d == 26) && m == Month.October && y == 2043)
-                || ((d == 12 || d == 13) && m == Month.October && y == 2044))
+                // New Year's Day
+                || (d == 1 && m == Month.January)
+                // General Elections
+                || (((d == 9 && m == Month.April) || (d == 17 && m == Month.September)) && y == 2019)
+                || (d == 2 && m == Month.March && y == 2020)
+                // Holiday abroad
+                || (((d == 22 && m == Month.April) || (d == 27 && m == Month.May)) && y == 2019)
+                || ((((d == 10 || d == 13) && m == Month.April) || ((d == 8 || d == 25) && m == Month.May)) && y == 2020)
+                // Purim
+                || isPurim(s)
+                || isPurim(s - 1) // Shushan Purim
+                // Passover I and Passover VII
+                || isPassover1st(s + 1) // Eve of Passover
+                || isPassover1st(s)
+                || isPassover1st(s - 6) // Passover VII
+                // Israel Independence Day
+                || isIndependenceDay(s)
+                // Feast of Shavuot (Pentecost)
+                || isShavuot(s)
+                // Fast of Ninth of Av
+                || isFastDay(s)
+                // Jewish New Year (Rosh Hashanah)
+                || isNewYearsDay(s)
+                || isNewYearsDay(s - 1) // 2nd day of new year
+                // Day of Atonement (Yom Kippur)
+                || isYomKippur(s)
+                // First Day of Sukkot (Tabernacles)
+                || isSukkot(s)
+                // Rejoicing of the Law Festival (Simchat Torah)
+                || isSimchatTorah(s)
+                // last Monday of May (Spring Bank Holiday)
+                || (d >= 25 && w == DayOfWeek.Monday && m == Month.May && y != 2002 && y != 2012)
+                // Christmas
+                || (d == 25 && m == Month.December)
+                // Day of Goodwill (Boxing Day)
+                || (d == 26 && m == Month.December && y >= 2000 && y != 2020))
                return false;
 
             return true;
          }
-
       }
 
+      private sealed class ShirImpl : WesternImpl
+      {
+         public static readonly ShirImpl Singleton = new();
+         private ShirImpl() { }
+
+         public override string name() { return "SHIR fixing calendar"; }
+         public override bool isBusinessDay(Date date)
+         {
+            var s = date.serialNumber();
+            var w = date.DayOfWeek;
+            var d = date.Day;
+            var dd = date.DayOfYear;
+            var m = (Month)date.Month;
+            var y = date.Year;
+
+            if (isWeekend(w)
+                || isPurim(s)
+                || isPurim(s - 1) // Purim (Jerusalem)
+                || isPassover1st(s + 1) // Eve of Passover
+                || isPassover1st(s)
+                || isPassover1st(s - 6) // Last day of Passover
+                || isIndependenceDay(s)
+                || isShavuot(s)
+                || isFastDay(s)
+                || isNewYearsDay(s + 1) // Eve of new year
+                || isNewYearsDay(s)
+                || isNewYearsDay(s - 1) // 2nd day of new year
+                || isYomKippur(s + 1) // Eve of Yom Kippur
+                || isYomKippur(s)
+                || isSukkot(s)
+                || isSimchatTorah(s)
+                // one-off closings
+                || (d == 27 && m == Month.February && y == 2024) // Municipal elections
+                // holidays abroad
+                || (d == 1 && m == Month.January) // Western New Year's day
+                || dd == easterMonday(y) - 3 // Good Friday
+                || (d >= 25 && w == DayOfWeek.Monday && m == Month.May && y != 2022) // Spring Bank Holiday
+                || (d == 3 && m == Month.June && y == 2022)
+                || (d == 25 && m == Month.December) // Christmas
+                || (d == 26 && m == Month.December) // Boxing day
+                // other days when fixings were not published
+                || (d == 1 && m == Month.November && y == 2022) // no idea why
+                || (d == 2 && m == Month.January && y == 2023) // Maybe New Year's Day is adjusted to Monday?
+                || (d == 10 && m == Month.April && y == 2023)) // Easter Monday, not a holiday in 2024 and 2025
+               return false;
+
+            return true;
+         }
+      }
    }
-
-
 }
-
-

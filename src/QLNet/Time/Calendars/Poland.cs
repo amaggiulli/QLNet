@@ -39,8 +39,14 @@ namespace QLNet
    /// Assumption of the Blessed Virgin Mary, August 15th
    /// All Saints Day, November 1st
    /// Independence Day, November 11th
+   /// Christmas Eve, December 24th (since 2025)
    /// Christmas, December 25th
    /// 2nd Day of Christmas, December 26th
+   ///
+   /// Additional holidays for the Warsaw Stock Exchange:
+   /// Good Friday
+   /// Christmas Eve, December 24th
+   /// New Year's Eve, December 31st
    /// </remarks>
    public class Poland : Calendar
    {
@@ -108,6 +114,8 @@ namespace QLNet
                 || (d == 1  && m == Month.November)
                 // Independence Day
                 || (d == 11  && m == Month.November)
+                // Christmas Eve (since 2025)
+                || (d == 24 && m == Month.December && y >= 2025)
                 // Christmas
                 || (d == 25 && m == Month.December)
                 // 2nd Day of Christmas
@@ -126,12 +134,16 @@ namespace QLNet
          {
             // Additional holidays for Warsaw Stock Exchange
             // see https://www.gpw.pl/session-details
-            var d = date.Day;
+            int d = date.Day, dd = date.DayOfYear;
             var m = (Month)date.Month;
+            var em = easterMonday(date.Year);
 
-            if ((d == 24  && m == Month.December) ||
-                (d == 31  && m == Month.December)
-            ) return false; 
+            if (
+                // Good Friday
+                (dd == em - 3)
+                || (d == 24  && m == Month.December)
+                || (d == 31  && m == Month.December)
+            ) return false;
 
             return base.isBusinessDay(date);
          }
