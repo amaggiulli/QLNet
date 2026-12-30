@@ -1098,6 +1098,7 @@ namespace QLNet.Tests
       [InlineData(false, Frequency.Annual, "1999-02-01", "2002-07-01", "1999-07-01", "2001-07-01", "1999-07-01", "2000-07-01", 366.0 / (366.0 * 1))] // example b: short first calculation period - second period
       [InlineData(false, Frequency.Semiannual, "2002-08-15", "2005-07-15", "2003-07-15", "2004-07-15", "2002-08-15", "2003-07-15", (181.0 / (181.0 * 2)) + (153.0 / (184.0 * 2)))] // example c: long first calculation period - first period
       [InlineData(false, Frequency.Semiannual, "2002-08-15", "2005-07-15", "2003-07-15", "2004-07-15", "2003-07-15", "2004-01-15", 184.0 / (184.0 * 2))] // example c: long first calculation period - second period
+      [InlineData(false, Frequency.Semiannual, "2002-08-15", "2005-04-15", "2003-07-15", "2005-01-15", "2005-01-15", "2005-04-15", 90.0 / (181.0 * 2))] // long first and short final calculation period - final period
       [InlineData(false, Frequency.Semiannual, "1999-01-30", "2000-06-30", "1999-07-30", "2000-01-30", "1999-07-30", "2000-01-30", 184.0 / (184.0 * 2))] // example d: short final calculation period - penultimate period
       [InlineData(false, Frequency.Semiannual, "1999-01-30", "2000-06-30", "1999-07-30", "2000-01-30", "2000-01-30", "2000-06-30", 152.0 / (182.0 * 2))] // example d: short final calculation period - final period
       [InlineData(true, Frequency.Quarterly, "1999-05-31", "2000-04-30", "1999-08-31", "1999-11-30", "1999-11-30", "2000-04-30", (91.0 / (91.0 * 4)) + (61.0 / (92.0 * 4)))] // example e: long final calculation period
@@ -1127,6 +1128,28 @@ namespace QLNet.Tests
          var t = dayCounter.yearFraction(d1, d2);
 
          Assert.Equal(expectedYearFraction, t);
+      }
+
+      [Theory]
+      [InlineData("2022-03-31", "2024-03-31", true, BusinessDayConvention.Unadjusted)] // matures on a Sunday
+      [InlineData("2022-07-31", "2027-07-31", true, BusinessDayConvention.Unadjusted)] // starts on a Sunday, matures on a Saturday
+      [InlineData("2022-08-15", "2032-08-15", false, BusinessDayConvention.Following)] // matures on a Sunday, adjusted
+      public void testActualActualIsmaRegularPeriods(string issueDateAsString, string maturityDateAsString, bool isEndOfMonth, BusinessDayConvention convention)
+      {
+         // Every period of these U.S. Treasury notes is regular, so each one is exactly half a year
+         var issueDate = new Date(DateTime.ParseExact(issueDateAsString, "yyyy-MM-dd", CultureInfo.InvariantCulture));
+         var maturityDate = new Date(DateTime.ParseExact(maturityDateAsString, "yyyy-MM-dd", CultureInfo.InvariantCulture));
+
+         var schedule = new Schedule(issueDate, maturityDate, new Period(Frequency.Semiannual),
+                                     new UnitedStates(UnitedStates.Market.GovernmentBond),
+                                     convention, convention, DateGeneration.Rule.Backward, isEndOfMonth);
+         var dayCounter = new ActualActual(ActualActual.Convention.ISMA, schedule);
+
+         for (var i = 1; i < schedule.Count; i++)
+         {
+            Assert.True(schedule.isRegular(i));
+            Assert.Equal(0.5, dayCounter.yearFraction(schedule.date(i - 1), schedule.date(i)), 12);
+         }
       }
 
       [Fact]
