@@ -34,9 +34,9 @@ namespace QLNet
    /// </remarks>
    public class SplicedYieldTermStructure : YieldTermStructure
    {
-      private Handle<YieldTermStructure> curve1_;
-      private Handle<YieldTermStructure> curve2_;
-      private Date switchDate_;
+      private readonly Handle<YieldTermStructure> curve1_;
+      private readonly Handle<YieldTermStructure> curve2_;
+      private readonly Date switchDate_;
       // Lazily computed splice state. It is published as a single immutable object,
       // so that concurrent readers see either an empty state or a complete one.
       // Each update() installs a new empty instance: a thread that started computing
@@ -87,7 +87,7 @@ namespace QLNet
                                            : Date.Max(switchDate_, curve2_.link.maxDate());
       }
 
-      protected override double discountImpl(double t)
+      protected override double discountImpl(double d)
       {
          SpliceState current = Volatile.Read(ref state_);
          SpliceState state = current;
@@ -103,9 +103,9 @@ namespace QLNet
             Interlocked.CompareExchange(ref state_, state, current);
             current = state;
          }
-         if (t <= state.SwitchTime)
-            return curve1_.link.discount(t, true);
-         // subtracting the offset from the switch time and t below implicitly assumes
+         if (d <= state.SwitchTime)
+            return curve1_.link.discount(d, true);
+         // subtracting the offset from the switch time and d below implicitly assumes
          // that the supplied daycount convention is additive such that
          // yearFraction(d1, d3) == yearFraction(d1, d2) + yearFraction(d2, d3).
          if (state.Anchor == null)
@@ -116,7 +116,7 @@ namespace QLNet
             Interlocked.CompareExchange(ref state_, withAnchor, current);
             state = withAnchor;
          }
-         return state.Anchor.Value * curve2_.link.discount(t - state.Offset, true);
+         return state.Anchor.Value * curve2_.link.discount(d - state.Offset, true);
       }
 
       #endregion

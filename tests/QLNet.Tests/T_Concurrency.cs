@@ -58,6 +58,7 @@ namespace TestSuite
       public void Dispose()
       {
          backup.Dispose();
+         GC.SuppressFinalize(this);
       }
 
       #endregion Initialize&Cleanup
@@ -329,7 +330,7 @@ namespace TestSuite
 
             // The fixings (and the index entry in the IndexManager) are created before the parallel
             // section; the workers only read them.
-            IborIndex index = new USDLibor(new Period(6, TimeUnit.Months), new Handle<YieldTermStructure>());
+            USDLibor index = new USDLibor(new Period(6, TimeUnit.Months), new Handle<YieldTermStructure>());
             index.addFixing(new Date(29, Month.November, 2004), 0.0242);
 
             var expected = Enumerable.Range(0, bonds).Select(PriceFloatingRateBond).ToArray();
