@@ -111,48 +111,58 @@ namespace QLNet
          {
             // Process the schedule into an array of dates.
             Date issueDate = schedule.date(0);
-            Date firstCoupon = schedule.date(1);
-            Date notionalFirstCoupon =
-               schedule.calendar().advance(firstCoupon,
-                                           -schedule.tenor(),
-                                           schedule.businessDayConvention(),
-                                           schedule.endOfMonth());
-
             List<Date> newDates = schedule.dates().ToList();
-            newDates[0] = notionalFirstCoupon ;
 
-            // The handling of the last coupon is is needed for odd final periods
-            var notionalLastCoupon =
-               schedule.calendar().advance(
-                  schedule.date(schedule.Count - 2),
-                  schedule.tenor(),
-                  schedule.businessDayConvention(),
-                  schedule.endOfMonth());
+            // Only odd periods need notional dates, a regular one keeps its own.
+            // The single period of a zero schedule has no coupon frequency, so it does not count as regular here.
+            bool isOdd(int i) => !schedule.hasIsRegular() || !schedule.isRegular(i) || schedule.tenor().length() == 0;
 
-            newDates[schedule.Count - 1] = notionalLastCoupon;
-
-            //long first coupon
-            if (notionalFirstCoupon  > issueDate)
+            // The last period is done first, as a long first coupon shifts the list.
+            if (isOdd(schedule.Count - 1))
             {
-               Date priorNotionalCoupon =
-                  schedule.calendar().advance(notionalFirstCoupon ,
-                                              -schedule.tenor(),
-                                              schedule.businessDayConvention(),
-                                              schedule.endOfMonth());
-               newDates.Insert(0, priorNotionalCoupon);
-            }
-
-            // long last coupon
-            if (notionalLastCoupon < schedule.endDate())
-            {
-               Date nextNotionalCoupon =
+               var notionalLastCoupon =
                   schedule.calendar().advance(
-                     notionalLastCoupon,
+                     schedule.date(schedule.Count - 2),
                      schedule.tenor(),
                      schedule.businessDayConvention(),
                      schedule.endOfMonth());
 
-               newDates.Add(nextNotionalCoupon);
+               newDates[schedule.Count - 1] = notionalLastCoupon;
+
+               // long last coupon
+               if (notionalLastCoupon < schedule.endDate())
+               {
+                  Date nextNotionalCoupon =
+                     schedule.calendar().advance(
+                        notionalLastCoupon,
+                        schedule.tenor(),
+                        schedule.businessDayConvention(),
+                        schedule.endOfMonth());
+
+                  newDates.Add(nextNotionalCoupon);
+               }
+            }
+
+            if (isOdd(1))
+            {
+               Date notionalFirstCoupon =
+                  schedule.calendar().advance(schedule.date(1),
+                                              -schedule.tenor(),
+                                              schedule.businessDayConvention(),
+                                              schedule.endOfMonth());
+
+               newDates[0] = notionalFirstCoupon;
+
+               // long first coupon
+               if (notionalFirstCoupon > issueDate)
+               {
+                  Date priorNotionalCoupon =
+                     schedule.calendar().advance(notionalFirstCoupon,
+                                                 -schedule.tenor(),
+                                                 schedule.businessDayConvention(),
+                                                 schedule.endOfMonth());
+                  newDates.Insert(0, priorNotionalCoupon);
+               }
             }
 
             return newDates;
