@@ -4491,6 +4491,22 @@ namespace TestSuite
       }
 
       [Fact]
+      public void testHungaryCalendar()
+      {
+         // Testing Hungary calendar
+         Calendar calendar = new Hungary();
+         Assert.True(calendar.isHoliday(new Date(20, Month.August, 2026)));
+         Assert.True(calendar.isBusinessDay(new Date(19, Month.August, 2026)));
+
+         // Christmas Eve became a public holiday in 2026.
+         foreach (var year in new[] { 2026, 2027, 2030 })
+         {
+            Assert.True(calendar.isHoliday(new Date(24, Month.December, year)));
+            Assert.True(calendar.isBusinessDay(new Date(23, Month.December, year)));
+         }
+      }
+
+      [Fact]
       public void testSlovakiaCalendar()
       {
          // Testing Slovakia calendar

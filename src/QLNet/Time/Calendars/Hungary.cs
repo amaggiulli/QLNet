@@ -38,6 +38,7 @@ namespace QLNet
    /// Constitution Day, August 20th
    /// Republic Day, October 23rd
    /// All Saints Day, November 1st
+   /// Christmas Eve, December 24th (since 2026)
    /// Christmas, December 25th
    /// 2nd Day of Christmas, December 26th
    /// </remarks>
@@ -77,6 +78,8 @@ namespace QLNet
                 || (d == 23  && m == Month.October)
                 // All Saints Day
                 || (d == 1  && m == Month.November)
+                // Christmas Eve (since 2026)
+                || (d == 24 && m == Month.December && y >= 2026)
                 // Christmas
                 || (d == 25 && m == Month.December)
                 // 2nd Day of Christmas
