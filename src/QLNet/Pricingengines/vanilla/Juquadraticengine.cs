@@ -155,25 +155,29 @@ namespace QLNet
             if (phi * (Sk - spot) > 0)
             {
                results_.value = black.value() + hA * Math.Pow((spot / Sk), lambda) / (1 - chi);
+
+               double temp_chi_prime = (2 * b / spot) * Math.Log(spot / Sk);
+               double chi_prime = temp_chi_prime + c / spot;
+               double chi_double_prime = 2 * b / (spot * spot) - temp_chi_prime / spot - c / (spot * spot);
+               double d1_S = (Math.Log(forwardPrice / payoff.strike()) + 0.5 * variance) / Math.Sqrt(variance);
+               // the first terms are the Black-Scholes delta and gamma at the spot, not at the critical price
+               results_.delta = phi * dividendDiscount * cumNormalDist.value(phi * d1_S) +
+                                (lambda / (spot * (1 - chi)) + chi_prime / ((1 - chi) * (1 - chi))) *
+                                (phi * (Sk - payoff.strike()) - black_Sk) * Math.Pow((spot / Sk), lambda);
+
+               results_.gamma = dividendDiscount * normalDist.value(phi * d1_S) / (spot * Math.Sqrt(variance)) +
+                                (2 * lambda * chi_prime / (spot * (1 - chi) * (1 - chi)) +
+                                 2 * chi_prime * chi_prime / ((1 - chi) * (1 - chi) * (1 - chi)) +
+                                 chi_double_prime / ((1 - chi) * (1 - chi)) +
+                                 lambda * (lambda - 1) / (spot * spot * (1 - chi))) *
+                                (phi * (Sk - payoff.strike()) - black_Sk) * Math.Pow((spot / Sk), lambda);
             }
             else
             {
                results_.value = phi * (spot - payoff.strike());
+               results_.delta = phi;
+               results_.gamma = 0;
             }
-
-            double temp_chi_prime = (2 * b / spot) * Math.Log(spot / Sk);
-            double chi_prime = temp_chi_prime + c / spot;
-            double chi_double_prime = 2 * b / (spot * spot) - temp_chi_prime / spot - c / (spot * spot);
-            results_.delta = phi * dividendDiscount * cumNormalDist.value(phi * d1_Sk) +
-                             (lambda / (spot * (1 - chi)) + chi_prime / ((1 - chi) * (1 - chi))) *
-                             (phi * (Sk - payoff.strike()) - black_Sk) * Math.Pow((spot / Sk), lambda);
-
-            results_.gamma = phi * dividendDiscount * normalDist.value(phi * d1_Sk) / (spot * Math.Sqrt(variance)) +
-                             (2 * lambda * chi_prime / (spot * (1 - chi) * (1 - chi)) +
-                              2 * chi_prime * chi_prime / ((1 - chi) * (1 - chi) * (1 - chi)) +
-                              chi_double_prime / ((1 - chi) * (1 - chi)) +
-                              lambda * (1 - lambda) / (spot * spot * (1 - chi))) *
-                             (phi * (Sk - payoff.strike()) - black_Sk) * Math.Pow((spot / Sk), lambda);
          } // end of "early exercise can be optimal"
       }
    }

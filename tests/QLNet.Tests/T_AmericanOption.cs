@@ -359,6 +359,63 @@ namespace TestSuite
       }
 
       [Fact]
+      public void testJuGreeks()
+      {
+         // ("Testing greeks of Ju approximation for American options against finite differences of the price...");
+
+         using (SavedSettings backup = new SavedSettings())
+         {
+            Date today = new Date(15, Month.January, 2025);
+            Settings.setEvaluationDate(today);
+
+            DayCounter dc = new Actual360();
+            SimpleQuote spot = new SimpleQuote(0.0);
+            YieldTermStructure qTS = Utilities.flatRate(today, 0.08, dc);
+            YieldTermStructure rTS = Utilities.flatRate(today, 0.05, dc);
+            BlackVolTermStructure volTS = Utilities.flatVol(today, 0.25, dc);
+            BlackScholesMertonProcess stochProcess = new BlackScholesMertonProcess(new Handle<Quote>(spot),
+                                                                                   new Handle<YieldTermStructure>(qTS),
+                                                                                   new Handle<YieldTermStructure>(rTS),
+                                                                                   new Handle<BlackVolTermStructure>(volTS));
+            IPricingEngine engine = new JuQuadraticApproximationEngine(stochProcess);
+
+            Exercise exercise = new AmericanExercise(today, today + 180);
+            double tolerance = 1.0e-4;
+
+            foreach (Option.Type type in new[] { Option.Type.Call, Option.Type.Put })
+            {
+               StrikedTypePayoff payoff = new PlainVanillaPayoff(type, 100.0);
+               VanillaOption option = new VanillaOption(payoff, exercise);
+               option.setPricingEngine(engine);
+
+               // at 40 the put and at 200 the call are exercised immediately
+               foreach (double u in new[] { 40.0, 90.0, 100.0, 110.0, 200.0 })
+               {
+                  double du = u * 1.0e-3;
+                  spot.setValue(u + du);
+                  double value_p = option.NPV();
+                  spot.setValue(u - du);
+                  double value_m = option.NPV();
+                  spot.setValue(u);
+                  double value = option.NPV();
+
+                  double expected = (value_p - value_m) / (2 * du);
+                  double error = Math.Abs(option.delta() - expected);
+                  if (error > tolerance)
+                     REPORT_FAILURE("delta", payoff, exercise, u, 0.08, 0.05, today, 0.25, expected,
+                                    option.delta(), error, tolerance);
+
+                  expected = (value_p - 2 * value + value_m) / (du * du);
+                  error = Math.Abs(option.gamma() - expected);
+                  if (error > tolerance)
+                     REPORT_FAILURE("gamma", payoff, exercise, u, 0.08, 0.05, today, 0.25, expected,
+                                    option.gamma(), error, tolerance);
+               }
+            }
+         }
+      }
+
+      [Fact]
       public void testFdValues()
       {
 
